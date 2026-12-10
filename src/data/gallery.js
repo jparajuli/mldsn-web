@@ -12,9 +12,9 @@ import parajuli from "../assets/events/nwmlds2021-parajuli.jpg";
 
 export const GALLERY = [
   { src: rawat,    name: "Prof. Dr. Danda B. Rawat", note: "Keynote · Howard University" },
-  { src: karkee,   name: "Manoj Karkee",             note: "Washington State University" },
+  { src: karkee,   name: "Prof. Dr. Manoj Karkee",             note: "Washington State University" },
   { src: shakya,   name: "Dr. Sarbagya Ratna Shakya", note: "Deep learning for basketball video" },
-  { src: parajuli, name: "Laxmi Kumar Parajuli",     note: "Speaker" },
+  { src: parajuli, name: "Dr. Laxmi Kumar Parajuli",     note: "Speaker" },
 ];
 
 export const HERO_PHOTO = { src: hall, alt: "Participants working in groups at a National Workshop in KIST College, Kathmandu" };
