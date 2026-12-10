@@ -51,7 +51,11 @@ main:focus { outline: none; }
 .site-footer { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 32px; padding-bottom: 32px; color: var(--soft); font-size: 1rem; }
 .join-band + .site-footer { border-top: 0; margin-top: 0; }
 .site-footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 12px; }
-.site-footer img { width: 96px; margin-bottom: 14px; }
+.site-footer .mldsn-logo { width: 96px; margin-bottom: 14px; }
+.footer-cols { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; margin-bottom: 16px; }
+.footer-cols > div:first-child { flex: 1 1 420px; }
+.partner { flex: 0 1 300px; }
+.partner img { width: 150px; margin-bottom: 8px; }
 
 /* shared blocks */
 .page { padding-top: 40px; }
@@ -130,6 +134,8 @@ figcaption { color: var(--soft); font-size: .9rem; margin-top: 8px; }
 /* about and facts */
 .prose { max-width: 42em; }
 .prose p { margin-bottom: 1rem; }
+.prose ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+.prose h2 { font-size: 1.5rem; margin: 2rem 0 .8rem; }
 .entries { list-style: none; max-width: 760px; }
 .entries li { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .entries .key { color: var(--brick); font-weight: 600; }

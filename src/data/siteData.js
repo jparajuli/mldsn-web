@@ -12,7 +12,6 @@ export const STATS = [
   { value: "2018", label: "Founded",             suffix: ""  },
   { value: "4",    label: "National Workshops",  suffix: ""  },
   { value: "12",   label: "Events Held",         suffix: "+" },
-  { value: "1000", label: "Members & Growing",   suffix: "+" },
 ];
 
 export const MISSION_ITEMS = [

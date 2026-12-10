@@ -1,5 +1,6 @@
 import { LOGO_URL } from "../data/logo.js";
-import { ACADEMY_URL, FACEBOOK_URL, EMAIL, PHONE } from "../links.js";
+import MOUNTECH_LOGO from "../assets/mountech-logo.png";
+import { ACADEMY_URL, FACEBOOK_URL, MOUNTECH_URL, EMAIL, PHONE } from "../links.js";
 
 const NAV = [
   ["events", "Events"],
@@ -40,15 +41,25 @@ export function JoinBand() {
 export function Footer() {
   return (
     <footer className="wrap site-footer">
-      {LOGO_URL && <img src={LOGO_URL} alt="MLDSN logo" />}
-      <ul>
-        <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-        <li>{PHONE}</li>
-        <li><a href={FACEBOOK_URL} target="_blank" rel="noreferrer">Facebook group</a></li>
-        <li><a href={ACADEMY_URL} target="_blank" rel="noreferrer">MounTech Academy</a></li>
-        <li><a href="#/research-career">Research and careers</a></li>
-      </ul>
-      <p>© 2026 MLDSN Nepal. A non-profit community, working with MounTech Solution since 2018.</p>
+      <div className="footer-cols">
+        <div>
+          {LOGO_URL && <img className="mldsn-logo" src={LOGO_URL} alt="MLDSN logo" />}
+          <ul>
+            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li>{PHONE}</li>
+            <li><a href={FACEBOOK_URL} target="_blank" rel="noreferrer">MLDSN on Facebook</a></li>
+            <li><a href="#/research-career">Research and careers</a></li>
+            <li><a href="#/code-of-conduct">Code of conduct</a></li>
+          </ul>
+        </div>
+        <div className="partner">
+          <a href={MOUNTECH_URL} target="_blank" rel="noreferrer">
+            <img src={MOUNTECH_LOGO} alt="MounTech Solution" width="150" height="95" loading="lazy" />
+          </a>
+          <p>The community page of <a href={MOUNTECH_URL} target="_blank" rel="noreferrer">MounTech Solution</a>. <a href={ACADEMY_URL} target="_blank" rel="noreferrer">MounTech Academy</a></p>
+        </div>
+      </div>
+      <p>© 2026 MLDSN Nepal. A non-profit community, founded in 2018.</p>
     </footer>
   );
 }

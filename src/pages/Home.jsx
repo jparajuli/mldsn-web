@@ -16,7 +16,7 @@ export default function Home() {
       <div className="wrap home-top">
         <div className="home-main">
           <h1>We learn machine learning and data science together, in Nepal.</h1>
-          <p className="lede">A volunteer community of students, researchers and engineers, working with MounTech Solution since 2018.</p>
+          <p className="lede">A volunteer community of students, researchers and engineers since 2018, and the community partner of MounTech Solution.</p>
           <figure>
             <img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} width="960" height="720" />
             <figcaption>National Workshop at KIST College, Kathmandu</figcaption>

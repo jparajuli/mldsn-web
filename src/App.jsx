@@ -19,8 +19,9 @@ import People from "./pages/People.jsx";
 import About from "./pages/About.jsx";
 import Research from "./pages/Research.jsx";
 import Join from "./pages/Join.jsx";
+import CodeOfConduct from "./pages/CodeOfConduct.jsx";
 
-const PAGES = { events: Events, blog: Blog, people: People, about: About, join: Join, "research-career": Research };
+const PAGES = { events: Events, blog: Blog, people: People, about: About, join: Join, "research-career": Research, "code-of-conduct": CodeOfConduct };
 
 function route(hash) {
   let [section, id] = hash.replace(/^#\/?/, "").split("/");
@@ -33,7 +34,8 @@ function route(hash) {
 
   const Page = PAGES[section];
   if (!Page) return { section: "", title: "", view: <Home /> };
-  const title = section === "research-career" ? "Research and careers" : section[0].toUpperCase() + section.slice(1);
+  const words = section === "research-career" ? "research and careers" : section.replaceAll("-", " ");
+  const title = words[0].toUpperCase() + words.slice(1);
   return { section, title, view: <Page /> };
 }
 
