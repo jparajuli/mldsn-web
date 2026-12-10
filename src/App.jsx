@@ -8,6 +8,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyIe2O-zXZ4ogW
 import "./styles/global.css";
 import { LOGO_URL } from "./data/logo.js";
 import { POSTS } from "./data/posts.js";
+import { GALLERY } from "./data/gallery.js";
 import { EVENTS, TEAM, STATS, MISSION_ITEMS, TIMELINE, TIMELINE_COLORS } from "./data/siteData.js";
 
 const ACADEMY_URL = "https://mountech.com.np/";
@@ -42,7 +43,7 @@ function Tag({ children, color = "var(--accent)" }) {
   return (
     <span style={{
       display: "inline-block", padding: "2px 10px", borderRadius: 4,
-      fontSize: 11, fontFamily: "var(--ff-mono)", letterSpacing: ".08em",
+      fontSize: 12, fontFamily: "var(--ff-mono)", letterSpacing: ".08em",
       fontWeight: 500, textTransform: "uppercase",
       background: `${color}18`, border: `1px solid ${color}44`, color,
     }}>
@@ -56,7 +57,7 @@ function SectionLabel({ children }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
       <div style={{ width: 24, height: 1, background: "var(--accent)" }} />
-      <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--accent)" }}>
+      <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--accent)" }}>
         {children}
       </span>
     </div>
@@ -126,7 +127,7 @@ function Navbar({ page, navigate }) {
         <Logo size={36} />
         <div style={{ textAlign: "left" }}>
           <div style={{ fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: 15, color: "var(--text)", lineHeight: 1.1 }}>MLDSN Nepal</div>
-          <div style={{ fontSize: 10, color: "var(--muted)", letterSpacing: ".05em" }}>ML & Data Science Network</div>
+          <div style={{ fontSize: 12, color: "var(--muted)", letterSpacing: ".05em" }}>ML & Data Science Network</div>
         </div>
       </button>
 
@@ -180,7 +181,7 @@ function Hero({ navigate }) {
       <div style={{ maxWidth: 860, position: "relative", zIndex: 1, width: "100%" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 28, padding: "6px 14px", borderRadius: 20, background: "rgba(79,156,249,0.08)", border: "1px solid rgba(79,156,249,0.25)", animation: "fade-up .5s ease both" }}>
           <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--green)", animation: "pulse-dot 2s ease-in-out infinite", flexShrink: 0 }} />
-          <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, letterSpacing: ".12em", color: "var(--accent)", textTransform: "uppercase" }}>Est. 2018 · Kathmandu, Nepal</span>
+          <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, letterSpacing: ".12em", color: "var(--accent)", textTransform: "uppercase" }}>Est. 2018 · Kathmandu, Nepal</span>
         </div>
         <h1 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.9rem,5vw,3.8rem)", lineHeight: 1.15, letterSpacing: "-0.02em", marginBottom: 24, animation: "fade-up .6s .1s ease both" }}>
           Machine Learning &{" "}
@@ -217,6 +218,29 @@ function StatsTicker() {
   );
 }
 
+// ─── Workshop Gallery ─────────────────────────────────────────────────────────
+function Gallery() {
+  return (
+    <section className="sec" style={{ padding: "80px clamp(16px,6vw,80px) 0" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <SectionLabel>National Workshop 2021</SectionLabel>
+        <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.45rem,2.4vw,2.1rem)", marginBottom: 28 }}>Some of our speakers</h2>
+        <div className="gallery-grid">
+          {GALLERY.map(g => (
+            <figure key={g.src} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
+              <img src={g.src} alt={g.name} width="960" height="540" loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />
+              <figcaption style={{ padding: "14px 18px" }}>
+                <div style={{ fontWeight: 600 }}>{g.name}</div>
+                <div style={{ color: "var(--sub)", fontSize: ".85rem" }}>{g.note}</div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── About ────────────────────────────────────────────────────────────────────
 function About({ navigate }) {
   return (
@@ -237,7 +261,7 @@ function About({ navigate }) {
         <div style={{ position: "relative", width: "100%" }}>
           <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, padding: "28px clamp(16px,4vw,24px)", position: "relative", overflow: "hidden" }}>
             <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg,var(--accent),var(--accent2))" }} />
-            <div style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--muted)", marginBottom: 20, letterSpacing: ".08em" }}>// community.profile</div>
+            <div style={{ fontFamily: "var(--ff-mono)", fontSize: 12, color: "var(--muted)", marginBottom: 20, letterSpacing: ".08em" }}>// community.profile</div>
             {[["Founded","2018"],["Type","Non-Profit Community"],["Focus","ML · DS · AI"],["Location","Nepal (Global Network)"],["Contact","aimldsn@gmail.com"]].map(([k, v]) => (
               <div key={k} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "10px 0", borderBottom: "1px solid var(--border)", fontSize: ".9rem", gap: 12 }}>
                 <span style={{ color: "var(--muted)", fontFamily: "var(--ff-mono)", fontSize: 12, flexShrink: 0 }}>{k}</span>
@@ -342,7 +366,7 @@ function HomeEventsPreview({ navigate }) {
               <div style={{ padding: "22px 20px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                   <Tag color={ev.accent}>{ev.type}</Tag>
-                  <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--muted)" }}>{ev.date}</span>
+                  <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, color: "var(--muted)" }}>{ev.date}</span>
                 </div>
                 <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "1rem", marginBottom: 10, lineHeight: 1.35 }}>{ev.title}</h3>
                 <p style={{ color: "var(--sub)", fontSize: ".87rem", lineHeight: 1.7 }}>{ev.desc}</p>
@@ -424,7 +448,7 @@ function DedicatedTeamPage() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "48px clamp(16px,6vw,80px) 100px" }}>
         
         <div style={{ marginBottom: 40 }}>
-          <div style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 20 }}>Core members</div>
+          <div style={{ fontSize: 12, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 20 }}>Core members</div>
           <div className="team-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", gap: 20 }}>
             {TEAM.map((m, i) => (
               <a key={i} href={m.url || "#"} target="_blank" rel="noreferrer"
@@ -433,7 +457,7 @@ function DedicatedTeamPage() {
                 onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}>
                 
                 <div style={{
-                  width: "100%", aspectRatio: "1/1",
+                  width: "100%", height: 130,
                   background: `linear-gradient(135deg, ${m.color}15 0%, rgba(15,23,42,0.8) 100%)`,
                   borderBottom: "1px solid var(--border)",
                   display: "flex", alignItems: "center", justifyContent: "center",
@@ -458,7 +482,7 @@ function DedicatedTeamPage() {
                     <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 14, fontWeight: 500 }}>{m.role}</div>
                   </div>
                   <div>
-                    <div style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11, color: m.color, fontFamily: "var(--ff-mono)", background: `${m.color}12`, border: `1px solid ${m.color}25`, padding: "4px 10px", borderRadius: 6 }}>
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, color: m.color, fontFamily: "var(--ff-mono)", background: `${m.color}12`, border: `1px solid ${m.color}25`, padding: "4px 10px", borderRadius: 6 }}>
                       📍 {m.location || "Nepal"}
                     </div>
                   </div>
@@ -504,7 +528,7 @@ function DedicatedResearchCareerPage({ navigate }) {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "56px clamp(16px,6vw,80px) 100px" }}>
         
         <div style={{ marginBottom: 64 }}>
-          <div style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 24 }}>Research interests</div>
+          <div style={{ fontSize: 12, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 24 }}>Research interests</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
             {tracks.map((t, i) => (
               <div key={i} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, padding: 28, position: "relative", overflow: "hidden" }}>
@@ -699,7 +723,7 @@ function BlogList({ navigate }) {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "48px clamp(16px,6vw,80px)" }}>
         {filter === "All" && POSTS.length > 0 && (
           <div style={{ marginBottom: 40 }}>
-            <div style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 14 }}>Featured Post</div>
+            <div style={{ fontSize: 12, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 14 }}>Featured Post</div>
             <div className="featured-grid" onClick={() => navigate("article", POSTS[0])}
               style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, overflow: "hidden", cursor: "pointer", display: "grid", transition: "all .25s" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(79,156,249,0.35)"; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 20px 60px rgba(0,0,0,0.4)"; }}
@@ -717,19 +741,19 @@ function BlogList({ navigate }) {
                 <div>
                   <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap", alignItems: "center" }}>
                     <Tag color={POSTS[0].tagColor}>{POSTS[0].tag}</Tag>
-                    <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--muted)" }}>{POSTS[0].readTime}</span>
+                    <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, color: "var(--muted)" }}>{POSTS[0].readTime}</span>
                   </div>
                   <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.1rem,2vw,1.55rem)", lineHeight: 1.3, letterSpacing: "-0.02em", marginBottom: 12, color: "var(--text)" }}>{POSTS[0].title}</h2>
                   <p style={{ color: "var(--sub)", fontSize: ".9rem", lineHeight: 1.75, marginBottom: 20 }}>{POSTS[0].excerpt}</p>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <div style={{ width: 32, height: 32, borderRadius: "50%", background: `${POSTS[0].tagColor}22`, border: `1.5px solid ${POSTS[0].tagColor}44`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: 11, color: POSTS[0].tagColor, flexShrink: 0 }}>
+                    <div style={{ width: 32, height: 32, borderRadius: "50%", background: `${POSTS[0].tagColor}22`, border: `1.5px solid ${POSTS[0].tagColor}44`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: 12, color: POSTS[0].tagColor, flexShrink: 0 }}>
                       {POSTS[0].author ? POSTS[0].author.split(" ").map(w => w[0]).join("").slice(0, 2) : "AU"}
                     </div>
                     <div>
                       <div style={{ fontSize: 13, fontWeight: 500, color: "var(--text)" }}>{POSTS[0].author}</div>
-                      <div style={{ fontSize: 11, color: "var(--muted)" }}>{POSTS[0].date}</div>
+                      <div style={{ fontSize: 12, color: "var(--muted)" }}>{POSTS[0].date}</div>
                     </div>
                   </div>
                   <span style={{ color: "var(--accent)", fontSize: 13, fontWeight: 600 }}>Read →</span>
@@ -757,14 +781,14 @@ function BlogList({ navigate }) {
               <div style={{ padding: "20px", flex: 1, display: "flex", flexDirection: "column" }}>
                 <div style={{ display: "flex", gap: 8, marginBottom: 12, alignItems: "center", flexWrap: "wrap" }}>
                   <Tag color={post.tagColor}>{post.tag}</Tag>
-                  <span style={{ fontFamily: "var(--ff-mono)", fontSize: 10, color: "var(--muted)" }}>{post.readTime}</span>
+                  <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, color: "var(--muted)" }}>{post.readTime}</span>
                 </div>
                 <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "1.02rem", lineHeight: 1.35, letterSpacing: "-0.01em", marginBottom: 10, color: "var(--text)" }}>{post.title}</h3>
                 <p style={{ color: "var(--sub)", fontSize: ".87rem", lineHeight: 1.7, marginBottom: 16, display: "-webkit-box", WebkitLineClamp: "3", WebkitBoxOrient: "vertical", overflow: "hidden" }}>{post.excerpt}</p>
                 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 12, borderTop: "1px solid var(--border)", marginTop: "auto" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <div style={{ width: 26, height: 26, borderRadius: "50%", background: `${post.tagColor}20`, border: `1.5px solid ${post.tagColor}44`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: 10, color: post.tagColor, flexShrink: 0 }}>
+                    <div style={{ width: 26, height: 26, borderRadius: "50%", background: `${post.tagColor}20`, border: `1.5px solid ${post.tagColor}44`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: 12, color: post.tagColor, flexShrink: 0 }}>
                       {post.author ? post.author.split(" ").map(w => w[0]).join("").slice(0, 2) : "AU"}
                     </div>
                     <span style={{ fontSize: 12, color: "var(--muted)" }}>{post.date}</span>
@@ -807,8 +831,8 @@ function ArticleView({ post, navigate }) {
           </div>
           <div style={{ display: "flex", gap: 10, marginBottom: 18, flexWrap: "wrap", alignItems: "center" }}>
             <Tag color={post.tagColor}>{post.tag}</Tag>
-            <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--muted)" }}>{post.readTime}</span>
-            <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--muted)" }}>· {post.date}</span>
+            <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, color: "var(--muted)" }}>{post.readTime}</span>
+            <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, color: "var(--muted)" }}>· {post.date}</span>
           </div>
           <h1 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.5rem,3.5vw,2.6rem)", lineHeight: 1.2, letterSpacing: "-0.025em", marginBottom: 16, color: "var(--text)" }}>{post.title}</h1>
           <p style={{ color: "var(--sub)", fontSize: "clamp(.92rem,1.5vw,1.05rem)", lineHeight: 1.7, marginBottom: 24, maxWidth: 680 }}>{post.excerpt}</p>
@@ -834,7 +858,7 @@ function ArticleView({ post, navigate }) {
         <article className="article-body" dangerouslySetInnerHTML={{ __html: post.content }} style={{ minWidth: 0 }} />
         <aside className="article-sidebar">
           <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 14, padding: "18px", marginBottom: 18 }}>
-            <div style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--accent)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 12 }}>About this post</div>
+            <div style={{ fontFamily: "var(--ff-mono)", fontSize: 12, color: "var(--accent)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 12 }}>About this post</div>
             {[["Category", post.tag], ["Author", post.author], ["Read time", post.readTime], ["Published", post.date]].map(([k, v]) => (
               <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "7px 0", borderBottom: "1px solid var(--border)", fontSize: ".83rem", gap: 8 }}>
                 <span style={{ color: "var(--muted)", flexShrink: 0 }}>{k}</span>
@@ -843,7 +867,7 @@ function ArticleView({ post, navigate }) {
             ))}
           </div>
           <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 14, padding: "18px", marginBottom: 18 }}>
-            <div style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--accent)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 14 }}>More Posts</div>
+            <div style={{ fontFamily: "var(--ff-mono)", fontSize: 12, color: "var(--accent)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 14 }}>More Posts</div>
             {others.map((p, i) => (
               <div key={p.id} onClick={() => navigate("article", p)}
                 style={{ paddingBottom: i < others.length - 1 ? 14 : 0, marginBottom: i < others.length - 1 ? 14 : 0, borderBottom: i < others.length - 1 ? "1px solid var(--border)" : "none", cursor: "pointer" }}>
@@ -1109,6 +1133,7 @@ export default function App() {
         <>
           <Hero navigate={navigate} />
           <StatsTicker />
+          <Gallery />
           <About navigate={navigate} />
           <Mission />
           <History />
@@ -1120,7 +1145,7 @@ export default function App() {
       )}
       {page === "team"             && <><DedicatedTeamPage /><Footer navigate={navigate} /></>}
       {page === "research-career"  && <><DedicatedResearchCareerPage navigate={navigate} /><Footer navigate={navigate} /></>}
-      {page === "events"           && <><DedicatedEventsPage navigate={navigate} /><Footer navigate={navigate} /></>}
+      {page === "events"           && <><DedicatedEventsPage navigate={navigate} /><Gallery /><Footer navigate={navigate} /></>}
       {page === "blog"             && <><BlogList           navigate={navigate} /><Footer navigate={navigate} /></>}
       {page === "article"          && <><ArticleView post={activePost} navigate={navigate} /><Footer navigate={navigate} /></>}
       {page === "join"             && <><MembershipForm    navigate={navigate} /><Footer navigate={navigate} /></>}
