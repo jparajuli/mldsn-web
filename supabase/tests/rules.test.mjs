@@ -14,11 +14,12 @@ await db.exec(`
     $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
   grant usage on schema auth, public to anon, authenticated, service_role;
   grant execute on function auth.uid() to anon, authenticated;
-  -- Supabase grants everything on new public tables by default; the migration must undo that.
-  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  -- Older Supabase projects grant everything on new public tables; the migrations must undo that
+  -- for visitors and members. Newer ones give the server nothing, so the migrations must grant it.
+  alter default privileges in schema public grant all on tables to anon, authenticated;
   alter default privileges in schema public grant execute on functions to anon, authenticated;
 `);
-for (const file of ["0001_signin_roles.sql", "0002_blocking_announcements.sql"]) {
+for (const file of ["0001_signin_roles.sql", "0002_blocking_announcements.sql", "0003_server_access.sql"]) {
   await db.exec(fs.readFileSync(new URL(`../migrations/${file}`, import.meta.url), "utf8"));
 }
 
@@ -175,4 +176,17 @@ test("bad links are refused and only one email send can run at a time", async ()
   await assert.rejects(as(BIR, "insert into announcements (title, body, link) values ('a', 'b', 'javascript:alert(1)')"), /check constraint/);
   await db.query("insert into announcements (title, body, status) values ('one', 'b', 'preparing')");
   await assert.rejects(db.query("insert into announcements (title, body, status) values ('two', 'b', 'preparing')"), /one_send_at_a_time/);
+});
+
+test("the server can do what sending needs, and no more", async () => {
+  await server("select role from member_roles");
+  await server("select * from announcements where status = 'draft'");
+  await server("update announcements set status = status where false");
+  await server("insert into mail_contacts values ('t@example.com', $1, 1) on conflict (email) do update set consent_id = 2", [CHA]);
+  await server("select * from mail_contacts");
+  await server("delete from mail_contacts");
+  await server("insert into activity_log (action) values ('announcement sent')");
+  await server("select record_unsubscribe($1)", [CHA]);
+  await assert.rejects(server("select * from profiles"), /permission denied/);
+  await assert.rejects(server("delete from announcements"), /permission denied/);
 });

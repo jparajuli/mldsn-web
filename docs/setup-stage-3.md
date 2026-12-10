@@ -7,6 +7,7 @@ repository. They go only into Vercel's settings.
 Supabase > SQL Editor > paste all of `supabase/migrations/0002_blocking_announcements.sql`
 and press **Run** once. The preview and the live site share one database; this change
 does not break the live site.
+Then do the same with `supabase/migrations/0003_server_access.sql`.
 
 ## 2. Resend account and sending domain
 1. Sign up at resend.com (free).

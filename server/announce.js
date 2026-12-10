@@ -31,6 +31,8 @@ export function createHandler({ env = process.env, fetch = globalThis.fetch, wai
     const data = text ? JSON.parse(text) : null;
     if (!res.ok) {
       if (data?.code === "23505" && /one_send_at_a_time/.test(data.message)) throw new Stop(409, "Another announcement is being sent. Finish or cancel it first.");
+      // Table and rule names only; no member details.
+      console.error("database refused:", method, path.split("?")[0], res.status, data?.code, data?.message);
       throw new Stop(502, "The database did not accept the request.");
     }
     return data;
