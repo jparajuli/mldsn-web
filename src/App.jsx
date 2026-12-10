@@ -8,7 +8,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyIe2O-zXZ4ogW
 import "./styles/global.css";
 import { LOGO_URL } from "./data/logo.js";
 import { POSTS } from "./data/posts.js";
-import { GALLERY } from "./data/gallery.js";
+import { GALLERY, HERO_PHOTO, KIST_PHOTOS, LECTURE_PHOTOS } from "./data/gallery.js";
 import { EVENTS, TEAM, STATS, MISSION_ITEMS, TIMELINE, TIMELINE_COLORS } from "./data/siteData.js";
 
 const ACADEMY_URL = "https://mountech.com.np/";
@@ -178,7 +178,8 @@ function Hero({ navigate }) {
       <svg style={{ position: "absolute", bottom: 0, left: 0, width: "100%", opacity: .04, pointerEvents: "none" }} viewBox="0 0 1440 220" preserveAspectRatio="none">
         <polygon points="0,220 180,80 320,160 480,40 620,130 760,20 900,110 1080,50 1260,120 1440,60 1440,220" fill="white" />
       </svg>
-      <div style={{ maxWidth: 860, position: "relative", zIndex: 1, width: "100%" }}>
+      <div className="hero-grid" style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1, width: "100%" }}>
+        <div>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 28, padding: "6px 14px", borderRadius: 20, background: "rgba(79,156,249,0.08)", border: "1px solid rgba(79,156,249,0.25)", animation: "fade-up .5s ease both" }}>
           <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--green)", animation: "pulse-dot 2s ease-in-out infinite", flexShrink: 0 }} />
           <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, letterSpacing: ".12em", color: "var(--accent)", textTransform: "uppercase" }}>Est. 2018 · Kathmandu, Nepal</span>
@@ -195,6 +196,11 @@ function Hero({ navigate }) {
           <Btn onClick={() => navigate("join")} primary style={{ flex: "1 1 auto", minWidth: 160 }}>Become a Member</Btn>
           <Btn onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })} style={{ flex: "1 1 auto", minWidth: 140 }}>Learn More ↓</Btn>
         </div>
+        </div>
+        <figure style={{ animation: "fade-up .6s .2s ease both" }}>
+          <img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} width="960" height="720" style={{ display: "block", width: "100%", height: "auto", borderRadius: 20, border: "1px solid var(--border2)", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }} />
+          <figcaption style={{ color: "var(--muted)", fontSize: ".85rem", marginTop: 10 }}>National Workshop at KIST College, Kathmandu</figcaption>
+        </figure>
       </div>
     </section>
   );
@@ -215,6 +221,28 @@ function StatsTicker() {
         ))}
       </div>
     </div>
+  );
+}
+
+// ─── In-person Photos ─────────────────────────────────────────────────────────
+function KistPhotos() {
+  return (
+    <section className="sec" style={{ padding: "80px clamp(16px,6vw,80px) 0" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <SectionLabel>In Person</SectionLabel>
+        <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.45rem,2.4vw,2.1rem)", marginBottom: 28 }}>Learning together</h2>
+        <div className="lecture-row">
+          {LECTURE_PHOTOS.map(p => (
+            <img key={p.src} src={p.src} alt={p.alt} width="1200" height="556" loading="lazy" style={{ display: "block", width: "100%", height: "auto", borderRadius: 14, border: "1px solid var(--border)" }} />
+          ))}
+        </div>
+        <div className="photo-row">
+          {KIST_PHOTOS.map(p => (
+            <img key={p.src} src={p.src} alt={p.alt} width="960" height="720" loading="lazy" style={{ display: "block", width: "100%", height: "auto", borderRadius: 14, border: "1px solid var(--border)" }} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -1133,6 +1161,7 @@ export default function App() {
         <>
           <Hero navigate={navigate} />
           <StatsTicker />
+          <KistPhotos />
           <Gallery />
           <About navigate={navigate} />
           <Mission />
@@ -1145,7 +1174,7 @@ export default function App() {
       )}
       {page === "team"             && <><DedicatedTeamPage /><Footer navigate={navigate} /></>}
       {page === "research-career"  && <><DedicatedResearchCareerPage navigate={navigate} /><Footer navigate={navigate} /></>}
-      {page === "events"           && <><DedicatedEventsPage navigate={navigate} /><Gallery /><Footer navigate={navigate} /></>}
+      {page === "events"           && <><DedicatedEventsPage navigate={navigate} /><KistPhotos /><Gallery /><Footer navigate={navigate} /></>}
       {page === "blog"             && <><BlogList           navigate={navigate} /><Footer navigate={navigate} /></>}
       {page === "article"          && <><ArticleView post={activePost} navigate={navigate} /><Footer navigate={navigate} /></>}
       {page === "join"             && <><MembershipForm    navigate={navigate} /><Footer navigate={navigate} /></>}
