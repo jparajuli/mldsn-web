@@ -13,6 +13,7 @@ import CodeOfConduct from "./pages/CodeOfConduct.jsx";
 import Account from "./pages/Account.jsx";
 import Members from "./pages/Members.jsx";
 import Privacy from "./pages/Privacy.jsx";
+import Terms from "./pages/Terms.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 // Fixed pages. The description is used by search engines and link previews.
@@ -26,6 +27,7 @@ export const PAGES = {
   "research-career": { view: Research, title: "Research and careers", description: "Research interests and ways to work with MLDSN Nepal." },
   "code-of-conduct": { view: CodeOfConduct, title: "Code of conduct", description: "What we expect from everyone who takes part in MLDSN Nepal." },
   privacy: { view: Privacy, title: "Privacy", description: "What MLDSN Nepal stores about you and the choices you have." },
+  terms: { view: Terms, title: "Terms of service", description: "The terms for using the MLDSN Nepal website and member accounts." },
   // hidden: kept out of search engines and the sitemap
   account: { view: Account, title: "Your account", description: "Sign in to your MLDSN Nepal member account.", hidden: true },
   "admin/members": { view: Members, title: "Members", description: "For MLDSN Nepal admins.", hidden: true },

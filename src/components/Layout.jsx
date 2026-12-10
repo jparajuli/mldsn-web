@@ -53,6 +53,7 @@ export function Footer() {
             <li><a href="/research-career">Research and careers</a></li>
             <li><a href="/code-of-conduct">Code of conduct</a></li>
             <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/terms">Terms of service</a></li>
           </ul>
         </div>
         <div className="partner">
