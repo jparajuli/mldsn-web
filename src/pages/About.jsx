@@ -17,8 +17,8 @@ export default function About() {
         <section className="section" style={{ marginTop: 24 }}>
           <h2>MLDSN and MounTech Solution</h2>
           <div className="prose">
-            <p>MounTech Solution is an engineering consultancy in Kathmandu, founded in 2019. It offers technology advice, applied AI and research, and training through MounTech Academy.</p>
-            <p>MLDSN Nepal is its non-profit community partner. The community runs the National Workshop on Machine Learning and Data Science, co-organised with MounTech Solution.</p>
+            <p>MounTech Solution is an engineering consultancy in Kathmandu, registered as a company in 2019. It offers technology advice, applied AI and research, and training through MounTech Academy.</p>
+            <p>MLDSN Nepal started with its first workshop in 2018 and is MounTech’s non-profit community partner. The community runs the National Workshop on Machine Learning and Data Science, co-organised with MounTech Solution.</p>
             <p><a href={MOUNTECH_URL} target="_blank" rel="noreferrer">mountech.com.np</a> · <a href={ACADEMY_URL} target="_blank" rel="noreferrer">MounTech Academy</a></p>
           </div>
         </section>

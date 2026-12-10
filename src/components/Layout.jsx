@@ -59,7 +59,7 @@ export function Footer() {
           <p>The community page of <a href={MOUNTECH_URL} target="_blank" rel="noreferrer">MounTech Solution</a>. <a href={ACADEMY_URL} target="_blank" rel="noreferrer">MounTech Academy</a></p>
         </div>
       </div>
-      <p>© 2026 MLDSN Nepal. A non-profit community, founded in 2018.</p>
+      <p>© 2026 MLDSN Nepal. A non-profit community, started with our first workshop in 2018.</p>
     </footer>
   );
 }
