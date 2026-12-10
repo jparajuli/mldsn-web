@@ -5,7 +5,6 @@ export default function Privacy() {
     <div className="wrap page">
       <div className="prose">
         <h1>Privacy</h1>
-        <p className="muted">Draft, waiting for approval by the organisers.</p>
         <p>MLDSN Nepal stores only what it needs to run the community. You can read the public pages without an account.</p>
 
         <h2>If you use the Join form</h2>
