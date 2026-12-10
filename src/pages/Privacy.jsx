@@ -20,11 +20,17 @@ export default function Privacy() {
         </ul>
         <p>Accounts are stored with Supabase, and the website is hosted by Vercel. Your browser keeps you signed in until you sign out.</p>
 
+        <h2>If you agree to email</h2>
+        <p>We send announcements with Resend, which receives your email address and first name. Every announcement has an unsubscribe link. If you untick email, delete your account or are removed, your address is deleted from Resend's contact list when the next announcement is sent.</p>
+
+        <h2>Backups</h2>
+        <p>We keep encrypted copies of the member database, in GitHub and Google Drive. Details you delete leave these copies within about 8 weeks.</p>
+
         <h2>If you sign in with Google</h2>
         <p><strong>What MLDSN Nepal receives.</strong> Only your basic Google profile: your name, email address, profile picture link and Google account ID. We do not receive your password, and we do not ask for access to your email, contacts, calendar or files.</p>
         <p><strong>How we use it.</strong> To create your member account, sign you in and fill in your name. We use your email address to identify your account, and to email you about events only if you agree.</p>
         <p><strong>How we store it.</strong> In our database at Supabase, over encrypted connections, with rules that limit who can read it. We keep it until you delete your account.</p>
-        <p><strong>How we share it.</strong> Supabase stores it and Vercel hosts the website, on our behalf. We do not sell it, use it for advertising or use it to train AI models.</p>
+        <p><strong>How we share it.</strong> Supabase stores it, Vercel hosts the website and, if you agree to email, Resend sends it, on our behalf. We do not sell it, use it for advertising or use it to train AI models.</p>
         <p><strong>How to remove it.</strong> Delete your account on <a href="/account">your account page</a>, or write to us. You can also remove our access in your <a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer">Google Account settings</a>.</p>
 
         <h2>Who can see your details</h2>

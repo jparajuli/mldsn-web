@@ -7,18 +7,20 @@ import { PGlite } from "@electric-sql/pglite";
 
 const db = new PGlite();
 await db.exec(`
-  create role anon; create role authenticated;
+  create role anon; create role authenticated; create role service_role bypassrls;
   create schema auth;
   create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb);
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
-  grant usage on schema auth, public to anon, authenticated;
+  grant usage on schema auth, public to anon, authenticated, service_role;
   grant execute on function auth.uid() to anon, authenticated;
   -- Supabase grants everything on new public tables by default; the migration must undo that.
-  alter default privileges in schema public grant all on tables to anon, authenticated;
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
   alter default privileges in schema public grant execute on functions to anon, authenticated;
 `);
-await db.exec(fs.readFileSync(new URL("../migrations/0001_signin_roles.sql", import.meta.url), "utf8"));
+for (const file of ["0001_signin_roles.sql", "0002_blocking_announcements.sql"]) {
+  await db.exec(fs.readFileSync(new URL(`../migrations/${file}`, import.meta.url), "utf8"));
+}
 
 const ADMIN = "00000000-0000-0000-0000-00000000000a";
 const ANU = "00000000-0000-0000-0000-00000000000b";
@@ -98,4 +100,79 @@ test("deleting an account removes that person's records only", async () => {
     assert.deepEqual(ids, [ADMIN, BIR], table);
   }
   assert.equal((await as(ADMIN, "select * from email_consents")).rows.length, 0);
+});
+
+// Stage 3. At this point ADMIN and BIR (organiser) remain.
+const CHA = "00000000-0000-0000-0000-00000000000d";
+const addCha = () => db.query("insert into auth.users values ($1, 'Cha@Example.com', '{}')", [CHA]);
+const server = async (sql, params) => {
+  await db.exec("reset role; set role service_role");
+  try { return (await db.query(sql, params)).rows; } finally { await db.exec("reset role"); }
+};
+
+test("only an admin can block or remove, and never themselves", async () => {
+  await addCha();
+  await assert.rejects(as(BIR, "select set_blocked($1, true)", [CHA]), /Only an admin/);
+  await assert.rejects(as(BIR, "select remove_member($1)", [CHA]), /Only an admin/);
+  await assert.rejects(as(ADMIN, "select set_blocked($1, true)", [ADMIN]), /yourself/);
+  await assert.rejects(as(ADMIN, "select remove_member($1)", [ADMIN]), /your own account/);
+  await assert.rejects(as(null, "select set_blocked($1, true)", [CHA]), /permission denied/);
+  await assert.rejects(as(CHA, "insert into member_blocks (user_id) values ($1)", [BIR]), /permission denied/);
+});
+
+test("a blocked person loses their role, cannot edit or opt in, but can leave", async () => {
+  await as(ADMIN, "select set_role($1, 'organiser')", [CHA]);
+  await as(CHA, "select set_email_consent(true)");
+  assert.equal((await server("select email from mail_recipients()")).map(r => r.email).includes("cha@example.com"), true);
+  await as(ADMIN, "select set_blocked($1, true)", [CHA]);
+  assert.equal((await as(CHA, "select role from member_roles")).rows[0].role, "member");
+  assert.equal((await as(CHA, "select is_blocked() b")).rows[0].b, true);
+  assert.equal((await as(CHA, "update profiles set phone = '1' where id = $1", [CHA])).affectedRows, 0);
+  await assert.rejects(as(CHA, "select set_email_consent(true)"), /blocked/);
+  await assert.rejects(as(ADMIN, "select set_role($1, 'admin')", [CHA]), /Unblock/);
+  assert.deepEqual(await server("select email from mail_recipients()"), [], "blocked people are not emailed");
+  await as(ADMIN, "select set_blocked($1, false)", [CHA]);
+  assert.equal((await as(CHA, "update profiles set phone = '1' where id = $1", [CHA])).affectedRows, 1);
+  await as(ADMIN, "select set_blocked($1, true)", [CHA]);
+  await as(CHA, "select set_email_consent(false)");
+  await as(CHA, "select delete_my_account()");
+});
+
+test("an admin can remove a member and their records", async () => {
+  await addCha();
+  await as(ADMIN, "select remove_member($1)", [CHA]);
+  assert.equal((await db.query("select * from profiles where id = $1", [CHA])).rows.length, 0);
+  assert.equal((await as(ADMIN, "select * from activity_log where action = 'member removed'")).rows.length, 1);
+});
+
+test("members and visitors cannot write announcements or reach the mailing list", async () => {
+  await addCha();
+  await assert.rejects(as(CHA, "insert into announcements (title, body) values ('a', 'b')"), /row-level security/);
+  await assert.rejects(as(null, "insert into announcements (title, body) values ('a', 'b')"), /permission denied/);
+  for (const who of [null, CHA, ADMIN]) {
+    for (const sql of ["select * from mail_recipients()", "select * from mail_contacts", `select record_unsubscribe('${CHA}')`]) {
+      await assert.rejects(as(who, sql), /permission denied/, sql);
+    }
+  }
+});
+
+test("a draft is private until published, and cannot be edited afterwards", async () => {
+  const { rows: [{ id }] } = await as(BIR, "insert into announcements (title, body, send_email) values ('Hello', 'Text', false) returning id");
+  assert.equal((await as(null, "select id, title from announcements")).rows.length, 0);
+  assert.equal((await as(CHA, "select * from announcements")).rows.length, 0);
+  await assert.rejects(as(BIR, "update announcements set status = 'sent' where id = $1", [id]), /permission denied/);
+  await assert.rejects(as(CHA, "select publish_announcement($1)", [id]), /Only organisers/);
+  await as(BIR, "select publish_announcement($1)", [id]);
+  assert.equal((await as(null, "select id, title from announcements")).rows.length, 1);
+  await assert.rejects(as(null, "select created_by from announcements"), /permission denied/);
+  assert.equal((await as(BIR, "update announcements set title = 'x' where id = $1", [id])).affectedRows, 0);
+  assert.equal((await as(BIR, "delete from announcements where id = $1", [id])).affectedRows, 0);
+  await as(BIR, "select unpublish_announcement($1)", [id]);
+  assert.equal((await as(null, "select id from announcements")).rows.length, 0);
+});
+
+test("bad links are refused and only one email send can run at a time", async () => {
+  await assert.rejects(as(BIR, "insert into announcements (title, body, link) values ('a', 'b', 'javascript:alert(1)')"), /check constraint/);
+  await db.query("insert into announcements (title, body, status) values ('one', 'b', 'preparing')");
+  await assert.rejects(db.query("insert into announcements (title, body, status) values ('two', 'b', 'preparing')"), /one_send_at_a_time/);
 });

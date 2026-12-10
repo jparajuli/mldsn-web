@@ -67,7 +67,7 @@ function SignIn({ supabase }) {
 }
 
 function SignedIn({ account }) {
-  const { supabase, profile, role } = account;
+  const { supabase, profile, role, blocked } = account;
   const [form, setForm] = useState(profile);
   const [consents, setConsents] = useState(account.consents);
   const [saved, setSaved] = useState(null);
@@ -110,8 +110,16 @@ function SignedIn({ account }) {
   return (
     <>
       <p className="lede">Signed in as {profile.email}. Your role: {role}.</p>
-      {role === "admin" && <p><a href="/admin/members">Manage members</a></p>}
+      {role !== "member" && (
+        <p className="actions">
+          <a href="/admin/announcements">Send an announcement</a>
+          {role === "admin" && <a href="/admin/members">Manage members</a>}
+        </p>
+      )}
 
+      {blocked ? (
+        <p className="error">An admin has blocked this account. You can still download or delete your data below. If you think this is a mistake, write to {EMAIL}.</p>
+      ) : <>
       <form className="form" onSubmit={save}>
         <fieldset>
           <legend>Your details</legend>
@@ -148,6 +156,7 @@ function SignedIn({ account }) {
         </div>
         {mailNote && <p className={mailNote.bad ? "error" : "notice"} role="status">{mailNote.text}</p>}
       </section>
+      </>}
 
       <section className="section">
         <h2>Your data</h2>

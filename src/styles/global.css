@@ -169,7 +169,7 @@ figcaption { color: var(--soft); font-size: .9rem; margin-top: 8px; }
 .form + .error, .form .error { margin-top: 16px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .button.quiet { background: transparent; color: var(--pine); }
-.button.quiet:hover { color: #fff; }
+.button.quiet:hover { color: #fff; background: #0F4C3A; }
 .button.danger { background: var(--brick); border-color: var(--brick); }
 .button.danger:disabled, .button:disabled[type="submit"] { cursor: default; }
 summary { cursor: pointer; color: var(--brick); }
@@ -180,3 +180,15 @@ details .form { margin-top: 12px; }
 .role-pick { display: flex; gap: 10px; align-items: center; }
 .role-pick select { padding: 7px 10px; font: 1rem var(--sans); color: var(--ink); background: #fff; border: 1px solid #8C8577; border-radius: 4px; }
 .page > .lede + p { margin-bottom: 20px; }
+
+/* announcements */
+.form textarea { display: block; width: 100%; margin-top: 4px; padding: 9px 12px; font: 400 1rem var(--sans); color: var(--ink); background: #fff; border: 1px solid #8C8577; border-radius: 4px; resize: vertical; }
+.form > label { margin-bottom: 14px; }
+.preview { max-width: 720px; margin: 8px 0 16px; }
+.preview iframe { width: 100%; height: 440px; border: 1px solid var(--rule); background: #fff; margin-top: 8px; }
+.confirm { max-width: 720px; border: 2px solid var(--brick); border-radius: 4px; padding: 16px; margin: 16px 0; }
+.member-list .confirm { flex-basis: 100%; margin: 0; }
+.member-list .role-pick { flex-wrap: wrap; }
+.announcement { border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 24px; overflow-wrap: anywhere; }
+.keep-lines { white-space: pre-line; }
+.member-list li > div:first-child { min-width: 0; overflow-wrap: anywhere; }

@@ -12,6 +12,8 @@ import Join from "./pages/Join.jsx";
 import CodeOfConduct from "./pages/CodeOfConduct.jsx";
 import Account from "./pages/Account.jsx";
 import Members from "./pages/Members.jsx";
+import Announcements from "./pages/Announcements.jsx";
+import Compose from "./pages/Compose.jsx";
 import Privacy from "./pages/Privacy.jsx";
 import Terms from "./pages/Terms.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -29,13 +31,18 @@ export const PAGES = {
   privacy: { view: Privacy, title: "Privacy", description: "What MLDSN Nepal stores about you and the choices you have." },
   terms: { view: Terms, title: "Terms of service", description: "The terms for using the MLDSN Nepal website and member accounts." },
   // hidden: kept out of search engines and the sitemap
+  announcements: { view: Announcements, title: "Announcements", description: "News from MLDSN Nepal.", hidden: true },
   account: { view: Account, title: "Your account", description: "Sign in to your MLDSN Nepal member account.", hidden: true },
   "admin/members": { view: Members, title: "Members", description: "For MLDSN Nepal admins.", hidden: true },
+  "admin/announcements": { view: Compose, title: "Send an announcement", description: "For MLDSN Nepal organisers.", hidden: true },
 };
 
 export function route(path) {
   const clean = path.replace(/^\/+|\/+$/g, "");
-  if (clean === "admin/members") return { section: "account", title: PAGES[clean].title, view: <Members /> };
+  if (clean.startsWith("admin/") && PAGES[clean]) {
+    const Admin = PAGES[clean].view;
+    return { section: "account", title: PAGES[clean].title, view: <Admin /> };
+  }
   let [section = "", id, extra] = clean.split("/");
   if (section === "team") section = "people"; // old address
   const missing = { section: "", title: "Page not found", view: <NotFound /> };

@@ -50,6 +50,7 @@ export function Footer() {
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             <li>{PHONE}</li>
             <li><a href={FACEBOOK_URL} target="_blank" rel="noreferrer">MLDSN on Facebook</a></li>
+            {ACCOUNT_LINK_ON && <li><a href="/announcements">Announcements</a></li>}
             <li><a href="/research-career">Research and careers</a></li>
             <li><a href="/code-of-conduct">Code of conduct</a></li>
             <li><a href="/privacy">Privacy</a></li>

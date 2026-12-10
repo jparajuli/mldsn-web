@@ -13,14 +13,16 @@ export function useAccount() {
     async function load(supabase, session) {
       if (!session) return live && setState({ status: "out", supabase });
       const id = session.user.id;
-      const [profile, role, consent] = await Promise.all([
+      const [profile, role, consent, block] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", id).maybeSingle(),
         supabase.from("member_roles").select("role").eq("user_id", id).maybeSingle(),
         supabase.from("email_consents").select("granted, source, created_at").eq("user_id", id).order("id"),
+        // The database enforces a block; this only decides what the page shows.
+        supabase.from("member_blocks").select("user_id").eq("user_id", id).maybeSingle(),
       ]);
       if (!live) return;
       if (profile.error || role.error || consent.error || !profile.data) return setState({ status: "error", supabase });
-      setState({ status: "in", supabase, profile: profile.data, role: role.data?.role ?? "member", consents: consent.data });
+      setState({ status: "in", supabase, profile: profile.data, role: role.data?.role ?? "member", consents: consent.data, blocked: Boolean(block.data) });
     }
 
     getClient().then(supabase => {
