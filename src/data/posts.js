@@ -29,6 +29,8 @@ function inlineFormat(text) {
 }
 
 function parseMarkdown(md) {
+  // A post already written in HTML is used as it is.
+  if (md.trim().startsWith("<")) return md;
   const lines = md.split("\n");
   let html = "";
   let i = 0;

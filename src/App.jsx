@@ -5,153 +5,13 @@ import { useState, useEffect, useCallback } from "react";
 // ==============================================================================
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyIe2O-zXZ4ogWxqZ7EdiU9G560etqzpkN6LSI4wPBGPU8aI4u1J1AvL99sXRbMIjX8g/exec";
 
-// ─── CRITICAL ASSET RESOLUTION ZONE ───────────────────────────────────────────
-import groupPhoto from "./assets/images/group-2026.jpeg";
-
-// ─── STYLES & DATA WILDCARDS ──────────────────────────────────────────────────
 import "./styles/global.css";
-import * as logoModule  from "./data/logo.js";
-import * as postsModule from "./data/posts.js";
-import * as siteModule  from "./data/siteData.js";
+import { LOGO_URL } from "./data/logo.js";
+import { POSTS } from "./data/posts.js";
+import { EVENTS, TEAM, STATS, MISSION_ITEMS, TIMELINE, TIMELINE_COLORS } from "./data/siteData.js";
 
-// ─── DATA RESOLUTION AND REGISTRY FROM OFFICIAL ENTRY HUB ─────────────────────
-const SCRAPED_EVENTS = [
-  {
-    title: "5th National Workshop on Machine Learning and Data Science (NWMLDS - 2026)",
-    desc: "Nepal's flagship annual multi-day intensive workshop track. Bringing together global researchers, deep learning engineers, and computational scholars to share insights, lead masterclasses, and mentor local taskforce projects.",
-    year: "2026 (TBD)",
-    type: "Workshop",
-    accent: "var(--accent)",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2022"
-  },
-  {
-    title: "1-Day National Workshop on AI and Emerging Technologies",
-    desc: "An advanced technical intensive focus track held on April 20, 2024. Delved deep into Generative AI implementations, deployment architectures, large scale text structures, and local engineering pipeline operations.",
-    year: "2024",
-    type: "Workshop",
-    accent: "var(--green)",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/1day_workshop"
-  },
-  {
-    title: "1-Day International Symposium on AI, Machine Learning and Data Science",
-    desc: "A high-level international knowledge-exchange summit launched on June 8, 2023. Bridged collaborative efforts between regional infrastructure founders, international research labs, and academic engineering heads.",
-    year: "2023",
-    type: "Symposium",
-    accent: "var(--accent2)",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/1day_symposium_ltu"
-  },
-  {
-    title: "4th National Workshop on Machine Learning and Data Science (NWMLDS - 2021)",
-    desc: "A massive 5-day specialized virtual event held from September 15-19, 2021. Featured elite panels covering Computer Vision, NLP architecture, Deep Reinforcement Learning, and practical systems deployment in Healthcare and Financial spaces.",
-    year: "2021",
-    type: "Workshop",
-    accent: "var(--accent)",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2021"
-  },
-  {
-    title: "3rd National Workshop on Machine Learning and Data Science (NWMLDS - 2020)",
-    desc: "Launched virtually from July 30 to August 3, 2020, to adapt to global constraints. This 5-day event centralized on Big Data architecture pipelines, real-time PySpark parsing workflows, cloud services setup, and live group hack projects.",
-    year: "2020",
-    type: "Workshop",
-    accent: "var(--orange)",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2020"
-  },
-  {
-    title: "2nd National Workshop on Machine Learning and Data Science (NWMLDS - 2019)",
-    desc: "An intensive in-person project-oriented training and abstract presentation forum held from July 10-14, 2019, at KIST College, Kathmandu. Promoted collaborative student team networks and industry alignment.",
-    year: "2019",
-    type: "Workshop",
-    accent: "var(--accent2)",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2019"
-  },
-  {
-    title: "1st National Workshop on Machine Learning and Data Science (NWMLDS - 2018)",
-    desc: "The historic founding event held from May 9-11, 2018, at KIST College. This inaugural 3-day workshop initialized the framework for the entire MLDSN community pipeline, establishing initial academic ties across the Kathmandu valley.",
-    year: "2018",
-    type: "Workshop",
-    accent: "var(--green)",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2018"
-  }
-];
-
-// ─── UNIVERSAL INTERFACE FAULT-TOLERANT RESOLVER LAYER ────────────────────────
-const extractArray = (moduleObj, key) => {
-  if (!moduleObj) return [];
-  if (Array.isArray(moduleObj[key])) return moduleObj[key];
-  if (moduleObj.default && Array.isArray(moduleObj.default[key])) return moduleObj.default[key];
-  return [];
-};
-
-const extractString = (moduleObj, key) => {
-  if (!moduleObj) return "";
-  if (typeof moduleObj[key] === "string") return moduleObj[key];
-  if (moduleObj.default && typeof moduleObj.default[key] === "string") return moduleObj.default[key];
-  return "";
-};
-
-const rawPosts    = extractArray(postsModule, "POSTS");
-const rawEvents   = extractArray(siteModule, "ALL_EVENTS").length ? extractArray(siteModule, "ALL_EVENTS") : extractArray(siteModule, "EVENTS");
-const rawTeam     = extractArray(siteModule, "TEAM");
-const rawStats    = extractArray(siteModule, "STATS");
-const rawMission  = extractArray(siteModule, "MISSION_ITEMS").length ? extractArray(siteModule, "MISSION_ITEMS") : extractArray(siteModule, "MISSION");
-const rawTimeline = extractArray(siteModule, "TIMELINE");
-const LOGO_URL    = extractString(logoModule, "LOGO_URL");
-
-// Normalize incoming site entries and load scraped dataset as standard fallback
-const safeEvents = rawEvents.length 
-  ? rawEvents.map(ev => ({
-      title:  ev.title || ev.name || "Untitled Event",
-      desc:   ev.desc || ev.description || ev.details || "No details provided.",
-      year:   ev.year || ev.date || ev.time || "2026",
-      type:   ev.type || ev.category || ev.tag || "Event",
-      accent: ev.accent || ev.color || "var(--accent)",
-      url:    ev.url || ev.link || ev.href || ""
-    }))
-  : SCRAPED_EVENTS;
-
-// LLM Post Image Fault-Tolerant Transit Fallback Layer
-const safePosts = rawPosts.map(p => {
-  let hero = p.heroImage;
-  const isLLM = p.title?.toLowerCase().includes("llm") || p.excerpt?.toLowerCase().includes("llm") || p.tag?.toLowerCase().includes("llm");
-  if (isLLM && (!hero || hero === "#" || typeof hero !== "string" || hero.startsWith("undefined") || hero.includes("placeholder"))) {
-    hero = "https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&q=80&w=800";
-  }
-  return {
-    ...p,
-    title:    p.title || "Untitled Post",
-    excerpt:  p.excerpt || p.summary || "",
-    tag:      p.tag || p.category || "General",
-    tagColor: p.tagColor || p.color || "var(--accent)",
-    heroImage: hero
-  };
-});
-
-const safeTeam     = rawTeam;
-const safeStats    = rawStats;
-const safeMission  = rawMission;
-const safeColors   = extractArray(siteModule, "TIMELINE_COLORS").length ? extractArray(siteModule, "TIMELINE_COLORS") : ["var(--accent)", "var(--accent2)", "var(--green)", "var(--orange)"];
-
-// Journey Timeline Sync
-const baseTimeline = Array.isArray(rawTimeline) ? [...rawTimeline] : [];
-if (!baseTimeline.some(t => String(t?.year).includes("2024"))) {
-  baseTimeline.push({
-    year: "2024",
-    title: "1-Day National Workshop on AI and Emerging Technologies",
-    desc: "An advanced technical intensive focus track held on April 20, 2024. Delved deep into Generative AI implementations, deployment architectures, large scale text structures, and local engineering pipeline operations.",
-    colors: 2
-  });
-}
-
-const safeTimeline = baseTimeline.map((item, idx) => ({
-  year: item.year || "2026",
-  title: item.title || "Milestone Event",
-  desc: item.desc || item.description || "",
-  colors: typeof item.colors === "number" ? item.colors : idx
-})).sort((a, b) => {
-  const yA = parseInt(a.year.replace(/\D/g, "")) || 0;
-  const yB = parseInt(b.year.replace(/\D/g, "")) || 0;
-  return yB - yA;
-});
+const ACADEMY_URL = "https://mountech.com.np/";
+const FACEBOOK_URL = "https://www.facebook.com/groups/217595548832685";
 
 // ─── Logo Component ───────────────────────────────────────────────────────────
 function Logo({ size = 36 }) {
@@ -203,7 +63,7 @@ function SectionLabel({ children }) {
   );
 }
 
-function Btn({ children, href, onClick, primary, small, style: extra = {} }) {
+function Btn({ children, href, onClick, primary, small, type = "button", disabled, style: extra = {} }) {
   const base = {
     display: "inline-block", borderRadius: 10, fontWeight: 600, transition: "all .2s",
     fontSize: small ? 13 : 15, padding: small ? "8px 18px" : "13px 28px",
@@ -217,7 +77,7 @@ function Btn({ children, href, onClick, primary, small, style: extra = {} }) {
   const enter = e => { e.currentTarget.style.transform = "translateY(-2px)"; if (primary) e.currentTarget.style.boxShadow = "0 12px 40px rgba(79,156,249,0.45)"; else e.currentTarget.style.borderColor = "rgba(79,156,249,0.4)"; };
   const leave = e => { e.currentTarget.style.transform = "none"; if (primary) e.currentTarget.style.boxShadow = "0 8px 32px rgba(79,156,249,0.3)"; else e.currentTarget.style.borderColor = "var(--border2)"; };
   if (href) return <a href={href} target="_blank" rel="noreferrer" style={base} onMouseEnter={enter} onMouseLeave={leave}>{children}</a>;
-  return <button onClick={onClick} style={base} onMouseEnter={enter} onMouseLeave={leave}>{children}</button>;
+  return <button type={type} disabled={disabled} onClick={onClick} style={disabled ? { ...base, opacity: .6, cursor: "wait" } : base} onMouseEnter={enter} onMouseLeave={leave}>{children}</button>;
 }
 
 // ─── Navbar ───────────────────────────────────────────────────────────────────
@@ -344,7 +204,7 @@ function StatsTicker() {
   return (
     <div style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", background: "var(--surface)", padding: "0 clamp(16px,5vw,60px)" }}>
       <div className="stats-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid" }}>
-        {safeStats.map((s, i) => (
+        {STATS.map((s, i) => (
           <div key={i} className="stat-cell" style={{ padding: "24px 16px", textAlign: "center" }}>
             <div style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.5rem,2.8vw,2.2rem)", letterSpacing: "-0.02em", color: i % 2 === 0 ? "var(--accent)" : "var(--accent2)", lineHeight: 1 }}>
               {s.value}<span style={{ fontSize: "60%" }}>{s.suffix}</span>
@@ -385,7 +245,7 @@ function About({ navigate }) {
               </div>
             ))}
             <div style={{ marginTop: 20, display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <a href="https://www.facebook.com/groups/217595548832685" target="_blank" rel="noreferrer"
+              <a href={FACEBOOK_URL} target="_blank" rel="noreferrer"
                 style={{ flex: "1 1 130px", padding: "12px 8px", borderRadius: 8, textAlign: "center", background: "rgba(79,156,249,0.08)", border: "1px solid rgba(79,156,249,0.2)", color: "var(--accent)", fontSize: 13, fontWeight: 600, transition: "opacity .2s", textDecoration: "none" }}
                 onMouseEnter={e => e.currentTarget.style.opacity = ".75"}
                 onMouseLeave={e => e.currentTarget.style.opacity = "1"}>Facebook Group</a>
@@ -414,7 +274,7 @@ function Mission() {
           Connecting Minds, Empowering Nepal Through AI, ML and DS
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))", gap: 16 }}>
-          {safeMission.map((item, i) => (
+          {MISSION_ITEMS.map((item, i) => (
             <div key={i} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, padding: "24px 20px", transition: "border-color .25s,transform .25s" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(79,156,249,0.35)"; e.currentTarget.style.transform = "translateY(-4px)"; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.transform = "none"; }}>
@@ -439,15 +299,15 @@ function History() {
         <div style={{ position: "relative" }}>
           <div style={{ position: "absolute", left: 12, top: 0, bottom: 0, width: 1, background: "linear-gradient(180deg,var(--accent),var(--accent2),transparent)" }} />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            {safeTimeline.map((item, i) => (
-              <div key={i} style={{ display: "flex", gap: "clamp(12px,3vw,24px)", paddingBottom: i < safeTimeline.length - 1 ? 40 : 0 }}>
+            {TIMELINE.map((item, i) => (
+              <div key={i} style={{ display: "flex", gap: "clamp(12px,3vw,24px)", paddingBottom: i < TIMELINE.length - 1 ? 40 : 0 }}>
                 <div style={{ flexShrink: 0 }}>
-                  <div style={{ width: 26, height: 26, borderRadius: "50%", background: "var(--bg)", border: `2px solid ${safeColors[item.colors % safeColors.length]}`, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", zIndex: 1, left: -1 }}>
-                    <div style={{ width: 6, height: 6, borderRadius: "50%", background: safeColors[item.colors % safeColors.length] }} />
+                  <div style={{ width: 26, height: 26, borderRadius: "50%", background: "var(--bg)", border: `2px solid ${TIMELINE_COLORS[i % TIMELINE_COLORS.length]}`, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", zIndex: 1, left: -1 }}>
+                    <div style={{ width: 6, height: 6, borderRadius: "50%", background: TIMELINE_COLORS[i % TIMELINE_COLORS.length] }} />
                   </div>
                 </div>
                 <div style={{ paddingTop: 2 }}>
-                  <Tag color={safeColors[item.colors % safeColors.length]}>{item.year}</Tag>
+                  <Tag color={TIMELINE_COLORS[i % TIMELINE_COLORS.length]}>{item.year}</Tag>
                   <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "1.05rem", margin: "10px 0 8px" }}>{item.title}</h3>
                   <p style={{ color: "var(--sub)", fontSize: ".9rem", lineHeight: 1.75, maxWidth: 560 }}>{item.desc}</p>
                 </div>
@@ -474,7 +334,7 @@ function HomeEventsPreview({ navigate }) {
             onMouseLeave={e => { e.currentTarget.style.color = "var(--sub)"; e.currentTarget.style.borderColor = "var(--border2)"; }}>All Events →</button>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", gap: 18 }}>
-          {safeEvents.slice(0, 4).map((ev, i) => (
+          {EVENTS.slice(0, 4).map((ev, i) => (
             <div key={i} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden", transition: "all .25s" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = `${ev.accent}44`; e.currentTarget.style.transform = "translateY(-4px)"; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.transform = "none"; }}>
@@ -482,7 +342,7 @@ function HomeEventsPreview({ navigate }) {
               <div style={{ padding: "22px 20px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                   <Tag color={ev.accent}>{ev.type}</Tag>
-                  <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--muted)" }}>{ev.year}</span>
+                  <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--muted)" }}>{ev.date}</span>
                 </div>
                 <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "1rem", marginBottom: 10, lineHeight: 1.35 }}>{ev.title}</h3>
                 <p style={{ color: "var(--sub)", fontSize: ".87rem", lineHeight: 1.7 }}>{ev.desc}</p>
@@ -503,34 +363,34 @@ function DedicatedEventsPage({ navigate }) {
       <div className="mountain-grid" style={{ padding: "72px clamp(16px,6vw,80px) 64px", position: "relative", overflow: "hidden", borderBottom: "1px solid var(--border)" }}>
         <div style={{ position: "absolute", top: "20%", right: "5%", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle,rgba(167,139,250,0.06) 0%,transparent 70%)", pointerEvents: "none" }} />
         <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative" }}>
-          <SectionLabel>Chronology</SectionLabel>
+          <SectionLabel>Events</SectionLabel>
           <h1 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.8rem,4vw,3.2rem)", lineHeight: 1.15, letterSpacing: "-0.02em", marginBottom: 16 }}>
-            News & <span style={{ background: "linear-gradient(90deg,var(--accent2),var(--accent))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Events Log</span>
+            News & <span style={{ background: "linear-gradient(90deg,var(--accent2),var(--accent))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Events</span>
           </h1>
           <p style={{ color: "var(--sub)", fontSize: "1rem", maxWidth: 560, lineHeight: 1.75 }}>
-            A complete historical repository of our National Workshops, symposiums, and scientific forums held in partnership with global academic bodies.
+            Our national workshops, symposiums and webinars since 2018, many of them organised with MounTech Solution.
           </p>
         </div>
       </div>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "56px clamp(16px,6vw,80px) 80px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          {safeEvents.map((ev, i) => (
-            <a key={i} 
-              href={ev.url && ev.url !== "#" ? ev.url : "https://sites.google.com/view/mldsnorg/news-and-events/events"} 
+          {EVENTS.map((ev, i) => (
+            <a key={i}
+              href={ev.url || undefined}
               target="_blank" 
               rel="noreferrer"
-              style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 18, padding: "28px clamp(18px,4vw,32px)", transition: "all .25s", display: "block", textDecoration: "none", cursor: "pointer" }}
+              style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 18, padding: "28px clamp(18px,4vw,32px)", transition: "all .25s", display: "block", textDecoration: "none", cursor: ev.url ? "pointer" : "default" }}
               className="event-row-card"
               onMouseEnter={e => { e.currentTarget.style.borderColor = `${ev.accent}55`; e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.3)"; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}>
               <div style={{ minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
                   <Tag color={ev.accent}>{ev.type}</Tag>
-                  <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, fontWeight: 600, color: "var(--text)" }}>Timeline: {ev.year}</span>
+                  <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, fontWeight: 600, color: "var(--text)" }}>{ev.date}{ev.location ? ` · ${ev.location}` : ""}</span>
                 </div>
                 <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.1rem,1.8vw,1.35rem)", lineHeight: 1.3, marginBottom: 10, color: "var(--text)", display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                   {ev.title} 
-                  <span style={{ fontSize: "85%", color: ev.accent, opacity: 0.8 }}>↗</span>
+                  {ev.url && <span style={{ fontSize: "85%", color: ev.accent, opacity: 0.8 }}>↗</span>}
                 </h3>
                 <p style={{ color: "var(--sub)", fontSize: ".92rem", lineHeight: 1.7, maxWidth: 780, margin: 0 }}>{ev.desc}</p>
               </div>
@@ -551,12 +411,12 @@ function DedicatedTeamPage() {
       <div className="mountain-grid" style={{ padding: "72px clamp(16px,6vw,80px) 64px", position: "relative", overflow: "hidden", borderBottom: "1px solid var(--border)" }}>
         <div style={{ position: "absolute", bottom: "-10%", left: "10%", width: 440, height: 440, borderRadius: "50%", background: "radial-gradient(circle,rgba(79,156,249,0.08) 0%,transparent 70%)", pointerEvents: "none" }} />
         <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative" }}>
-          <SectionLabel>The Collective</SectionLabel>
+          <SectionLabel>Team</SectionLabel>
           <h1 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.8rem,4vw,3.2rem)", lineHeight: 1.15, letterSpacing: "-0.02em", marginBottom: 16 }}>
             Meet the <span style={{ background: "linear-gradient(90deg,var(--accent),var(--accent2))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Core Team</span>
           </h1>
           <p style={{ color: "var(--sub)", fontSize: "1.02rem", maxWidth: 640, lineHeight: 1.8 }}>
-            MLDSN Nepal is driven by an agile community of domain researchers, data architects, academic lecturers, and technology consultants. Operating on a fully voluntary model, our taskforces build computational pipelines, launch workshops, and accelerate local talent tracks.
+            We are volunteers: researchers, lecturers and engineers in Nepal and abroad. We run workshops, share what we know and help newcomers get started.
           </p>
         </div>
       </div>
@@ -564,9 +424,9 @@ function DedicatedTeamPage() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "48px clamp(16px,6vw,80px) 100px" }}>
         
         <div style={{ marginBottom: 40 }}>
-          <div style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 20 }}>👤 Profile Directory</div>
+          <div style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 20 }}>Core members</div>
           <div className="team-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", gap: 20 }}>
-            {safeTeam.map((m, i) => (
+            {TEAM.map((m, i) => (
               <a key={i} href={m.url || "#"} target="_blank" rel="noreferrer"
                 style={{ display: "flex", flexDirection: "column", background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, overflow: "hidden", transition: "all .25s", textDecoration: "none" }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = `${m.color}50`; e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = `0 16px 36px ${m.color}12`; }}
@@ -618,30 +478,12 @@ function DedicatedResearchCareerPage({ navigate }) {
   useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, []);
 
   const tracks = [
-    {
-      title: "Low-Resource NLP Core",
-      subtitle: "Language Models & Translation",
-      desc: "Structuring high-density computational datasets for low-resource languages across regional zones. Driving localized fine-tuning, automated legal translation modules, and parsing architectures built specifically for Devanagari syntax configurations.",
-      color: "var(--accent)"
-    },
-    {
-      title: "Agri-Tech Computer Vision",
-      subtitle: "Topography & Crop Health Diagnostics",
-      desc: "Deploying lightweight convolutional neural networks onto mobile devices to empower farmers. Research vectors center on real-time rust disease analysis, localized leaf parsing systems, and multi-spectral drone imagery interpretation.",
-      color: "var(--green)"
-    },
-    {
-      title: "Biomedical Systems & Rural Health",
-      subtitle: "Predictive Analytics Pipelines",
-      desc: "Collaborating with local health posts to establish robust inference engines. Focused on processing tabular metadata, automated diagnostic telemetry, and building early epidemic tracking algorithms under scarce structural conditions.",
-      color: "var(--accent2)"
-    }
-  ];
-
-  const openings = [
-    { title: "Voluntary Research Fellow (NLP Track)", type: "Academic Fellowship", scope: "Remote / Hybrid (Kathmandu)", time: "6 Months Track" },
-    { title: "Data Pipeline Coordinator", type: "Community Core Taskforce", scope: "Kathmandu Valley Labs", time: "Flexible Voluntary" },
-    { title: "Open-Source Dataset Compiler", type: "Undergrad Field Program", scope: "Rural Inclusion Track", time: "Project Bound" }
+    { title: "Language technology", subtitle: "Nepali NLP", color: "var(--accent)",
+      desc: "Datasets, translation and language models for Nepali and other low-resource languages." },
+    { title: "Agriculture", subtitle: "Computer vision", color: "var(--green)",
+      desc: "Lightweight models that help farmers spot crop disease from phone or drone images." },
+    { title: "Rural health", subtitle: "Predictive analytics", color: "var(--accent2)",
+      desc: "Data tools that could help health posts track and respond to illness early." }
   ];
 
   return (
@@ -649,12 +491,12 @@ function DedicatedResearchCareerPage({ navigate }) {
       <div className="mountain-grid" style={{ padding: "72px clamp(16px,6vw,80px) 64px", position: "relative", overflow: "hidden", borderBottom: "1px solid var(--border)" }}>
         <div style={{ position: "absolute", top: "-10%", right: "10%", width: 420, height: 420, borderRadius: "50%", background: "radial-gradient(circle,rgba(167,139,250,0.08) 0%,transparent 70%)", pointerEvents: "none" }} />
         <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative" }}>
-          <SectionLabel>Knowledge Ecosystem</SectionLabel>
+          <SectionLabel>Research</SectionLabel>
           <h1 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.8rem,4vw,3.2rem)", lineHeight: 1.15, letterSpacing: "-0.02em", marginBottom: 16 }}>
             Research & <span style={{ background: "linear-gradient(90deg,var(--accent2),var(--accent))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Career Hub</span>
           </h1>
           <p style={{ color: "var(--sub)", fontSize: "1.02rem", maxWidth: 640, lineHeight: 1.8 }}>
-            MLDSN Nepal serves as an open-access launchpad bridging academic investigation with domestic and international tech placements. We foster collaborative research labs, compile specialized open datasets, and pair diaspora professionals with local taskforces.
+            We connect students in Nepal with researchers and professionals at home and abroad, so they can learn, collaborate and build a career.
           </p>
         </div>
       </div>
@@ -662,7 +504,7 @@ function DedicatedResearchCareerPage({ navigate }) {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "56px clamp(16px,6vw,80px) 100px" }}>
         
         <div style={{ marginBottom: 64 }}>
-          <div style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 24 }}>🔬 Active Research Focus Areas</div>
+          <div style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 24 }}>Research interests</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
             {tracks.map((t, i) => (
               <div key={i} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, padding: 28, position: "relative", overflow: "hidden" }}>
@@ -677,46 +519,12 @@ function DedicatedResearchCareerPage({ navigate }) {
           </div>
         </div>
 
-        <div className="research-career-split-grid" style={{ display: "grid", gap: "clamp(32px,5vw,56px)", alignItems: "start" }}>
-          <div>
-            <div style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 20 }}>💼 Open Talent & Mentorship Tracks</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              {openings.map((op, i) => (
-                <div key={i} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-                  <div>
-                    <h4 style={{ margin: "0 0 6px 0", fontWeight: 600, fontSize: "1.02rem", color: "var(--text)" }}>{op.title}</h4>
-                    <div style={{ display: "flex", gap: 12, fontSize: 12, color: "var(--muted)", flexWrap: "wrap" }}>
-                      <span>📋 {op.type}</span>
-                      <span>📍 {op.scope}</span>
-                    </div>
-                  </div>
-                  <div style={{ width: "100%", smWidth: "auto" }}>
-                    <span style={{ display: "inline-block", fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--accent)", background: "rgba(79,156,249,0.08)", border: "1px solid rgba(79,156,249,0.2)", padding: "4px 10px", borderRadius: 6, whiteSpace: "nowrap" }}>
-                      {op.time}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop: 24 }}>
-              <Btn onClick={() => navigate("join")} primary Pouched style={{ width: "100%", smWidth: "auto" }}>Apply via Onboarding Portal →</Btn>
-            </div>
-          </div>
-
-          <aside style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, padding: 24 }}>
-            <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "1.1rem", marginBottom: 12, color: "var(--text)" }}>Call for Proposals</h3>
-            <p style={{ color: "var(--sub)", fontSize: "0.88rem", lineHeight: 1.6, marginBottom: 20 }}>
-              Are you an international researcher, a computational student lab, or an enterprise looking to build foundational ML benchmarks inside Nepal? 
-            </p>
-            <div style={{ background: "var(--surface)", borderRadius: 10, padding: 14, border: "1px solid var(--border)", fontSize: 12, color: "var(--muted)", fontFamily: "var(--ff-mono)", wordBreak: "break-all", marginBottom: 16 }}>
-              // Routing Terminal<br />
-              Email: aimldsn@gmail.com<br />
-              Subject: [Lab Proposal 2026]
-            </div>
-            <p style={{ color: "var(--muted)", fontSize: "0.8rem", margin: 0 }}>
-              Our expert review board provides operational data infrastructure mapping and technical evaluation guidance for peer-reviewed pipelines.
-            </p>
-          </aside>
+        <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, padding: 28 }}>
+          <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "1.2rem", marginBottom: 10 }}>Work with us</h3>
+          <p style={{ color: "var(--sub)", lineHeight: 1.7, marginBottom: 20, maxWidth: 640 }}>
+            Are you a researcher, student group or company interested in one of these areas? Email us at <a href="mailto:aimldsn@gmail.com" style={{ color: "var(--accent)" }}>aimldsn@gmail.com</a>, or join the network.
+          </p>
+          <Btn onClick={() => navigate("join")} primary>Join the network</Btn>
         </div>
 
       </div>
@@ -737,7 +545,7 @@ function HomeBlog({ navigate }) {
             onMouseLeave={e => { e.currentTarget.style.color = "var(--sub)"; e.currentTarget.style.borderColor = "var(--border2)"; }}>All Posts →</button>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", gap: 18 }}>
-          {safePosts.slice(0, 4).map((p, i) => (
+          {POSTS.slice(0, 4).map((p, i) => (
             <div key={i} onClick={() => navigate("article", p)}
               style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden", cursor: "pointer", display: "flex", flexDirection: "column", transition: "all .25s" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = `${p.tagColor}44`; e.currentTarget.style.transform = "translateY(-4px)"; }}
@@ -784,7 +592,7 @@ function JoinCTA({ navigate }) {
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <Btn onClick={() => navigate("join")} primary style={{ width: "100%", smWidth: "auto" }}>Register Now — It's Free</Btn>
-            <Btn href="https://www.facebook.com/groups/217595548832685" style={{ width: "100%", smWidth: "auto" }}>Facebook Group</Btn>
+            <Btn href={FACEBOOK_URL} style={{ width: "100%", smWidth: "auto" }}>Facebook Group</Btn>
           </div>
         </div>
       </div>
@@ -803,7 +611,7 @@ function Footer({ navigate }) {
               <Logo size={36} />
               <div style={{ fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: 15 }}>MLDSN Nepal</div>
             </div>
-            <p style={{ color: "var(--muted)", fontSize: ".87rem", lineHeight: 1.75, maxWidth: 260, marginBottom: 20 }}>A non-profit community advancing machine learning and data science education across Nepal since 2018.</p>
+            <p style={{ color: "var(--muted)", fontSize: ".87rem", lineHeight: 1.75, maxWidth: 260, marginBottom: 20 }}>A non-profit community advancing machine learning and data science education across Nepal since 2018, working with MounTech Solution.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <a href="mailto:aimldsn@gmail.com" style={{ color: "var(--sub)", fontSize: ".85rem", transition: "color .2s", textDecoration: "none" }} onMouseEnter={e => e.currentTarget.style.color = "var(--accent)"} onMouseLeave={e => e.currentTarget.style.color = "var(--sub)"}>✉ aimldsn@gmail.com</a>
               <span style={{ color: "var(--sub)", fontSize: ".85rem" }}>📞 +977 9851158281</span>
@@ -821,7 +629,7 @@ function Footer({ navigate }) {
           </div>
           <div>
             <div style={{ fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: ".85rem", marginBottom: 14, color: "var(--text)" }}>Recent Blogs</div>
-            {safePosts.slice(0, 4).map((p) => (
+            {POSTS.slice(0, 4).map((p) => (
               <button key={p.id} onClick={() => navigate("article", p)}
                 style={{ display: "block", background: "none", border: "none", textAlign: "left", color: "var(--muted)", fontSize: ".83rem", marginBottom: 10, lineHeight: 1.4, transition: "color .2s", cursor: "pointer", padding: 0 }}
                 onMouseEnter={e => e.currentTarget.style.color = "var(--accent)"}
@@ -830,11 +638,15 @@ function Footer({ navigate }) {
           </div>
           <div>
             <div style={{ fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: ".85rem", marginBottom: 14, color: "var(--text)" }}>Community</div>
-            <a href="https://www.facebook.com/groups/217595548832685" target="_blank" rel="noreferrer"
+            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer"
               style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 8, marginBottom: 10, background: "rgba(79,156,249,0.07)", border: "1px solid rgba(79,156,249,0.18)", color: "var(--accent)", fontSize: ".85rem", fontWeight: 600, transition: "all .2s", textDecoration: "none" }}
               onMouseEnter={e => { e.currentTarget.style.background = "rgba(79,156,249,0.15)"; }}
               onMouseLeave={e => { e.currentTarget.style.background = "rgba(79,156,249,0.07)"; }}>
               👥 Facebook Group
+            </a>
+            <a href={ACADEMY_URL} target="_blank" rel="noreferrer"
+              style={{ display: "block", padding: "10px 14px", borderRadius: 8, marginBottom: 10, border: "1px solid var(--border2)", color: "var(--text)", fontSize: ".85rem", fontWeight: 600 }}>
+              🎓 MounTech Academy
             </a>
             <button onClick={() => navigate("events")}
               style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 8, marginBottom: 10, background: "rgba(167,139,250,0.07)", border: "1px solid rgba(167,139,250,0.18)", color: "var(--accent2)", fontSize: ".85rem", fontWeight: 600, transition: "all .2s", width: "100%", textDecoration: "none", textAlign: "left", cursor: "pointer" }}
@@ -856,8 +668,8 @@ function Footer({ navigate }) {
 // ─── Blog List ────────────────────────────────────────────────────────────────
 function BlogList({ navigate }) {
   const [filter, setFilter] = useState("All");
-  const tags = ["All", ...Array.from(new Set(safePosts.map(p => p.tag)))];
-  const filtered = filter === "All" ? safePosts : safePosts.filter(p => p.tag === filter);
+  const tags = ["All", ...Array.from(new Set(POSTS.map(p => p.tag)))];
+  const filtered = filter === "All" ? POSTS : POSTS.filter(p => p.tag === filter);
 
   return (
     <div style={{ paddingTop: 64 }}>
@@ -885,17 +697,17 @@ function BlogList({ navigate }) {
       </div>
 
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "48px clamp(16px,6vw,80px)" }}>
-        {filter === "All" && safePosts.length > 0 && (
+        {filter === "All" && POSTS.length > 0 && (
           <div style={{ marginBottom: 40 }}>
             <div style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--muted)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 14 }}>Featured Post</div>
-            <div className="featured-grid" onClick={() => navigate("article", safePosts[0])}
+            <div className="featured-grid" onClick={() => navigate("article", POSTS[0])}
               style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, overflow: "hidden", cursor: "pointer", display: "grid", transition: "all .25s" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(79,156,249,0.35)"; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 20px 60px rgba(0,0,0,0.4)"; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}>
               
               <div className="featured-visual" style={{ background: "rgba(255,255,255,0.01)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: 200, position: "relative", overflow: "hidden" }}>
-                {safePosts[0].heroImage ? (
-                  <img src={safePosts[0].heroImage} alt={safePosts[0].title} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} />
+                {POSTS[0].heroImage ? (
+                  <img src={POSTS[0].heroImage} alt={POSTS[0].title} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} />
                 ) : (
                   <div style={{ fontFamily: "var(--ff-head)", fontSize: "5rem", color: "rgba(79,156,249,0.15)", fontWeight: 700 }}>ML</div>
                 )}
@@ -904,20 +716,20 @@ function BlogList({ navigate }) {
               <div style={{ padding: "24px clamp(16px,4vw,28px)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                 <div>
                   <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap", alignItems: "center" }}>
-                    <Tag color={safePosts[0].tagColor}>{safePosts[0].tag}</Tag>
-                    <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--muted)" }}>{safePosts[0].readTime}</span>
+                    <Tag color={POSTS[0].tagColor}>{POSTS[0].tag}</Tag>
+                    <span style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--muted)" }}>{POSTS[0].readTime}</span>
                   </div>
-                  <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.1rem,2vw,1.55rem)", lineHeight: 1.3, letterSpacing: "-0.02em", marginBottom: 12, color: "var(--text)" }}>{safePosts[0].title}</h2>
-                  <p style={{ color: "var(--sub)", fontSize: ".9rem", lineHeight: 1.75, marginBottom: 20 }}>{safePosts[0].excerpt}</p>
+                  <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.1rem,2vw,1.55rem)", lineHeight: 1.3, letterSpacing: "-0.02em", marginBottom: 12, color: "var(--text)" }}>{POSTS[0].title}</h2>
+                  <p style={{ color: "var(--sub)", fontSize: ".9rem", lineHeight: 1.75, marginBottom: 20 }}>{POSTS[0].excerpt}</p>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <div style={{ width: 32, height: 32, borderRadius: "50%", background: `${safePosts[0].tagColor}22`, border: `1.5px solid ${safePosts[0].tagColor}44`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: 11, color: safePosts[0].tagColor, flexShrink: 0 }}>
-                      {safePosts[0].author ? safePosts[0].author.split(" ").map(w => w[0]).join("").slice(0, 2) : "AU"}
+                    <div style={{ width: 32, height: 32, borderRadius: "50%", background: `${POSTS[0].tagColor}22`, border: `1.5px solid ${POSTS[0].tagColor}44`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--ff-body)", fontWeight: 600, fontSize: 11, color: POSTS[0].tagColor, flexShrink: 0 }}>
+                      {POSTS[0].author ? POSTS[0].author.split(" ").map(w => w[0]).join("").slice(0, 2) : "AU"}
                     </div>
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 500, color: "var(--text)" }}>{safePosts[0].author}</div>
-                      <div style={{ fontSize: 11, color: "var(--muted)" }}>{safePosts[0].date}</div>
+                      <div style={{ fontSize: 13, fontWeight: 500, color: "var(--text)" }}>{POSTS[0].author}</div>
+                      <div style={{ fontSize: 11, color: "var(--muted)" }}>{POSTS[0].date}</div>
                     </div>
                   </div>
                   <span style={{ color: "var(--accent)", fontSize: 13, fontWeight: 600 }}>Read →</span>
@@ -928,7 +740,7 @@ function BlogList({ navigate }) {
         )}
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", gap: 18 }}>
-          {(filter === "All" ? safePosts.slice(1) : filtered).map(post => (
+          {(filter === "All" ? POSTS.slice(1) : filtered).map(post => (
             <div key={post.id} onClick={() => navigate("article", post)}
               style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden", cursor: "pointer", display: "flex", flexDirection: "column", transition: "all .25s" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = `${post.tagColor}44`; e.currentTarget.style.transform = "translateY(-4px)"; }}
@@ -978,7 +790,7 @@ function BlogList({ navigate }) {
 
 // ─── Individual Article Viewer Panel ──────────────────────────────────────────
 function ArticleView({ post, navigate }) {
-  const others = safePosts.filter(p => p.id !== post.id);
+  const others = POSTS.filter(p => p.id !== post.id);
   useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [post.id]);
 
   return (
@@ -1131,7 +943,7 @@ function MembershipForm({ navigate }) {
           <div style={{ fontSize: 48, marginBottom: 16 }}>✉️</div>
           <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "1.8rem", color: "var(--text)", marginBottom: 12 }}>Check Your Inbox</h2>
           <p style={{ color: "var(--sub)", fontSize: "0.95rem", lineHeight: 1.6, marginBottom: 24 }}>
-            An activation link has been dispatched to your email address. Please click the link inside that message to verify your identity and authorize your entry into the MLDSN database.
+            We have emailed you a confirmation link. Click it to complete your registration.
           </p>
           <Btn onClick={() => navigate("home")} primary>Return Home</Btn>
         </div>
@@ -1146,7 +958,7 @@ function MembershipForm({ navigate }) {
           <div style={{ fontSize: 48, marginBottom: 16 }}>⚠️</div>
           <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "1.8rem", color: "var(--text)", marginBottom: 12 }}>Already Registered!</h2>
           <p style={{ color: "var(--sub)", fontSize: "0.95rem", lineHeight: 1.6, marginBottom: 24 }}>
-            Our database shows this email address has already been submitted to the MLDSN network index. If you need to modify your tech interests or registration profile, please reach out to the admin team at aimldsn@gmail.com.
+            This email address is already registered. To change your details or interests, write to aimldsn@gmail.com.
           </p>
           <Btn onClick={() => navigate("home")} primary>Return Home</Btn>
         </div>
@@ -1157,14 +969,14 @@ function MembershipForm({ navigate }) {
   return (
     <div style={{ paddingTop: 100, paddingBottom: 100, maxWidth: 700, margin: "0 auto", paddingLeft: 16, paddingRight: 16 }}>
       <div style={{ marginBottom: 32, textAlign: "center" }}>
-        <SectionLabel>Onboarding Portal</SectionLabel>
+        <SectionLabel>Membership</SectionLabel>
         <h1 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "2.2rem", color: "var(--text)" }}>Join MLDSN Nepal</h1>
-        <p style={{ color: "var(--sub)", marginTop: 8 }}>Register directly to align with domestic developer hubs and research pipelines.</p>
+        <p style={{ color: "var(--sub)", marginTop: 8 }}>Join free to hear about workshops, research projects and events.</p>
       </div>
 
       {status === "error" && (
         <div style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", borderRadius: 12, padding: 16, color: "#f87171", fontSize: 14, marginBottom: 24 }}>
-          Pipeline transit exception encountered. Please review the script endpoint parameters config setup.
+          Something went wrong. Please try again, or email us at aimldsn@gmail.com.
         </div>
       )}
 
@@ -1172,7 +984,7 @@ function MembershipForm({ navigate }) {
         <input type="text" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} style={{ display: "none" }} tabIndex="-1" autoComplete="off" />
 
         <div>
-          <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 600, fontSize: "1.1rem", borderBottom: "1px solid var(--border)", paddingBottom: 8, marginBottom: 16, color: "var(--accent)" }}>1. Identity & Context</h3>
+          <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 600, fontSize: "1.1rem", borderBottom: "1px solid var(--border)", paddingBottom: 8, marginBottom: 16, color: "var(--accent)" }}>1. About you</h3>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
             <label style={{ fontSize: 13, color: "var(--sub)", fontWeight: 500 }}>Full Name *
               <input type="text" name="FullName" required style={inputStyle} placeholder="e.g. John Doe" />
@@ -1190,7 +1002,7 @@ function MembershipForm({ navigate }) {
         </div>
 
         <div>
-          <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 600, fontSize: "1.1rem", borderBottom: "1px solid var(--border)", paddingBottom: 8, marginBottom: 16, color: "var(--accent)" }}>2. Domain Mapping</h3>
+          <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 600, fontSize: "1.1rem", borderBottom: "1px solid var(--border)", paddingBottom: 8, marginBottom: 16, color: "var(--accent)" }}>2. Your work</h3>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
             <label style={{ fontSize: 13, color: "var(--sub)", fontWeight: 500 }}>Primary Current Role *
               <select name="Role" required style={{ ...inputStyle, appearance: "none", WebkitAppearance: "none", background: "var(--surface) url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%2364748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"></polyline></svg>') no-repeat right 12px center", backgroundSize: "16px" }}>
@@ -1211,8 +1023,8 @@ function MembershipForm({ navigate }) {
         </div>
 
         <div>
-          <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 600, fontSize: "1.1rem", borderBottom: "1px solid var(--border)", paddingBottom: 8, marginBottom: 12, color: "var(--accent)" }}>3. Core Tech Interests</h3>
-          <p style={{ fontSize: 12, color: "var(--muted)", marginBottom: 14 }}>Identify your areas of interest to stay updated with specialized network opportunities.</p>
+          <h3 style={{ fontFamily: "var(--ff-head)", fontWeight: 600, fontSize: "1.1rem", borderBottom: "1px solid var(--border)", paddingBottom: 8, marginBottom: 12, color: "var(--accent)" }}>3. Your interests</h3>
+          <p style={{ fontSize: 12, color: "var(--muted)", marginBottom: 14 }}>Pick any topics you would like to hear about.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10 }}>
             {interestsList.map(interest => (
               <label key={interest} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: 12, border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", background: "var(--surface)" }}>
@@ -1226,7 +1038,7 @@ function MembershipForm({ navigate }) {
         <div style={{ paddingTop: 20, borderTop: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: 20 }}>
           <label style={{ display: "flex", alignItems: "flex-start", gap: 12, cursor: "pointer", fontSize: 13, color: "var(--sub)", lineHeight: 1.5, userSelect: "none" }}>
             <input type="checkbox" name="DataAgreement" required style={{ marginTop: 3, accentColor: "var(--accent)", cursor: "pointer" }} />
-            <span>I understand that my information will be saved with the administration and they can send me an email related to future events organised by MLDSN *</span>
+            <span>I agree that MLDSN may store my details and email me about its events *</span>
           </label>
           
           <div style={{ paddingTop: 8 }}>
@@ -1242,13 +1054,21 @@ function MembershipForm({ navigate }) {
 
 // ─── Root App ─────────────────────────────────────────────────────────────────
 export default function App() {
-  const [page, setPage]         = useState("home");
-  const [activePost, setActivePost] = useState(null);
+  const [hash, setHash] = useState(window.location.hash);
+
+  useEffect(() => {
+    const onChange = () => { setHash(window.location.hash); window.scrollTo(0, 0); };
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+
+  const [section, postId] = hash.replace(/^#\/?/, "").split("/");
+  const activePost = section === "blog" ? POSTS.find(p => p.id === postId) : null;
+  const pages = ["team", "research-career", "events", "blog", "join"];
+  const page = activePost ? "article" : pages.includes(section) ? section : "home";
 
   const navigate = useCallback((target, post = null) => {
-    setPage(target);
-    if (post) setActivePost(post);
-    if (target !== "home" || post) window.scrollTo({ top: 0, behavior: "smooth" });
+    window.location.hash = post ? `/blog/${post.id}` : target === "home" ? "/" : `/${target}`;
   }, []);
 
   return (
@@ -1261,13 +1081,11 @@ export default function App() {
         .about-grid { grid-template-columns: 1fr 1fr; }
         .featured-grid { grid-template-columns: 1.1fr 0.9fr; }
         .article-grid { grid-template-columns: 1fr 280px; }
-        .research-career-split-grid { grid-template-columns: 1fr 340px; }
         .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
 
         @media (max-width: 960px) {
           .featured-grid { grid-template-columns: 1fr !important; }
           .article-grid { grid-template-columns: 1fr !important; }
-          .research-career-split-grid { grid-template-columns: 1fr !important; }
         }
 
         @media (max-width: 768px) {
@@ -1304,7 +1122,7 @@ export default function App() {
       {page === "research-career"  && <><DedicatedResearchCareerPage navigate={navigate} /><Footer navigate={navigate} /></>}
       {page === "events"           && <><DedicatedEventsPage navigate={navigate} /><Footer navigate={navigate} /></>}
       {page === "blog"             && <><BlogList           navigate={navigate} /><Footer navigate={navigate} /></>}
-      {page === "article"          && activePost && <><ArticleView post={activePost} navigate={navigate} /><Footer navigate={navigate} /></>}
+      {page === "article"          && <><ArticleView post={activePost} navigate={navigate} /><Footer navigate={navigate} /></>}
       {page === "join"             && <><MembershipForm    navigate={navigate} /><Footer navigate={navigate} /></>}
     </div>
   );

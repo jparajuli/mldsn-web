@@ -5,9 +5,9 @@
 
 export const STATS = [
   { value: "2018", label: "Founded",             suffix: ""  },
-  { value: "8",    label: "Workshops & Seminars",  suffix: "+" },
-  { value: "7",    label: "Years Active",         suffix: "+" },
-  { value: "1000",  label: "Members & Growing",    suffix: "+" },
+  { value: "4",    label: "National Workshops",  suffix: ""  },
+  { value: "12",   label: "Events Held",         suffix: "+" },
+  { value: "1000", label: "Members & Growing",   suffix: "+" },
 ];
 
 export const MISSION_ITEMS = [
@@ -43,116 +43,27 @@ export const TEAM = [
 ];
 
 export const TIMELINE = [
-  { year: "2018",   title: "Foundation",       colors: 0, desc: "Launched with a 3-day National Workshop on Machine Learning and Data Science (May 9–11). Overwhelming participation confirmed Nepal's appetite for AI/ML education." },
-  { year: "2019+",  title: "Global Webinars",  colors: 1, desc: "Invited world leaders and experts in data science to share insights on the evolving field and opportunities for Nepal's growing tech community." },
-  { year: "Annual", title: "NWMLDS",           colors: 2, desc: "National Workshop on Machine Learning and Data Science — Nepal's only flagship 5-day ML/DS workshop — held every year since 2018 for students, researchers and startup founders." },
-  { year: "2021",   title: "Symposium at LTU", colors: 3, desc: "Organized a one-day symposium at Lumbini Technological University, expanding MLDSN's reach into western Nepal." },
+  { year: "2018", title: "Founded",                      desc: "Launched with the 1st National Workshop on Machine Learning and Data Science (May 9–11) in Kathmandu." },
+  { year: "2019", title: "Webinars begin",               desc: "Started an online series with data science and AI speakers from Nepal and abroad." },
+  { year: "2020", title: "National workshops go online", desc: "The 3rd and 4th national workshops (2020 and 2021) were held online." },
+  { year: "2023", title: "International symposium",      desc: "A one-day symposium in Kathmandu with MounTech Solution, NAAMII and LTU." },
 ];
 
 export const TIMELINE_COLORS = ["var(--accent)", "var(--accent2)", "var(--green)", "var(--orange)"];
 
-// ─── EVENTS DATA ──────────────────────────────────────────────────────────────
-// Each event is shown on the home section AND the full Events page.
-// Add new events at the TOP of this array so the latest appears first.
-//
-// Fields:
-//   id       – unique slug, no spaces
-//   year     – display year / label  (e.g. "2024", "Annual", "Ongoing")
-//   title    – event name
-//   type     – badge label           (e.g. "Workshop", "Webinar", "Symposium")
-//   accent   – CSS colour variable or hex for the badge & top bar
-//   location – venue / city / online
-//   desc     – short description shown on cards
-//   details  – longer description shown on the events page (supports plain text)
-//   url      – registration / info link  (use "#" if none)
-// ─────────────────────────────────────────────────────────────────────────────
-export const EVENTS_DATA = [
-  {
-    id: "nwmlds-2025",
-    year: "2025",
-    title: "NWMLDS 2025 — National Workshop on ML & Data Science",
-    type: "Workshop",
-    accent: "var(--accent)",
-    location: "Kathmandu, Nepal",
-    desc: "The 7th edition of Nepal's flagship 5-day ML/DS workshop for students, researchers and startup founders.",
-    details: "The National Workshop on Machine Learning and Data Science (NWMLDS) returned for its 7th edition in 2025. Over five intensive days, participants worked through hands-on sessions covering supervised and unsupervised learning, deep learning, natural language processing, and real-world project deployment. Keynote speakers included researchers from international universities and practitioners from Nepal's leading tech firms. The workshop continues to be the premier annual gathering for Nepal's AI and data science community.",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events",
-  },
-  {
-    id: "webinar-series-2024",
-    year: "2024",
-    title: "International Webinar Series — AI Frontiers",
-    type: "Webinar",
-    accent: "var(--green)",
-    location: "Online (Global)",
-    desc: "A series of live webinars with global data science and AI experts sharing research, career insights and opportunities for Nepal.",
-    details: "Throughout 2024, MLDSN Nepal hosted a series of live online webinars featuring researchers, engineers, and practitioners from institutions and companies across the US, Europe, Australia and Asia. Topics ranged from large language models and computer vision to career pathways in global data science. Each session was followed by an open Q&A, and recordings were made available to the community. The series attracted participants from over 15 countries.",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events",
-  },
-  {
-    id: "nwmlds-2023",
-    year: "2023",
-    title: "NWMLDS 2023 — National Workshop on ML & Data Science",
-    type: "Workshop",
-    accent: "var(--accent)",
-    location: "Kathmandu, Nepal",
-    desc: "The 5th annual edition with expanded tracks on NLP, computer vision, and ML for social good.",
-    details: "NWMLDS 2023 expanded its curriculum to include dedicated tracks on natural language processing, computer vision, and applications of machine learning for social impact in Nepal — including agriculture, healthcare, and education. The workshop hosted over 200 participants from universities and organisations across the country, with sessions led by a mix of Nepali researchers based locally and abroad.",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events",
-  },
-  {
-    id: "nwmlds-2022",
-    year: "2022",
-    title: "NWMLDS 2022 — National Workshop on ML & Data Science",
-    type: "Workshop",
-    accent: "var(--accent)",
-    location: "Kathmandu, Nepal",
-    desc: "Fourth edition of the flagship workshop, featuring a dedicated session on MLOps and model deployment in production.",
-    details: "The 2022 edition of NWMLDS introduced a new focus on MLOps — the practice of deploying and maintaining machine learning models in production environments. Participants learned to use tools such as Docker, Kubernetes, and MLflow alongside core ML concepts. Guest lectures from industry practitioners bridged the gap between academic research and real-world implementation.",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events",
-  },
-  {
-    id: "ltu-symposium-2021",
-    year: "2021",
-    title: "1-Day Symposium at Lumbini Technological University",
-    type: "Symposium",
-    accent: "var(--accent2)",
-    location: "Lumbini Technological University, Nepalganj",
-    desc: "A focused one-day symposium bringing ML/DS education to western Nepal for the first time.",
-    details: "In 2021, MLDSN Nepal organised a dedicated one-day symposium at Lumbini Technological University in Nepalganj — marking the first time the network's educational events reached western Nepal. The symposium covered ML fundamentals, data science career pathways, and opportunities in the global remote economy. It was attended by students and faculty from LTU and neighbouring institutions.",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events",
-  },
-  {
-    id: "nwmlds-2021",
-    year: "2021",
-    title: "NWMLDS 2021 — National Workshop on ML & Data Science",
-    type: "Workshop",
-    accent: "var(--accent)",
-    location: "Online (COVID-19 Edition)",
-    desc: "The third annual workshop, delivered fully online for the first time due to the pandemic, reaching a global audience.",
-    details: "NWMLDS 2021 was held entirely online in response to the COVID-19 pandemic — and in doing so reached a far larger and more geographically diverse audience than any previous edition. Participants joined from Nepal, India, the US, Europe, and Australia. The online format allowed the network to invite international speakers who would not otherwise have been able to travel to Kathmandu, significantly raising the quality of the programme.",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2021",
-  },
-  {
-    id: "nwmlds-2020",
-    year: "2020",
-    title: "NWMLDS 2020 — National Workshop on ML & Data Science",
-    type: "Workshop",
-    accent: "var(--accent)",
-    location: "Kathmandu, Nepal",
-    desc: "Second edition of the flagship workshop, expanding to five full days with new tracks on deep learning and data engineering.",
-    details: "Building on the success of the 2018 founding workshop, NWMLDS 2020 expanded to a full five-day format with parallel tracks covering deep learning, data engineering, and applied ML case studies from Nepal's private sector. The workshop attracted participants from 40+ institutions across Nepal.",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2020",
-  },
-  {
-    id: "nwmlds-2018",
-    year: "2018",
-    title: "NWMLDS 2018 — Founding Workshop",
-    type: "Workshop",
-    accent: "var(--orange)",
-    location: "Kathmandu, Nepal",
-    desc: "The founding event that launched MLDSN Nepal — a 3-day National Workshop on ML and Data Science that proved Nepal's appetite for AI education.",
-    details: "The first National Workshop on Machine Learning and Data Science was held over three days in May 2018, and was the founding event of MLDSN Nepal. The overwhelming response — with participants travelling from across the country — confirmed that there was a genuine and underserved appetite for hands-on ML and data science education in Nepal. This workshop became the model for everything that followed.",
-    url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2018",
-  },
+// Newest first. Leave url as "" when there is no page for an event.
+export const EVENTS = [
+  { year: "Upcoming", date: "Date to be announced", title: "5th National Workshop on Machine Learning and Data Science", type: "Workshop", accent: "var(--accent)", location: "", desc: "The next edition of our national workshop. Dates and programme will be announced soon.", url: "" },
+  { year: "2026", date: "October 4, 2026", title: "Beyond Generative AI: Agentic AI and Autonomous Systems", type: "Webinar", accent: "var(--green)", location: "Online (Google Meet)", desc: "A joint session on the shift from single-prompt language models to multi-agent systems.", url: "" },
+  { year: "2026", date: "September 2026", title: "Free Webinar on Artificial Intelligence", type: "Webinar", accent: "var(--green)", location: "Online", desc: "An introduction to AI and automation, with e-certificates for attendees.", url: "" },
+  { year: "2024", date: "April 20, 2024", title: "1-Day National Workshop on AI and Emerging Technologies", type: "Workshop", accent: "var(--accent)", location: "", desc: "A one-day technical workshop on generative AI, deployment and engineering practice.", url: "https://sites.google.com/view/mldsnorg/news-and-events/events/1day_workshop" },
+  { year: "2023", date: "June 8, 2023", title: "International Symposium on AI, Machine Learning and Data Science", type: "Symposium", accent: "var(--accent2)", location: "Kathmandu", desc: "A one-day symposium organised by MLDSN, MounTech Solution, NAAMII and LTU.", url: "https://sites.google.com/view/mldsnorg/news-and-events/events/1day_symposium_ltu" },
+  { year: "2022", date: "February 13, 2022", title: "Virtual Panel Discussion and ICT Networking Session", type: "Panel", accent: "var(--orange)", location: "Online (Zoom)", desc: "Academia, government and industry met for discussion and career questions.", url: "" },
+  { year: "2021", date: "September 15–19, 2021", title: "4th National Workshop on Machine Learning and Data Science", type: "Workshop", accent: "var(--accent)", location: "Online", desc: "Five days with 3 keynotes and 24 guest speakers.", url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2021" },
+  { year: "2020", date: "September 2020", title: "Webinar on Deep Neural Networks", type: "Webinar", accent: "var(--green)", location: "Online", desc: "Dr. Remun Koirala (CEA-Leti, Grenoble) on the mathematics behind deep and convolutional networks.", url: "" },
+  { year: "2020", date: "July 30 – August 3, 2020", title: "3rd National Workshop on Machine Learning and Data Science", type: "Workshop", accent: "var(--accent)", location: "Online", desc: "Five days of papers, posters and group projects in NLP, computer vision and reinforcement learning.", url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2020" },
+  { year: "2020", date: "April 2020", title: "Building REST APIs with Spring Boot", type: "Workshop", accent: "var(--accent)", location: "", desc: "Co-organised with the CSIT Association of Nepal, ASCOL IT Club and DWIT Software Club.", url: "" },
+  { year: "2019", date: "July 10–14, 2019", title: "2nd National Workshop on Machine Learning and Data Science", type: "Workshop", accent: "var(--accent)", location: "KIST College, Kamalpokhari, Kathmandu", desc: "Five days of hands-on machine learning and deep learning project work.", url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2019" },
+  { year: "2018", date: "July 1–2, 2018", title: "2-Day Machine Learning Workshop at Kathmandu University", type: "Workshop", accent: "var(--accent)", location: "Dhulikhel", desc: "Held in collaboration with Kathmandu University.", url: "" },
+  { year: "2018", date: "May 9–11, 2018", title: "1st National Workshop on Machine Learning and Data Science", type: "Workshop", accent: "var(--orange)", location: "KIST College, Kathmandu", desc: "The three-day workshop that launched MLDSN Nepal.", url: "https://sites.google.com/view/mldsnorg/news-and-events/events/nwmlds-2018" },
 ];
