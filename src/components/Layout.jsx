@@ -1,5 +1,5 @@
 import { LOGO_URL } from "../data/logo.js";
-import { MEMBERS_ON } from "../lib/supabase.js";
+import { ACCOUNT_LINK_ON } from "../lib/supabase.js";
 import MOUNTECH_LOGO from "../assets/mountech-logo.png";
 import { ACADEMY_URL, FACEBOOK_URL, MOUNTECH_URL, EMAIL, PHONE } from "../links.js";
 
@@ -19,7 +19,7 @@ export function Header({ section }) {
         {NAV.map(([name, label]) => (
           <a key={name} href={`/${name}`} aria-current={current(name)}>{label}</a>
         ))}
-        {MEMBERS_ON && <a href="/account" aria-current={current("account")}>Account</a>}
+        {ACCOUNT_LINK_ON && <a href="/account" aria-current={current("account")}>Account</a>}
         <a className="button" href="/join" aria-current={current("join")}>Join us</a>
       </nav>
     </header>

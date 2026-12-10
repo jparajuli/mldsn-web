@@ -56,6 +56,12 @@ where user_id = (select id from auth.users where email = 'your-address@example.c
 - Change that account's role from the admin account.
 - Delete the second account.
 
-## Going live (only when you say so)
-Add the same two variables for **Production**, then the branch is merged.
-Before real members arrive: nightly private backup and the daily keep-awake request.
+## Going live
+The two variables are also set for **Production**. While the Google app is in **Testing**,
+only listed test users can sign in, at `https://mldsnnepal.org/account`.
+
+Before real members arrive:
+1. Approve the privacy page.
+2. Set up the nightly private backup and the daily keep-awake request.
+3. Complete Google's **Branding** page and **Publish app**.
+4. Add `VITE_ACCOUNT_LINK` = `on` in Vercel (Production) and redeploy, to show the menu link.

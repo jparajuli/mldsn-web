@@ -5,6 +5,9 @@ const URL = import.meta.env.VITE_SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 export const MEMBERS_ON = Boolean(URL && KEY);
+// The menu link stays hidden until anyone can sign in (Google app published).
+// Until then, admins and testers open /account directly.
+export const ACCOUNT_LINK_ON = MEMBERS_ON && import.meta.env.VITE_ACCOUNT_LINK === "on";
 // Sign-in links by email need our own mail sender (Resend), set up in a later stage.
 export const EMAIL_SIGNIN_ON = import.meta.env.VITE_EMAIL_SIGNIN === "on";
 
