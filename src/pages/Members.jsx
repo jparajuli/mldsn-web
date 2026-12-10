@@ -48,13 +48,15 @@ function List({ supabase }) {
       all(supabase, "member_roles", "user_id, role", "user_id"),
       all(supabase, "email_consents", "user_id, granted", "id"),
       all(supabase, "member_blocks", "user_id", "user_id"),
+      all(supabase, "post_writers", "user_id", "user_id"),
       supabase.auth.getUser(),
-    ]).then(([profiles, roles, consents, blocks, { data }]) => {
+    ]).then(([profiles, roles, consents, blocks, writers, { data }]) => {
+      const writes = new Set(writers.map(w => w.user_id));
       const blocked = new Set(blocks.map(b => b.user_id));
       if (live) setMe(data.user?.id ?? null);
       const role = new Map(roles.map(r => [r.user_id, r.role]));
       const consent = new Map(consents.map(c => [c.user_id, c.granted])); // later rows win
-      if (live) setMembers(profiles.map(p => ({ ...p, role: role.get(p.id) ?? "member", email_ok: consent.get(p.id) ?? false, blocked: blocked.has(p.id) })));
+      if (live) setMembers(profiles.map(p => ({ ...p, role: role.get(p.id) ?? "member", email_ok: consent.get(p.id) ?? false, blocked: blocked.has(p.id), writes: writes.has(p.id) })));
     }).catch(() => live && setNote({ bad: true, text: "Could not load members. Reload the page to try again." }));
     return () => { live = false; };
   }, [supabase]);
@@ -93,6 +95,13 @@ function List({ supabase }) {
     setNote({ text: { block: `${name} is blocked.`, unblock: `${name} is unblocked.`, remove: `${name} was removed.` }[action] });
   }
 
+  async function setWriter(m, allowed) {
+    const { error } = await supabase.rpc("set_writer", { target: m.id, allowed });
+    if (error) return setNote({ bad: true, text: "That was not saved. Please try again." });
+    setMembers(list => list.map(x => (x.id === m.id ? { ...x, writes: allowed } : x)));
+    setNote({ text: `${m.full_name || m.email} ${allowed ? "can now write posts" : "can no longer write posts"}.` });
+  }
+
   async function exportCsv() {
     const { error } = await supabase.rpc("log_member_export", { row_count: members.length });
     if (error) return setNote({ bad: true, text: "Export failed. Please try again." });
@@ -118,6 +127,9 @@ function List({ supabase }) {
               <strong>{m.full_name || "(no name)"}</strong>
               <div className="muted">{m.email}{m.organisation && ` · ${m.organisation}`}</div>
               <div className="muted">{m.blocked ? <strong>Blocked</strong> : m.email_ok ? "Agreed to email" : "No email"}</div>
+              {!m.blocked && (m.role === "member" ? (
+                <label className="writer"><input type="checkbox" checked={m.writes} onChange={e => setWriter(m, e.target.checked)} /> Can write posts</label>
+              ) : <div className="muted">Can write posts</div>)}
             </div>
             <div className="role-pick">
               {!m.blocked && <select aria-label={`Role for ${m.full_name || m.email}`} value={chosen[m.id] ?? m.role}

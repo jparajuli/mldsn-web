@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MEMBERS_ON, EMAIL_SIGNIN_ON } from "../lib/supabase.js";
 import { useAccount, saveFile } from "../lib/useAccount.js";
 import { INTERESTS } from "../data/interests.js";
@@ -73,6 +73,12 @@ function SignedIn({ account }) {
   const [saved, setSaved] = useState(null);
   const [mailNote, setMailNote] = useState(null);
   const [pending, setPending] = useState(null); // the choice being saved
+  const [writer, setWriter] = useState(false);
+  useEffect(() => {
+    let live = true;
+    supabase.rpc("can_write").then(({ data }) => live && setWriter(Boolean(data)));
+    return () => { live = false; };
+  }, [supabase]);
   const wantsEmail = pending ?? consents.at(-1)?.granted ?? false;
 
   const field = key => ({
@@ -104,15 +110,19 @@ function SignedIn({ account }) {
     setMailNote({ text: "Saved." });
   }
 
-  const download = () => saveFile("my-mldsn-data.json", "application/json",
-    JSON.stringify({ profile: { ...profile, ...form }, role, emailChoices: consents }, null, 2));
+  async function download() {
+    const { data: posts } = await supabase.from("posts").select("title, excerpt, tags, body, status, created_at").eq("author_id", profile.id);
+    saveFile("my-mldsn-data.json", "application/json",
+      JSON.stringify({ profile: { ...profile, ...form }, role, emailChoices: consents, posts: posts ?? [] }, null, 2));
+  }
 
   return (
     <>
       <p className="lede">Signed in as {profile.email}. Your role: {role}.</p>
-      {role !== "member" && (
+      {(role !== "member" || writer) && (
         <p className="actions">
-          <a href="/admin/announcements">Send an announcement</a>
+          <a href="/write">Write a post</a>
+          {role !== "member" && <a href="/admin/announcements">Send an announcement</a>}
           {role === "admin" && <a href="/admin/members">Manage members</a>}
         </p>
       )}
