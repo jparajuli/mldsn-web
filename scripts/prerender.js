@@ -14,7 +14,7 @@ const isoDate = d => (/\d{1,2}, \d{4}$/.test(d) ? new Date(`${d} 12:00 UTC`) : n
 
 const template = fs.readFileSync("dist/index.html", "utf8");
 
-function page(urlPath, { description, image = "/og/default.jpg", post }) {
+function page(urlPath, { description, image = "/og/default.jpg", post, hidden }) {
   const { title } = route(urlPath);
   const url = SITE + (urlPath === "/" ? "/" : urlPath);
   const date = post && isoDate(post.date);
@@ -30,6 +30,7 @@ function page(urlPath, { description, image = "/og/default.jpg", post }) {
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:image" content="${esc(SITE + image)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    ...(hidden ? [`<meta name="robots" content="noindex" />`] : []),
     ...(post ? [`<meta name="author" content="${esc(post.author)}" />`] : []),
     ...(date ? [`<meta property="article:published_time" content="${date.toISOString()}" />`] : []),
   ].join("\n    ");
@@ -46,7 +47,7 @@ function write(file, text) {
 
 const urls = [];
 const add = (urlPath, info) => {
-  urls.push(urlPath);
+  if (!info.hidden) urls.push(urlPath);
   write(path.join(urlPath.slice(1), "index.html"), page(urlPath, info));
 };
 

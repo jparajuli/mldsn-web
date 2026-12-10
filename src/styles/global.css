@@ -163,3 +163,20 @@ figcaption { color: var(--soft); font-size: .9rem; margin-top: 8px; }
 .form label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
 .form label.check input { width: 18px; height: 18px; margin-top: 4px; flex-shrink: 0; accent-color: var(--pine); }
 .error { border-left: 4px solid var(--brick); padding: 8px 16px; margin-bottom: 20px; color: var(--brick); font-weight: 600; }
+
+/* members' area */
+.notice { border-left: 4px solid var(--pine); padding: 8px 16px; margin: 16px 0; }
+.form + .error, .form .error { margin-top: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.button.quiet { background: transparent; color: var(--pine); }
+.button.quiet:hover { color: #fff; }
+.button.danger { background: var(--brick); border-color: var(--brick); }
+.button.danger:disabled, .button:disabled[type="submit"] { cursor: default; }
+summary { cursor: pointer; color: var(--brick); }
+details .form { margin-top: 12px; }
+.form input[type="email"] { max-width: 420px; }
+.member-list { list-style: none; max-width: 760px; }
+.member-list li { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.role-pick { display: flex; gap: 10px; align-items: center; }
+.role-pick select { padding: 7px 10px; font: 1rem var(--sans); color: var(--ink); background: #fff; border: 1px solid #8C8577; border-radius: 4px; }
+.page > .lede + p { margin-bottom: 20px; }

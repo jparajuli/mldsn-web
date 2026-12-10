@@ -1,0 +1,190 @@
+import { useState } from "react";
+import { MEMBERS_ON, EMAIL_SIGNIN_ON } from "../lib/supabase.js";
+import { useAccount, saveFile } from "../lib/useAccount.js";
+import { INTERESTS } from "../data/interests.js";
+import { EMAIL } from "../links.js";
+
+export default function Account() {
+  const account = useAccount();
+  const shell = (title, body) => (
+    <div className="wrap page">
+      <h1>{title}</h1>
+      {body}
+    </div>
+  );
+
+  if (!MEMBERS_ON) {
+    return shell("Your account", <p className="lede">Member accounts are not switched on yet. You can still <a href="/join">join the community</a>.</p>);
+  }
+  if (account.status === "loading") return shell("Your account", <p className="muted" role="status">Loading…</p>);
+  if (account.status === "error") {
+    return shell("Your account", <>
+      <p className="error" role="alert">We could not load your account. Reload the page to try again, or write to {EMAIL}.</p>
+      {account.supabase && <button className="button" onClick={() => account.supabase.auth.signOut()}>Sign out</button>}
+    </>);
+  }
+  if (account.status === "out") return shell("Sign in", <SignIn supabase={account.supabase} />);
+  return shell("Your account", <SignedIn account={account} />);
+}
+
+function SignIn({ supabase }) {
+  const [note, setNote] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const redirect = () => `${window.location.origin}/account`;
+
+  async function google() {
+    setNote(null);
+    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirect() } });
+    if (error) setNote({ bad: true, text: "Google sign-in did not start. Please try again." });
+  }
+
+  async function emailLink(e) {
+    e.preventDefault();
+    const email = new FormData(e.currentTarget).get("email");
+    setBusy(true);
+    const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect() } });
+    setBusy(false);
+    setNote(error
+      ? { bad: true, text: "We could not send the link. Please wait a little and try again, or use Google." }
+      : { text: `Check ${email} for a sign-in link.` });
+  }
+
+  return (
+    <div className="prose">
+      <p>Signing in creates your member account if you do not have one. See <a href="/privacy">what we store</a> and our <a href="/code-of-conduct">code of conduct</a>.</p>
+      <p><button className="button" onClick={google}>Continue with Google</button></p>
+      {EMAIL_SIGNIN_ON && (
+        <form className="form" onSubmit={emailLink}>
+          <label>Or get a link by email
+            <input type="email" name="email" required autoComplete="email" />
+          </label>
+          <p><button className="button" type="submit" disabled={busy}>{busy ? "Sending…" : "Email me a link"}</button></p>
+        </form>
+      )}
+      {note && <p className={note.bad ? "error" : "notice"} role="status">{note.text}</p>}
+    </div>
+  );
+}
+
+function SignedIn({ account }) {
+  const { supabase, profile, role } = account;
+  const [form, setForm] = useState(profile);
+  const [consents, setConsents] = useState(account.consents);
+  const [saved, setSaved] = useState(null);
+  const [mailNote, setMailNote] = useState(null);
+  const [pending, setPending] = useState(null); // the choice being saved
+  const wantsEmail = pending ?? consents.at(-1)?.granted ?? false;
+
+  const field = key => ({
+    value: form[key],
+    onChange: e => { setForm({ ...form, [key]: e.target.value }); setSaved(null); },
+  });
+  const toggle = interest => {
+    const has = form.interests.includes(interest);
+    setForm({ ...form, interests: has ? form.interests.filter(i => i !== interest) : [...form.interests, interest] });
+    setSaved(null);
+  };
+
+  async function save(e) {
+    e.preventDefault();
+    const { full_name, phone, organisation, job_title, profile_url, interests } = form;
+    const { error } = await supabase.from("profiles")
+      .update({ full_name, phone, organisation, job_title, profile_url, interests })
+      .eq("id", profile.id);
+    setSaved(error ? { bad: true, text: "Not saved. Please try again." } : { text: "Saved." });
+  }
+
+  async function setEmail(granted) {
+    setMailNote(null);
+    setPending(granted); // tick at once; a slow connection should not look broken
+    const { error } = await supabase.rpc("set_email_consent", { granted });
+    setPending(null);
+    if (error) return setMailNote({ bad: true, text: "Your choice was not saved. Please try again." });
+    setConsents(list => [...list, { granted, source: "account page", created_at: new Date().toISOString() }]);
+    setMailNote({ text: "Saved." });
+  }
+
+  const download = () => saveFile("my-mldsn-data.json", "application/json",
+    JSON.stringify({ profile: { ...profile, ...form }, role, emailChoices: consents }, null, 2));
+
+  return (
+    <>
+      <p className="lede">Signed in as {profile.email}. Your role: {role}.</p>
+      {role === "admin" && <p><a href="/admin/members">Manage members</a></p>}
+
+      <form className="form" onSubmit={save}>
+        <fieldset>
+          <legend>Your details</legend>
+          <div className="fields">
+            <label>Full name<input {...field("full_name")} maxLength="120" autoComplete="name" /></label>
+            <label>Phone<input {...field("phone")} maxLength="40" type="tel" autoComplete="tel" /></label>
+            <label>Organisation<input {...field("organisation")} maxLength="160" autoComplete="organization" /></label>
+            <label>Role or study<input {...field("job_title")} maxLength="120" /></label>
+            <label>Profile link<input {...field("profile_url")} maxLength="300" type="url" pattern="https?://.+" placeholder="https://" /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Interests</legend>
+          <div className="fields">
+            {INTERESTS.map(i => (
+              <label className="check" key={i}>
+                <input type="checkbox" checked={form.interests.includes(i)} onChange={() => toggle(i)} />
+                <span>{i}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <button className="button" type="submit">Save details</button>
+        {saved && <p className={saved.bad ? "error" : "notice"} role="status">{saved.text}</p>}
+      </form>
+
+      <section className="section">
+        <h2>Email</h2>
+        <div className="form">
+          <label className="check">
+            <input type="checkbox" checked={wantsEmail} disabled={pending !== null} onChange={e => setEmail(e.target.checked)} />
+            <span>Email me about MLDSN events</span>
+          </label>
+        </div>
+        {mailNote && <p className={mailNote.bad ? "error" : "notice"} role="status">{mailNote.text}</p>}
+      </section>
+
+      <section className="section">
+        <h2>Your data</h2>
+        <p className="actions">
+          <button className="button" onClick={download}>Download my data</button>
+          <button className="button quiet" onClick={() => supabase.auth.signOut()}>Sign out</button>
+        </p>
+        <DeleteAccount supabase={supabase} />
+      </section>
+    </>
+  );
+}
+
+function DeleteAccount({ supabase }) {
+  const [typed, setTyped] = useState("");
+  const [error, setError] = useState(null);
+
+  async function remove(e) {
+    e.preventDefault();
+    const { error } = await supabase.rpc("delete_my_account");
+    if (error) {
+      return setError(/only admin/i.test(error.message)
+        ? "You are the only admin. Make someone else an admin first."
+        : "Your account was not deleted. Please try again.");
+    }
+    await supabase.auth.signOut({ scope: "local" });
+  }
+
+  return (
+    <details>
+      <summary>Delete my account</summary>
+      <form className="form" onSubmit={remove}>
+        <p>This removes your account and details for good. If you also used the Join form, write to {EMAIL} to remove that entry.</p>
+        <label>Type delete to confirm<input value={typed} onChange={e => setTyped(e.target.value)} autoComplete="off" /></label>
+        <p><button className="button danger" type="submit" disabled={typed.trim().toLowerCase() !== "delete"}>Delete my account</button></p>
+        {error && <p className="error" role="alert">{error}</p>}
+      </form>
+    </details>
+  );
+}

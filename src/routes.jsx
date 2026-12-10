@@ -10,6 +10,9 @@ import About from "./pages/About.jsx";
 import Research from "./pages/Research.jsx";
 import Join from "./pages/Join.jsx";
 import CodeOfConduct from "./pages/CodeOfConduct.jsx";
+import Account from "./pages/Account.jsx";
+import Members from "./pages/Members.jsx";
+import Privacy from "./pages/Privacy.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 // Fixed pages. The description is used by search engines and link previews.
@@ -22,10 +25,16 @@ export const PAGES = {
   join: { view: Join, title: "Join", description: "Join MLDSN Nepal for free to hear about workshops, research projects and events." },
   "research-career": { view: Research, title: "Research and careers", description: "Research interests and ways to work with MLDSN Nepal." },
   "code-of-conduct": { view: CodeOfConduct, title: "Code of conduct", description: "What we expect from everyone who takes part in MLDSN Nepal." },
+  privacy: { view: Privacy, title: "Privacy", description: "What MLDSN Nepal stores about you and the choices you have." },
+  // hidden: kept out of search engines and the sitemap
+  account: { view: Account, title: "Your account", description: "Sign in to your MLDSN Nepal member account.", hidden: true },
+  "admin/members": { view: Members, title: "Members", description: "For MLDSN Nepal admins.", hidden: true },
 };
 
 export function route(path) {
-  let [section = "", id, extra] = path.replace(/^\/+|\/+$/g, "").split("/");
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  if (clean === "admin/members") return { section: "account", title: PAGES[clean].title, view: <Members /> };
+  let [section = "", id, extra] = clean.split("/");
   if (section === "team") section = "people"; // old address
   const missing = { section: "", title: "Page not found", view: <NotFound /> };
   if (extra) return missing;

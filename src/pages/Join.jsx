@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { EMAIL } from "../links.js";
+import { INTERESTS } from "../data/interests.js";
 
 // Sign-ups are sent to a Google Apps Script web app, which stores them in a Google Sheet.
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyIe2O-zXZ4ogWxqZ7EdiU9G560etqzpkN6LSI4wPBGPU8aI4u1J1AvL99sXRbMIjX8g/exec";
@@ -8,15 +9,6 @@ export default function Join() {
   const [status, setStatus] = useState("idle"); 
   const [selectedInterests, setSelectedInterests] = useState([]);
   const [honeypot, setHoneypot] = useState("");
-
-  const interestsList = [
-    "Natural Language Processing (NLP)",
-    "Computer Vision",
-    "Generative AI & LLMs",
-    "Data Engineering & Pipelines",
-    "MLOps & Production Systems",
-    "AI Ethics & Policy"
-  ];
 
   const handleCheckboxChange = (interest) => {
     setSelectedInterests(prev => 
@@ -131,7 +123,7 @@ export default function Join() {
           <legend>Your interests</legend>
           <p className="muted" style={{ marginBottom: 12 }}>Pick any topics you would like to hear about.</p>
           <div className="fields">
-            {interestsList.map(interest => (
+            {INTERESTS.map(interest => (
               <label key={interest} className="check">
                 <input type="checkbox" checked={selectedInterests.includes(interest)} onChange={() => handleCheckboxChange(interest)} />
                 <span>{interest}</span>
