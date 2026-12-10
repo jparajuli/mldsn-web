@@ -259,8 +259,12 @@ function Gallery() {
           style={{ display: "block", width: "100%", height: "auto", borderRadius: 16, border: "1px solid var(--border)", marginBottom: 24 }} />
         <div className="gallery-grid">
           {GALLERY.map(g => (
-            <figure key={g.src} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
-              <img src={g.src} alt={g.name} width="960" height="540" loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />
+            <figure key={g.name} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
+              {g.src ? (
+                <img src={g.src} alt={g.name} width="960" height="540" loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />
+              ) : (
+                <div aria-hidden="true" style={{ aspectRatio: "16 / 9", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "2rem", color: "var(--accent)", borderBottom: "1px solid var(--border)" }}>{g.initials}</div>
+              )}
               <figcaption style={{ padding: "14px 18px" }}>
                 <div style={{ fontWeight: 600 }}>{g.name}</div>
                 <div style={{ color: "var(--sub)", fontSize: ".85rem" }}>{g.note}</div>
