@@ -212,8 +212,20 @@ details .form { margin-top: 12px; }
 .section .form + .form { margin-top: 24px; }
 
 /* Events */
-.event-facts { border-left: 4px solid var(--pine); padding: 4px 16px; margin-bottom: 24px; }
-.event-facts p { margin: 4px 0; }
+.event-banner { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(135deg, #0C3D2F, var(--pine) 70%); color: #fff; border-radius: 8px; padding: 36px 40px; margin: 12px 0 32px; }
+.event-banner > :not(svg) { max-width: 70%; }
+.event-banner h1 { color: #fff; margin: 0 0 12px; }
+.event-banner p { margin: 6px 0; }
+.banner-kind { font-weight: 700; color: #F2B84B; }
+.banner-summary { font-size: 1.15rem; padding-bottom: 8px; }
+.banner-when { font-weight: 700; }
+.event-banner .banner-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+.banner-art { position: absolute; z-index: -1; right: -10px; top: 50%; transform: translateY(-50%); width: min(34%, 340px); color: #8FD3BC; }
+@media (max-width: 700px) {
+  .event-banner { padding: 24px 20px; }
+  .event-banner > :not(svg) { max-width: none; }
+  .banner-art { width: 150px; top: -20px; right: -40px; transform: none; opacity: .3; }
+}
 .speakers { list-style: none; }
 .speakers li { padding: 4px 0; }
 .prose ol { padding-left: 1.3rem; margin-bottom: 1rem; }

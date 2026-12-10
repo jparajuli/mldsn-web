@@ -3,9 +3,7 @@ import { useAccount } from "../lib/useAccount.js";
 import { MEMBERS_ON } from "../lib/supabase.js";
 import SimpleText from "../lib/simpleText.jsx";
 import Registration from "../components/Registration.jsx";
-import { nepalTime, localTime, isNepal } from "../lib/eventTime.js";
-
-const FORMATS = { webinar: "Webinar", workshop: "Hands-on workshop", hybrid: "Hybrid meet-up" };
+import EventBanner from "../components/EventBanner.jsx";
 
 // `initial` is the copy made when the site was built; the database copy replaces it once loaded.
 export default function WebEvent({ slug, initial }) {
@@ -43,18 +41,7 @@ export default function WebEvent({ slug, initial }) {
       <p><a href="/events">All events</a></p>
       {event.status === "draft" && <p className="notice">Draft: only organisers can see this page. <a href="/admin/events">Edit or publish it</a>.</p>}
       {event.status === "cancelled" && <p className="error">This event has been cancelled.</p>}
-      <h1>{event.title}</h1>
-      <p className="lede">{event.summary}</p>
-
-      <section className="event-facts">
-        <p><strong>{FORMATS[event.format]}</strong>{event.venue ? ` · ${event.venue}` : " · Online"}</p>
-        {sessions.length === 0 ? <p>Date to be announced.</p> : sessions.map(s => (
-          <p key={s.starts_at}>
-            {nepalTime(s.starts_at)} · {s.minutes} minutes
-            {here && !isNepal() && <span className="muted"><br />Your time: {localTime(s.starts_at)}</span>}
-          </p>
-        ))}
-      </section>
+      <EventBanner event={event} sessions={sessions} here={here} />
 
       <div className="prose"><SimpleText text={event.description} /></div>
 
@@ -64,6 +51,15 @@ export default function WebEvent({ slug, initial }) {
           <ul className="speakers">
             {event.speakers.map((s, i) => <li key={i}><strong>{s.name}</strong>{s.role && <span className="muted"> · {s.role}</span>}</li>)}
           </ul>
+        </section>
+      )}
+
+      {event.status !== "cancelled" && (
+        <section className="section">
+          <h2>Certificate</h2>
+          <div className="prose">
+            <p>Register and attend, and you will be able to download a certificate of attendance after the event. It will show your name, the event and the date.</p>
+          </div>
         </section>
       )}
 
