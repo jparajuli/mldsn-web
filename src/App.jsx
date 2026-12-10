@@ -10,6 +10,7 @@ import { LOGO_URL } from "./data/logo.js";
 import { POSTS } from "./data/posts.js";
 import { GALLERY, HERO_PHOTO, KIST_PHOTOS, LECTURE_PHOTOS } from "./data/gallery.js";
 import POSTER_2021 from "./assets/events/nwmlds2021-poster.jpg";
+import POSTER_2019 from "./assets/events/nwmlds2019-poster.jpg";
 import { EVENTS, TEAM, STATS, MISSION_ITEMS, TIMELINE, TIMELINE_COLORS } from "./data/siteData.js";
 
 const ACADEMY_URL = "https://mountech.com.np/";
@@ -248,17 +249,17 @@ function KistPhotos() {
 }
 
 // ─── Workshop Gallery ─────────────────────────────────────────────────────────
-function Gallery() {
+function Gallery({ full = false }) {
   return (
     <section className="sec" style={{ padding: "80px clamp(16px,6vw,80px) 0" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <SectionLabel>National Workshop 2021</SectionLabel>
-        <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.45rem,2.4vw,2.1rem)", marginBottom: 28 }}>Some of our speakers</h2>
+        <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.45rem,2.4vw,2.1rem)", marginBottom: 28 }}>From the talks</h2>
         <img src={POSTER_2021} width="1400" height="788" loading="lazy"
           alt="Poster for the 4th National Workshop on Machine Learning and Data Science, 15–19 September 2021, online. Keynote speakers: Prof. Dr. Danda B. Rawat, Prof. Dr. Manish Pokharel, Dr. Sameer Maskey and Prof. Dr. Shashidhar Ram Joshi."
           style={{ display: "block", width: "100%", height: "auto", borderRadius: 16, border: "1px solid var(--border)", marginBottom: 24 }} />
         <div className="gallery-grid">
-          {GALLERY.map(g => (
+          {(full ? GALLERY : GALLERY.slice(0, 4)).map(g => (
             <figure key={g.name} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
               {g.src ? (
                 <img src={g.src} alt={g.name} width="960" height="540" loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />
@@ -272,6 +273,14 @@ function Gallery() {
             </figure>
           ))}
         </div>
+        {full && (
+          <div style={{ marginTop: 56 }}>
+            <SectionLabel>National Workshop 2019</SectionLabel>
+            <img src={POSTER_2019} width="1600" height="800" loading="lazy"
+              alt="Poster for the 2nd National Workshop on Machine Learning and Data Science, 10–14 July 2019, KIST College, Kathmandu, showing instructors, guest speakers and topics."
+              style={{ display: "block", width: "100%", height: "auto", borderRadius: 16, border: "1px solid var(--border)", marginTop: 20 }} />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -1187,7 +1196,7 @@ export default function App() {
       )}
       {page === "team"             && <><DedicatedTeamPage /><Footer navigate={navigate} /></>}
       {page === "research-career"  && <><DedicatedResearchCareerPage navigate={navigate} /><Footer navigate={navigate} /></>}
-      {page === "events"           && <><DedicatedEventsPage navigate={navigate} /><KistPhotos /><Gallery /><Footer navigate={navigate} /></>}
+      {page === "events"           && <><DedicatedEventsPage navigate={navigate} /><KistPhotos /><Gallery full /><Footer navigate={navigate} /></>}
       {page === "blog"             && <><BlogList           navigate={navigate} /><Footer navigate={navigate} /></>}
       {page === "article"          && <><ArticleView post={activePost} navigate={navigate} /><Footer navigate={navigate} /></>}
       {page === "join"             && <><MembershipForm    navigate={navigate} /><Footer navigate={navigate} /></>}

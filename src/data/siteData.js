@@ -1,4 +1,8 @@
 import suryaPhoto from "../assets/team/surya-basnet.jpg";
+import tejPhoto from "../assets/team/tej-shahi.jpg";
+import sarbagyaPhoto from "../assets/team/sarbagya-shakya.jpg";
+import ashokPhoto from "../assets/team/ashok-pant.jpg";
+import jhanakPhoto from "../assets/team/jhanak-parajuli.jpg";
 // ─── SITE DATA ────────────────────────────────────────────────────────────────
 // Edit this file to update stats, mission cards, team members,
 // timeline entries, and events without touching any component code.
@@ -36,11 +40,11 @@ export const MISSION_ITEMS = [
 
 export const TEAM = [
   { name: "Mr. Surya Bahadur Basnet",  role: "Principal",                               location: "Sankalpa College, Nepal",            url: "https://www.linkedin.com/in/surya-bdr-basnet-554859172/", initials: "SB", color: "#fb923c", photo: suryaPhoto },
-  { name: "Dr. Tej Bahadur Shahi",     role: "Researcher",                              location: "CQUniversity, Australia",            url: "https://scholar.google.com/citations?user=t7kVlfIAAAAJ",  initials: "TS", color: "#34d399" },
-  { name: "Dr. Sarbagya Ratna Shakya", role: "Asst. Professor",                         location: "Eastern New Mexico University, USA", url: "https://sites.google.com/view/sarbagyashakya/home",       initials: "SR", color: "#a78bfa" },
-  { name: "Mr. Ashok Kumar Pant",      role: "CTO & Co-founder",                        location: "Treeleaf, Nepal",                    url: "https://www.linkedin.com/in/asokpant/",                   initials: "AP", color: "#f472b6" },
+  { name: "Dr. Tej Bahadur Shahi",     role: "Researcher",                              location: "CQUniversity, Australia",            url: "https://scholar.google.com/citations?user=t7kVlfIAAAAJ",  initials: "TS", color: "#34d399", photo: tejPhoto },
+  { name: "Dr. Sarbagya Ratna Shakya", role: "Asst. Professor",                         location: "Eastern New Mexico University, USA", url: "https://sites.google.com/view/sarbagyashakya/home",       initials: "SR", color: "#a78bfa", photo: sarbagyaPhoto },
+  { name: "Mr. Ashok Kumar Pant",      role: "CTO & Co-founder",                        location: "Treeleaf, Nepal",                    url: "https://www.linkedin.com/in/asokpant/",                   initials: "AP", color: "#f472b6", photo: ashokPhoto },
   { name: "Mr. Dilip Yogi",            role: "Application Architect",                   location: "USA",                                url: "https://www.linkedin.com/in/yogidilip/",                  initials: "DY", color: "#facc15" },
-  { name: "Dr. Jhanak Parajuli",       role: "Sr. Data Scientist & Manager",            location: "Germany",                            url: "https://www.linkedin.com/in/jhanak-parajuli-41a29635/",   initials: "JP", color: "#4f9cf9" },
+  { name: "Dr. Jhanak Parajuli",       role: "Sr. Data Scientist & Manager",            location: "Germany",                            url: "https://www.linkedin.com/in/jhanak-parajuli-41a29635/",   initials: "JP", color: "#4f9cf9", photo: jhanakPhoto },
 ];
 
 export const TIMELINE = [
