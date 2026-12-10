@@ -11,6 +11,11 @@ import aryal from "../assets/events/nwmlds2021-aryal.jpg";
 import agriculture from "../assets/events/nwmlds2021-agriculture.jpg";
 import dataTalk from "../assets/events/nwmlds2021-data.jpg";
 import fiveG from "../assets/events/nwmlds2021-5g.jpg";
+import education from "../assets/events/nwmlds2021-education.jpg";
+import graphs from "../assets/events/nwmlds2021-graphs.jpg";
+import trustworthy from "../assets/events/nwmlds2021-trustworthy.jpg";
+import policy from "../assets/events/nwmlds2021-policy.jpg";
+import sectors from "../assets/events/nwmlds2021-sectors.jpg";
 import rawat from "../assets/events/nwmlds2021-rawat.jpg";
 import shakya from "../assets/events/nwmlds2021-shakya.jpg";
 
@@ -25,6 +30,11 @@ export const GALLERY = [
   { src: agriculture, name: "Prof. Dr. Manoj Karkee",    note: "AI and cyber-physical systems in agriculture" },
   { src: dataTalk,    name: "Data optimization",         note: "National Workshop 2021" },
   { src: fiveG,       name: "Next generation networks",  note: "National Workshop 2021" },
+  { src: trustworthy, name: "Trustworthy and responsible AI", note: "Keynote slide · Howard University" },
+  { src: education,   name: "AI in education", note: "National Workshop 2021" },
+  { src: graphs,      name: "Graph neural networks", note: "National Workshop 2021" },
+  { src: policy,      name: "AI policy and workforce", note: "National Workshop 2021" },
+  { src: sectors,     name: "Government, industry and academia", note: "National Workshop 2021" },
   { initials: "TS",   name: "Dr. Tej Bahadur Shahi",     note: "Guest speaker and panel moderator" },
 ];
 
