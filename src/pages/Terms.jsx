@@ -5,7 +5,6 @@ export default function Terms() {
     <div className="wrap page">
       <div className="prose">
         <h1>Terms of service</h1>
-        <p className="muted">Draft, waiting for approval by the organisers.</p>
         <p>These terms apply when you use mldsnnepal.org or a member account. The site is run by MLDSN Nepal, a non-profit community and the community page of <a href={MOUNTECH_URL} target="_blank" rel="noreferrer">MounTech Solution</a>. If you do not agree with them, please do not create an account.</p>
 
         <h2>Membership and accounts</h2>
