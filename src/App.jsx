@@ -9,6 +9,7 @@ import "./styles/global.css";
 import { LOGO_URL } from "./data/logo.js";
 import { POSTS } from "./data/posts.js";
 import { GALLERY, HERO_PHOTO, KIST_PHOTOS, LECTURE_PHOTOS } from "./data/gallery.js";
+import POSTER_2021 from "./assets/events/nwmlds2021-poster.jpg";
 import { EVENTS, TEAM, STATS, MISSION_ITEMS, TIMELINE, TIMELINE_COLORS } from "./data/siteData.js";
 
 const ACADEMY_URL = "https://mountech.com.np/";
@@ -253,6 +254,9 @@ function Gallery() {
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <SectionLabel>National Workshop 2021</SectionLabel>
         <h2 style={{ fontFamily: "var(--ff-head)", fontWeight: 700, fontSize: "clamp(1.45rem,2.4vw,2.1rem)", marginBottom: 28 }}>Some of our speakers</h2>
+        <img src={POSTER_2021} width="1400" height="788" loading="lazy"
+          alt="Poster for the 4th National Workshop on Machine Learning and Data Science, 15–19 September 2021, online. Keynote speakers: Prof. Dr. Danda B. Rawat, Prof. Dr. Manish Pokharel, Dr. Sameer Maskey and Prof. Dr. Shashidhar Ram Joshi."
+          style={{ display: "block", width: "100%", height: "auto", borderRadius: 16, border: "1px solid var(--border)", marginBottom: 24 }} />
         <div className="gallery-grid">
           {GALLERY.map(g => (
             <figure key={g.src} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
@@ -492,6 +496,10 @@ function DedicatedTeamPage() {
                   position: "relative", overflow: "hidden"
                 }}>
                   <div style={{ position: "absolute", width: "150%", height: "150%", border: "1px solid rgba(255,255,255,0.02)", transform: "rotate(45deg)" }} />
+                  {m.photo ? (
+                    <img src={m.photo} alt={m.name} width="104" height="104" loading="lazy"
+                      style={{ borderRadius: "50%", objectFit: "cover", border: `2px solid ${m.color}66`, zIndex: 1 }} />
+                  ) : (
                   <div style={{
                     width: 72, height: 72, borderRadius: "50%",
                     background: `linear-gradient(135deg, ${m.color}33, ${m.color}11)`,
@@ -502,6 +510,7 @@ function DedicatedTeamPage() {
                   }}>
                     {m.initials || (m.name ? m.name.split(" ").map(w => w[0]).join("").slice(0,2) : "ML")}
                   </div>
+                  )}
                 </div>
 
                 <div style={{ padding: "20px 18px", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
