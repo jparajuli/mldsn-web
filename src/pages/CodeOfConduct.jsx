@@ -1,11 +1,9 @@
 import { EMAIL } from "../links.js";
 
-// DRAFT: remove the notice below once the organisers have approved the text.
 export default function CodeOfConduct() {
   return (
     <div className="wrap page">
       <h1>Code of conduct</h1>
-      <p className="error">Draft for review. The organisers have not yet approved this text.</p>
       <div className="prose">
         <p>We want MLDSN Nepal to be a place where anyone can learn, ask questions and share work. This applies to everyone who takes part: members, speakers, organisers, volunteers and sponsors.</p>
         <p>It covers our workshops and webinars, our Facebook page and other online spaces, email and messages between members, and social gatherings connected to our events.</p>
