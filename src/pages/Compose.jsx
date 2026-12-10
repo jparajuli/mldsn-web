@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { MEMBERS_ON } from "../lib/supabase.js";
 import { useAccount } from "../lib/useAccount.js";
 import { emailHtml } from "../lib/email.js";
+import { callAnnounce, deliverAnnouncement } from "../lib/announce.js";
 import { INTERESTS } from "../data/interests.js";
 import { POSTS } from "../data/posts.js";
 import { EVENTS } from "../data/siteData.js";
@@ -54,17 +55,7 @@ function Desk({ supabase }) {
     }
   }
 
-  async function call(action, announcement, extra) {
-    const { data } = await supabase.auth.getSession();
-    const res = await fetch("/api/announce", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token}` },
-      body: JSON.stringify({ action, id: announcement, ...extra }),
-    });
-    const answer = await res.json().catch(() => null);
-    if (!res.ok || !answer) throw new Error(answer?.error || "The server did not answer. Check the history below before trying again.");
-    return answer;
-  }
+  const call = (action, announcement, extra) => callAnnounce(supabase, action, announcement, extra);
 
   // Everything that follows works on the saved copy, so save first.
   async function save() {
@@ -101,13 +92,7 @@ function Desk({ supabase }) {
     setConfirm(form.send_email ? await call("check", saved) : { siteOnly: true });
   });
 
-  async function deliver(announcement) {
-    for (;;) {
-      const answer = await call("send", announcement);
-      if (answer.done) return answer.recipients;
-      setBusy(`Preparing the list, ${answer.remaining} steps left. Keep this page open…`);
-    }
-  }
+  const deliver = announcement => deliverAnnouncement(supabase, announcement, setBusy);
   const send = () => run("Sending…", async () => {
     if (confirm.siteOnly) {
       const { error } = await supabase.rpc("publish_announcement", { announcement: id });

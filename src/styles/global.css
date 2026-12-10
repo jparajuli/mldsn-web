@@ -192,3 +192,21 @@ details .form { margin-top: 12px; }
 .announcement { border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 24px; overflow-wrap: anywhere; }
 .keep-lines { white-space: pre-line; }
 .member-list li > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* writing */
+.editor { max-width: 720px; margin-bottom: 20px; }
+.editor-modes, .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.editor-modes button, .toolbar button { min-width: 40px; min-height: 40px; padding: 6px 10px; font: 1rem var(--sans); color: var(--ink); background: #fff; border: 1px solid #8C8577; border-radius: 4px; cursor: pointer; }
+.editor-modes button[aria-pressed="true"], .toolbar button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+.writing { min-height: 320px; padding: 12px; background: #fff; border: 1px solid #8C8577; border-radius: 4px; overflow-wrap: anywhere; }
+.writing img, .article-body img, .cover-thumb { max-width: 100%; height: auto; }
+.writing .formula { display: inline-block; cursor: default; }
+.writing div.formula { display: block; }
+.writing .ProseMirror-selectednode { outline: 2px solid var(--pine); }
+.editor textarea.source { display: block; width: 100%; padding: 12px; font: 0.95rem/1.5 ui-monospace, Menlo, monospace; border: 1px solid #8C8577; border-radius: 4px; }
+.insert { border: 1px solid var(--rule); border-radius: 4px; padding: 12px; margin-bottom: 8px; }
+.preview-post { border: 1px dashed #8C8577; padding: 12px; margin-bottom: 20px; overflow-wrap: anywhere; }
+.cover-thumb { max-height: 160px; margin-bottom: 8px; }
+.member-list .writer { display: flex; gap: 8px; align-items: center; }
+.section .form + .form { margin-top: 24px; }

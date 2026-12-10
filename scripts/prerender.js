@@ -28,7 +28,7 @@ function page(urlPath, { description, image = "/og/default.jpg", post, hidden })
     `<meta property="og:title" content="${esc(title || "MLDSN Nepal")}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
-    `<meta property="og:image" content="${esc(SITE + image)}" />`,
+    `<meta property="og:image" content="${esc(/^https:/.test(image) ? image : SITE + image)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     ...(hidden ? [`<meta name="robots" content="noindex" />`] : []),
     ...(post ? [`<meta name="author" content="${esc(post.author)}" />`] : []),
@@ -55,7 +55,7 @@ for (const [name, info] of Object.entries(PAGES)) add(`/${name}`, info);
 for (const ev of EVENTS) add(`/events/${ev.slug}`, { description: `${ev.date}. ${ev.desc}` });
 for (const post of POSTS) {
   const card = `/og/${post.id}.png`;
-  add(`/blog/${post.id}`, { description: post.excerpt, image: fs.existsSync(`public${card}`) ? card : undefined, post });
+  add(`/blog/${post.id}`, { description: post.excerpt, image: post.image || (fs.existsSync(`public${card}`) ? card : undefined), post });
 }
 write("404.html", page("/404", { description: "Page not found" }));
 

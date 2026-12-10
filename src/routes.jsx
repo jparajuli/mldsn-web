@@ -14,6 +14,7 @@ import Account from "./pages/Account.jsx";
 import Members from "./pages/Members.jsx";
 import Announcements from "./pages/Announcements.jsx";
 import Compose from "./pages/Compose.jsx";
+import Write from "./pages/Write.jsx";
 import Privacy from "./pages/Privacy.jsx";
 import Terms from "./pages/Terms.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -31,6 +32,7 @@ export const PAGES = {
   privacy: { view: Privacy, title: "Privacy", description: "What MLDSN Nepal stores about you and the choices you have." },
   terms: { view: Terms, title: "Terms of service", description: "The terms for using the MLDSN Nepal website and member accounts." },
   // hidden: kept out of search engines and the sitemap
+  write: { view: Write, title: "Write", description: "For MLDSN Nepal writers.", hidden: true },
   announcements: { view: Announcements, title: "Announcements", description: "News from MLDSN Nepal.", hidden: true },
   account: { view: Account, title: "Your account", description: "Sign in to your MLDSN Nepal member account.", hidden: true },
   "admin/members": { view: Members, title: "Members", description: "For MLDSN Nepal admins.", hidden: true },

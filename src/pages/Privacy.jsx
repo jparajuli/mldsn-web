@@ -23,6 +23,9 @@ export default function Privacy() {
         <h2>If you agree to email</h2>
         <p>We send announcements with Resend, which receives your email address and first name. Every announcement has an unsubscribe link. If you untick email, delete your account or are removed, your address is deleted from Resend's contact list when the next announcement is sent.</p>
 
+        <h2>If you write for the blog</h2>
+        <p>Your drafts are visible to you and the organisers. Published posts and their pictures are public, with the author name you give. Pictures can be opened by anyone with their address as soon as you upload them. Deleting your account deletes your drafts; published posts stay online unless you ask us to remove them.</p>
+
         <h2>Backups</h2>
         <p>We keep encrypted copies of the member database, in GitHub and Google Drive. Details you delete leave these copies within about 8 weeks.</p>
 
