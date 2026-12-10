@@ -2,7 +2,7 @@
 // without waiting for JavaScript), plus the RSS feed and sitemap.
 import fs from "node:fs";
 import path from "node:path";
-import { PAGES, POSTS, EVENTS, route, render } from "../dist-ssr/entry-server.js";
+import { PAGES, POSTS, EVENTS, WEB_EVENTS, route, render } from "../dist-ssr/entry-server.js";
 
 // Preview builds point at themselves; the live site uses its own domain.
 const SITE = (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
@@ -53,6 +53,7 @@ const add = (urlPath, info) => {
 
 for (const [name, info] of Object.entries(PAGES)) add(`/${name}`, info);
 for (const ev of EVENTS) add(`/events/${ev.slug}`, { description: `${ev.date}. ${ev.desc}` });
+for (const ev of WEB_EVENTS) add(`/events/${ev.slug}`, { description: ev.summary });
 for (const post of POSTS) {
   const card = `/og/${post.id}.png`;
   add(`/blog/${post.id}`, { description: post.excerpt, image: post.image || (fs.existsSync(`public${card}`) ? card : undefined), post });

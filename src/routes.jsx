@@ -15,6 +15,9 @@ import Members from "./pages/Members.jsx";
 import Announcements from "./pages/Announcements.jsx";
 import Compose from "./pages/Compose.jsx";
 import Write from "./pages/Write.jsx";
+import WebEvent from "./pages/WebEvent.jsx";
+import EventDesk from "./pages/EventDesk.jsx";
+import { WEB_EVENTS } from "./data/webEvents.js";
 import Privacy from "./pages/Privacy.jsx";
 import Terms from "./pages/Terms.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -36,6 +39,9 @@ export const PAGES = {
   announcements: { view: Announcements, title: "Announcements", description: "News from MLDSN Nepal.", hidden: true },
   account: { view: Account, title: "Your account", description: "Sign in to your MLDSN Nepal member account.", hidden: true },
   "admin/members": { view: Members, title: "Members", description: "For MLDSN Nepal admins.", hidden: true },
+  "admin/events": { view: EventDesk, title: "Run events", description: "For MLDSN Nepal organisers.", hidden: true },
+  // Shown at /events/<name> until that page has been built (see vercel.json).
+  "events-shell": { view: WebEvent, title: "Event", description: "An MLDSN Nepal event.", hidden: true },
   "admin/announcements": { view: Compose, title: "Send an announcement", description: "For MLDSN Nepal organisers.", hidden: true },
 };
 
@@ -57,7 +63,10 @@ export function route(path) {
     }
     if (section === "events") {
       const event = EVENTS.find(ev => ev.slug === id);
-      return event ? { section, title: event.title, view: <EventPage key={event.slug} event={event} /> } : missing;
+      if (event) return { section, title: event.title, view: <EventPage key={event.slug} event={event} /> };
+      if (!/^[a-z0-9-]+$/.test(id)) return missing;
+      const web = WEB_EVENTS.find(ev => ev.slug === id);
+      return { section, title: web?.title ?? "Event", view: <WebEvent key={id} slug={id} initial={web} /> };
     }
     return missing;
   }

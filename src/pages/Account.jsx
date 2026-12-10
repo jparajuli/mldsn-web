@@ -112,8 +112,10 @@ function SignedIn({ account }) {
 
   async function download() {
     const { data: posts } = await supabase.from("posts").select("title, excerpt, tags, body, status, created_at").eq("author_id", profile.id);
+    await supabase.rpc("claim_my_registrations");
+    const { data: registrations } = await supabase.from("registrations").select("name, email, mode, status, question, created_at, events(title)").eq("user_id", profile.id);
     saveFile("my-mldsn-data.json", "application/json",
-      JSON.stringify({ profile: { ...profile, ...form }, role, emailChoices: consents, posts: posts ?? [] }, null, 2));
+      JSON.stringify({ profile: { ...profile, ...form }, role, emailChoices: consents, posts: posts ?? [], eventRegistrations: registrations ?? [] }, null, 2));
   }
 
   return (
@@ -122,6 +124,7 @@ function SignedIn({ account }) {
       {(role !== "member" || writer) && (
         <p className="actions">
           <a href="/write">Write a post</a>
+          {role !== "member" && <a href="/admin/events">Run events</a>}
           {role !== "member" && <a href="/admin/announcements">Send an announcement</a>}
           {role === "admin" && <a href="/admin/members">Manage members</a>}
         </p>
@@ -168,6 +171,8 @@ function SignedIn({ account }) {
       </section>
       </>}
 
+      <MyEvents supabase={supabase} id={profile.id} />
+
       <section className="section">
         <h2>Your data</h2>
         <p className="actions">
@@ -177,6 +182,26 @@ function SignedIn({ account }) {
         <DeleteAccount supabase={supabase} />
       </section>
     </>
+  );
+}
+
+function MyEvents({ supabase, id }) {
+  const [list, setList] = useState([]);
+  useEffect(() => {
+    let live = true;
+    supabase.rpc("claim_my_registrations")
+      .then(() => supabase.from("registrations").select("status, events(slug, title)").eq("user_id", id).in("status", ["confirmed", "waiting"]))
+      .then(({ data }) => live && setList((data ?? []).filter(r => r.events)));
+    return () => { live = false; };
+  }, [supabase, id]);
+  if (!list.length) return null;
+  return (
+    <section className="section">
+      <h2>Your events</h2>
+      <ul className="member-list">
+        {list.map(r => <li key={r.events.slug}><a href={`/events/${r.events.slug}`}>{r.events.title}</a><span className="muted">{r.status === "waiting" ? "waiting list" : "registered"}</span></li>)}
+      </ul>
+    </section>
   );
 }
 

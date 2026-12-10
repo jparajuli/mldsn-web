@@ -5,7 +5,7 @@ export default function Privacy() {
     <div className="wrap page">
       <div className="prose">
         <h1>Privacy policy</h1>
-        <p className="muted">Last updated: 10 December 2026</p>
+        <p className="muted">Last updated: 11 December 2026</p>
         <p>MLDSN Nepal stores only what it needs to run the community. You can read the public pages without an account.</p>
 
         <h2>If you use the Join form</h2>
@@ -25,6 +25,10 @@ export default function Privacy() {
 
         <h2>If you write for the blog</h2>
         <p>Your drafts are visible to you and the organisers. Published posts and their pictures are public, with the author name you give. Pictures can be opened by anyone with their address as soon as you upload them. Deleting your account deletes your drafts; published posts stay online unless you ask us to remove them.</p>
+
+        <h2>If you register for an event</h2>
+        <p>We keep your name, email, whether you join online or in the room, and any question you add. The organisers and that event's hosts and moderators can see them. We email you about that event, even if you have not agreed to announcements; Resend sends these emails.</p>
+        <p>Without an account, we hold your seat only after you confirm by email. Unconfirmed requests are deleted after about a week, and other guest details 12 months after the event. A Cloudflare check on the form tells people from programs, and Cloudflare receives technical details about your browser to do it. If you have an account, deleting it deletes your registrations.</p>
 
         <h2>Backups</h2>
         <p>We keep encrypted copies of the member database, in GitHub and Google Drive. Details you delete leave these copies within about 8 weeks.</p>

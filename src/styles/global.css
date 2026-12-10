@@ -210,3 +210,16 @@ details .form { margin-top: 12px; }
 .cover-thumb { max-height: 160px; margin-bottom: 8px; }
 .member-list .writer { display: flex; gap: 8px; align-items: center; }
 .section .form + .form { margin-top: 24px; }
+
+/* Events */
+.event-facts { border-left: 4px solid var(--pine); padding: 4px 16px; margin-bottom: 24px; }
+.event-facts p { margin: 4px 0; }
+.speakers { list-style: none; }
+.speakers li { padding: 4px 0; }
+.prose ol { padding-left: 1.3rem; margin-bottom: 1rem; }
+.check-box { margin-bottom: 14px; }
+.actions .button { text-align: center; }
+.form > p, .form fieldset > p, .form .fields + p { margin: 8px 0 14px; }
+.section > p + .form, .section > .actions + .notice { margin-top: 12px; }
+.form .fields + .button { margin-top: 12px; }
+.page > p:first-child + h1 { margin-top: 12px; }

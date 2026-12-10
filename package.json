@@ -9,7 +9,7 @@
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "test:rules": "node --test supabase/tests/rules.test.mjs",
-    "test:server": "node --test server/announce.test.mjs server/markdown.test.mjs"
+    "test:server": "node --test server/announce.test.mjs server/markdown.test.mjs server/events.test.mjs"
   },
   "dependencies": {
     "@fontsource/mukta": "^5.3.1",
