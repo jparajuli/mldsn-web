@@ -81,7 +81,7 @@ export default function Join() {
       <div className="wrap page" role="status">
         <h1>{done.title}</h1>
         <p className="lede">{done.text}</p>
-        <a className="button" href="#/">Back to the home page</a>
+        <a className="button" href="/">Back to the home page</a>
       </div>
     );
   }

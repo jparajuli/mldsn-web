@@ -13,12 +13,12 @@ export function Header({ section }) {
   const current = name => (section === name ? "page" : undefined);
   return (
     <header className="wrap site-header">
-      <a className="wordmark" href="#/">MLDSN Nepal</a>
+      <a className="wordmark" href="/">MLDSN Nepal</a>
       <nav className="site-nav" aria-label="Main">
         {NAV.map(([name, label]) => (
-          <a key={name} href={`#/${name}`} aria-current={current(name)}>{label}</a>
+          <a key={name} href={`/${name}`} aria-current={current(name)}>{label}</a>
         ))}
-        <a className="button" href="#/join" aria-current={current("join")}>Join us</a>
+        <a className="button" href="/join" aria-current={current("join")}>Join us</a>
       </nav>
     </header>
   );
@@ -32,7 +32,7 @@ export function JoinBand() {
           <h2>Come and join us</h2>
           <p>Membership is free. Join to hear about workshops, research projects and events.</p>
         </div>
-        <a className="button on-pine" href="#/join">Join the community</a>
+        <a className="button on-pine" href="/join">Join the community</a>
       </div>
     </section>
   );
@@ -48,8 +48,8 @@ export function Footer() {
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             <li>{PHONE}</li>
             <li><a href={FACEBOOK_URL} target="_blank" rel="noreferrer">MLDSN on Facebook</a></li>
-            <li><a href="#/research-career">Research and careers</a></li>
-            <li><a href="#/code-of-conduct">Code of conduct</a></li>
+            <li><a href="/research-career">Research and careers</a></li>
+            <li><a href="/code-of-conduct">Code of conduct</a></li>
           </ul>
         </div>
         <div className="partner">

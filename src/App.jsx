@@ -7,53 +7,50 @@ import "@fontsource/source-serif-4/600.css";
 import "@fontsource/source-serif-4/700.css";
 import "./styles/global.css";
 
-import { EVENTS } from "./data/siteData.js";
-import { POSTS } from "./data/posts.js";
 import { Header, Footer } from "./components/Layout.jsx";
-import Home from "./pages/Home.jsx";
-import Events from "./pages/Events.jsx";
-import EventPage from "./pages/EventPage.jsx";
-import Blog from "./pages/Blog.jsx";
-import Article from "./pages/Article.jsx";
-import People from "./pages/People.jsx";
-import About from "./pages/About.jsx";
-import Research from "./pages/Research.jsx";
-import Join from "./pages/Join.jsx";
-import CodeOfConduct from "./pages/CodeOfConduct.jsx";
+import { route } from "./routes.jsx";
 
-const PAGES = { events: Events, blog: Blog, people: People, about: About, join: Join, "research-career": Research, "code-of-conduct": CodeOfConduct };
-
-function route(hash) {
-  let [section, id] = hash.replace(/^#\/?/, "").split("/");
-  if (section === "team") section = "people"; // old links
-
-  const post = section === "blog" && POSTS.find(p => p.id === id);
-  if (post) return { section, title: post.title, view: <Article key={post.id} post={post} /> };
-  const event = section === "events" && EVENTS.find(ev => ev.slug === id);
-  if (event) return { section, title: event.title, view: <EventPage key={event.slug} event={event} /> };
-
-  const Page = PAGES[section];
-  if (!Page) return { section: "", title: "", view: <Home /> };
-  const words = section === "research-career" ? "research and careers" : section.replaceAll("-", " ");
-  const title = words[0].toUpperCase() + words.slice(1);
-  return { section, title, view: <Page /> };
-}
-
-export default function App() {
-  const [hash, setHash] = useState(window.location.hash);
+export default function App({ initialPath }) {
+  const [path, setPath] = useState(initialPath);
   const main = useRef(null);
 
   useEffect(() => {
-    const onChange = () => {
-      setHash(window.location.hash);
-      window.scrollTo(0, 0);
+    const show = () => {
+      setPath(window.location.pathname);
       main.current?.focus({ preventScroll: true });
     };
-    window.addEventListener("hashchange", onChange);
-    return () => window.removeEventListener("hashchange", onChange);
+    const go = url => {
+      window.history.pushState(null, "", url);
+      window.scrollTo(0, 0);
+      show();
+    };
+
+    // Links shared before the redesign looked like /#/blog/kaggle
+    const old = window.location.hash;
+    if (old.startsWith("#/")) {
+      window.history.replaceState(null, "", old.slice(1));
+      show();
+    }
+
+    // Move between our own pages without reloading
+    const onClick = e => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest("a[href]");
+      if (!a || a.target || a.hasAttribute("download")) return;
+      const href = a.getAttribute("href");
+      if (!href.startsWith("/") || href.startsWith("//") || /\.\w+$/.test(href)) return;
+      e.preventDefault();
+      go(href);
+    };
+    document.addEventListener("click", onClick);
+    window.addEventListener("popstate", show);
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("popstate", show);
+    };
   }, []);
 
-  const { section, title, view } = route(hash);
+  const { section, title, view } = route(path);
 
   useEffect(() => {
     document.title = title ? `${title} · MLDSN Nepal` : "MLDSN Nepal";

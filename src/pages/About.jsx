@@ -11,7 +11,7 @@ export default function About() {
           <p>Though machine learning and artificial intelligence existed from the 1960s, data science wasn't widely known until 2012. Within a decade it became one of the most demanded skillsets in industry and academia worldwide.</p>
           <p>Understanding this growing demand, we founded MLDSN Nepal (Machine Learning and Data Science Network Nepal) in 2018: a non-profit community where students, entrepreneurs, researchers and digital experts share knowledge, organise events, write blogs and advance the field across Nepal.</p>
           <p className="muted">{STATS.map(s => `${s.label}: ${s.value}${s.suffix}`).join(" · ")}</p>
-          <p><a href={FACEBOOK_URL} target="_blank" rel="noreferrer">Meet our members on Facebook</a> · <a href="#/code-of-conduct">Read our code of conduct</a></p>
+          <p><a href={FACEBOOK_URL} target="_blank" rel="noreferrer">Meet our members on Facebook</a> · <a href="/code-of-conduct">Read our code of conduct</a></p>
         </div>
 
         <section className="section" style={{ marginTop: 24 }}>
@@ -29,7 +29,7 @@ export default function About() {
             {MISSION_ITEMS.map(item => (
               <p key={item.title}><strong>{item.title}.</strong> {item.desc}</p>
             ))}
-            <p><a href="#/research-career">Research and careers</a></p>
+            <p><a href="/research-career">Research and careers</a></p>
           </div>
         </section>
 

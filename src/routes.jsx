@@ -1,0 +1,49 @@
+import { EVENTS } from "./data/siteData.js";
+import { POSTS } from "./data/posts.js";
+import Home from "./pages/Home.jsx";
+import Events from "./pages/Events.jsx";
+import EventPage from "./pages/EventPage.jsx";
+import Blog from "./pages/Blog.jsx";
+import Article from "./pages/Article.jsx";
+import People from "./pages/People.jsx";
+import About from "./pages/About.jsx";
+import Research from "./pages/Research.jsx";
+import Join from "./pages/Join.jsx";
+import CodeOfConduct from "./pages/CodeOfConduct.jsx";
+import NotFound from "./pages/NotFound.jsx";
+
+// Fixed pages. The description is used by search engines and link previews.
+export const PAGES = {
+  "": { view: Home, title: "", description: "Machine Learning and Data Science Network Nepal: a non-profit community running workshops, webinars and learning resources since 2018." },
+  events: { view: Events, title: "Events", description: "National workshops, symposiums and webinars run by MLDSN Nepal since 2018." },
+  blog: { view: Blog, title: "Blog", description: "Articles on machine learning foundations, practical guides and research." },
+  people: { view: People, title: "People", description: "The volunteers who run MLDSN Nepal." },
+  about: { view: About, title: "About", description: "How MLDSN Nepal started, what we work on and our partnership with MounTech Solution." },
+  join: { view: Join, title: "Join", description: "Join MLDSN Nepal for free to hear about workshops, research projects and events." },
+  "research-career": { view: Research, title: "Research and careers", description: "Research interests and ways to work with MLDSN Nepal." },
+  "code-of-conduct": { view: CodeOfConduct, title: "Code of conduct", description: "What we expect from everyone who takes part in MLDSN Nepal." },
+};
+
+export function route(path) {
+  let [section = "", id, extra] = path.replace(/^\/+|\/+$/g, "").split("/");
+  if (section === "team") section = "people"; // old address
+  const missing = { section: "", title: "Page not found", view: <NotFound /> };
+  if (extra) return missing;
+
+  if (id) {
+    if (section === "blog") {
+      const post = POSTS.find(p => p.id === id);
+      return post ? { section, title: post.title, view: <Article key={post.id} post={post} /> } : missing;
+    }
+    if (section === "events") {
+      const event = EVENTS.find(ev => ev.slug === id);
+      return event ? { section, title: event.title, view: <EventPage key={event.slug} event={event} /> } : missing;
+    }
+    return missing;
+  }
+
+  const page = PAGES[section];
+  if (!page) return missing;
+  const Page = page.view;
+  return { section, title: page.title, view: <Page /> };
+}

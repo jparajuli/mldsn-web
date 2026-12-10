@@ -26,13 +26,13 @@ export default function EventPage({ event }) {
 
   return (
     <article className="wrap page">
-      <p><a href="#/events">All events</a></p>
+      <p><a href="/events">All events</a></p>
       <h1>{event.title}</h1>
       <p className="lede">{[event.date, event.location, event.type].filter(Boolean).join(" · ")}</p>
       <div className="prose">
         <p>{event.desc}</p>
         {event.url && <p><a href={event.url} target="_blank" rel="noreferrer">Full programme and details</a></p>}
-        {event.year === "Upcoming" && <p><a href="#/join">Join to hear when dates are out</a></p>}
+        {event.year === "Upcoming" && <p><a href="/join">Join to hear when dates are out</a></p>}
       </div>
 
       {poster && (
