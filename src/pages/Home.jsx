@@ -39,6 +39,12 @@ export default function Home() {
       </div>
 
       <div className="wrap">
+        <section className="section prose">
+          <h2>What is MLDSN Nepal?</h2>
+          <p>MLDSN Nepal (Machine Learning and Data Science Network Nepal) is a non-profit community for learning machine learning and data science. This website announces our workshops and events, publishes articles and lets you join the community.</p>
+          <p>A member account lets you keep your details, interests and email choices up to date. If you sign in with Google, we use your name and email address to create and open that account. Read our <a href="/privacy">privacy policy</a> and <a href="/terms">terms of service</a>.</p>
+        </section>
+
         <section className="section">
           <h2>What we have run</h2>
           <EventList events={past.slice(0, 4)} />
