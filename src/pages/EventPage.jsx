@@ -11,6 +11,7 @@ import POSTER_2020 from "../assets/events/nwmlds2020-poster.jpg";
 import POSTER_AGENTIC from "../assets/events/past/agentic-2026/banner.jpg";
 import POSTER_PANEL from "../assets/events/past/panel-2020/poster.jpg";
 import POSTER_RESEARCH from "../assets/events/past/panel-research-2020/poster.jpg";
+import POSTER_ASCOL from "../assets/events/past/ascol-2020/poster.jpg";
 import POSTER_2019 from "../assets/events/nwmlds2019-poster.jpg";
 
 // Posters and talk photos belonging to an event, by slug.
@@ -68,6 +69,12 @@ const EXTRAS = {
     poster: {
       src: POSTER_RESEARCH, width: 1200, height: 1121,
       alt: "Poster for the panel discussion Research Opportunities and Scopes for Prospective Students, Saturday 3 October 2020, 5:00 PM to 7:00 PM NPT. Panelists: Dr. Sunil Aryal, Dr. Arjun Neupane, Tej Shahi, Dr. Yadav Sharma Bajgai, Dr. Jhanak Parajuli, Dr. Binod Bhattarai and Dr. Yash Raj Shrestha. Media partner: TechPana.",
+    },
+  },
+  "ascol-it-club-talk-2020": {
+    poster: {
+      src: POSTER_ASCOL, width: 712, height: 400,
+      alt: "Poster for the Talk on Data Science and Machine Learning, 3 January 2020, 8:00 to 10:00, Amrit Campus, by the ASCOL IT Club with MLDSN. Speakers: Dr. Jhanak Parajuli and Mr. Tej B. Shahi, Lecturer, Computer Science, Tribhuvan University, Nepal.",
     },
   },
   "national-workshop-2019": {
