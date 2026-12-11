@@ -9,6 +9,7 @@ import POSTER_2024A from "../assets/events/workshop2024-speakers.jpg";
 import POSTER_2024B from "../assets/events/workshop2024-organisers.jpg";
 import POSTER_2020 from "../assets/events/nwmlds2020-poster.jpg";
 import POSTER_AGENTIC from "../assets/events/past/agentic-2026/banner.jpg";
+import POSTER_PANEL from "../assets/events/past/panel-2020/poster.jpg";
 import POSTER_2019 from "../assets/events/nwmlds2019-poster.jpg";
 
 // Posters and talk photos belonging to an event, by slug.
@@ -54,6 +55,12 @@ const EXTRAS = {
     poster: {
       src: POSTER_AGENTIC, width: 1200, height: 1056,
       alt: "Banner for the panel discussion Beyond Generative AI: The Rise of Agentic AI and Autonomous Systems, Sunday 4 October 2026, 5:00 PM to 7:00 PM, on Google Meet, organised by MounTech Solution and MLDSN. Twelve panelists: Jhanak Parajuli, Bal Krishna Bal, Dhiraj Kedar Pandey, Tej Bahadur Shahi, Sarbagya Ratna Shakya, Dilli Sharma, Rakesh Katuwal, Dilip Yogi, Ashok Pant, Amir Rajak, Puran Adhikari and Surya Basnet.",
+    },
+  },
+  "panel-discussion-2020": {
+    poster: {
+      src: POSTER_PANEL, width: 1200, height: 1120,
+      alt: "Poster for the panel discussion ML, DS & AI: Industry and Research Perspectives, Sunday 7 June 2020, 5:30 PM to 7:30 PM Nepal Time. Panelists: Dr. Rakesh Katuwal, Dr. Paras Tiwari, Riwaj Sapkota, Vivek Pandey, Ashok Pant and Shishir Pokharel. Moderators: Dr. Jhanak Parajuli and Surya B Basnet. Sponsored by Veniqa, New York.",
     },
   },
   "national-workshop-2019": {
