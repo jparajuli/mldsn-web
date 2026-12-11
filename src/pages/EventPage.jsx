@@ -1,4 +1,7 @@
+import { EMAIL } from "../links.js";
 import { GALLERY } from "../data/gallery.js";
+import PastEventSections from "../components/PastEventSections.jsx";
+import { PAST_EVENTS } from "../data/pastEvents/index.js";
 import POSTER_2021 from "../assets/events/nwmlds2021-poster.jpg";
 import POSTER_2019 from "../assets/events/nwmlds2019-poster.jpg";
 
@@ -21,6 +24,7 @@ const EXTRAS = {
 
 export default function EventPage({ event }) {
   const { poster, talks = [] } = EXTRAS[event.slug] || {};
+  const data = PAST_EVENTS[event.slug];
   const photos = talks.filter(t => t.src);
   const others = talks.filter(t => !t.src);
 
@@ -29,17 +33,21 @@ export default function EventPage({ event }) {
       <p><a href="/events">All events</a></p>
       <h1>{event.title}</h1>
       <p className="lede">{[event.date, event.location, event.type].filter(Boolean).join(" · ")}</p>
-      <div className="prose">
-        <p>{event.desc}</p>
-        {event.url && <p><a href={event.url} target="_blank" rel="noreferrer">Full programme and details</a></p>}
-        {event.year === "Upcoming" && <p><a href="/account">Join to hear when dates are out</a></p>}
-      </div>
+      {!data && (
+        <div className="prose">
+          <p>{event.desc}</p>
+          {event.url && <p><a href={event.url} target="_blank" rel="noreferrer">Full programme and details</a></p>}
+          {event.year === "Upcoming" && <p><a href="/account">Join to hear when dates are out</a></p>}
+        </div>
+      )}
 
       {poster && (
         <figure className="poster" style={{ marginTop: 32 }}>
           <img src={poster.src} alt={poster.alt} width={poster.width} height={poster.height} />
         </figure>
       )}
+
+      {data && <PastEventSections data={data} />}
 
       {photos.length > 0 && (
         <section className="section">
@@ -53,6 +61,13 @@ export default function EventPage({ event }) {
             ))}
           </div>
           {others.map(t => <p key={t.name} style={{ marginTop: 20 }}>Also speaking: {t.name}, {t.note.toLowerCase()}.</p>)}
+        </section>
+      )}
+      {data && (
+        <section className="section">
+          <p className="muted">
+            Would you like your name, photo or biography changed or removed from this page? <a href={`mailto:${EMAIL}?subject=Change%20to%20a%20past%20event%20page`}>Email us</a> and tell us which page and what to change. More in our <a href="/privacy#past-events">privacy page</a>.
+          </p>
         </section>
       )}
     </article>
