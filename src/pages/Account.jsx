@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MEMBERS_ON, EMAIL_SIGNIN_ON } from "../lib/supabase.js";
+import { MEMBERS_ON, EMAIL_SIGNIN_ON, SIGNIN_PROVIDERS } from "../lib/supabase.js";
 import { useAccount, saveFile } from "../lib/useAccount.js";
 import { INTERESTS } from "../data/interests.js";
 import { EMAIL } from "../links.js";
@@ -32,10 +32,17 @@ function SignIn({ supabase }) {
   const [busy, setBusy] = useState(false);
   const redirect = () => `${window.location.origin}/account`;
 
-  async function google() {
+  // A provider that refuses sends people back here with the reason in the address.
+  useEffect(() => {
+    if (/[?#&]error(_code|_description)?=/.test(window.location.href)) {
+      setNote({ bad: true, text: "Sign-in did not finish. Please try again, or choose another way. Your account there needs a confirmed email address." });
+    }
+  }, []);
+
+  async function signIn({ id, name }) {
     setNote(null);
-    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirect() } });
-    if (error) setNote({ bad: true, text: "Google sign-in did not start. Please try again." });
+    const { error } = await supabase.auth.signInWithOAuth({ provider: id, options: { redirectTo: redirect() } });
+    if (error) setNote({ bad: true, text: `${name} sign-in did not start. Please try again.` });
   }
 
   async function emailLink(e) {
@@ -45,14 +52,16 @@ function SignIn({ supabase }) {
     const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect() } });
     setBusy(false);
     setNote(error
-      ? { bad: true, text: "We could not send the link. Please wait a little and try again, or use Google." }
+      ? { bad: true, text: "We could not send the link. Please wait a little and try again, or choose another way to sign in." }
       : { text: `Check ${email} for a sign-in link.` });
   }
 
   return (
     <div className="prose">
       <p>Signing in creates your member account if you do not have one. See <a href="/privacy">what we store</a> and our <a href="/code-of-conduct">code of conduct</a>.</p>
-      <p><button className="button" onClick={google}>Continue with Google</button></p>
+      <p className="actions">
+        {SIGNIN_PROVIDERS.map(p => <button key={p.id} type="button" className="button" onClick={() => signIn(p)}>Continue with {p.name}</button>)}
+      </p>
       {EMAIL_SIGNIN_ON && (
         <form className="form" onSubmit={emailLink}>
           <label>Or get a link by email

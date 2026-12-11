@@ -13,7 +13,7 @@ export default function Privacy() {
 
         <h2>If you create a member account</h2>
         <ul>
-          <li>Your email address, and your name if Google gives it to us.</li>
+          <li>Your email address, and your name if the service you sign in with gives it to us.</li>
           <li>Anything you add yourself: phone, organisation, role or study, profile link and interests.</li>
           <li>Whether you agreed to email about events, and when you changed that.</li>
           <li>Your role on the site: member, organiser or admin.</li>
@@ -42,6 +42,10 @@ export default function Privacy() {
         <p><strong>How we store it.</strong> In our database at Supabase, over encrypted connections, with rules that limit who can read it. We keep it until you delete your account.</p>
         <p><strong>How we share it.</strong> Supabase stores it, Vercel hosts the website and, if you agree to email, Resend sends it, on our behalf. We do not sell it, use it for advertising or use it to train AI models.</p>
         <p><strong>How to remove it.</strong> Delete your account on <a href="/account">your account page</a>, or write to us. You can also remove our access in your <a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer">Google Account settings</a>.</p>
+
+        <h2>If you sign in with GitHub or LinkedIn</h2>
+        <p><strong>What MLDSN Nepal receives.</strong> Your basic profile from the one you choose: your name, email address, profile picture link and account ID, and from GitHub also your username. We do not receive your password, we do not ask for access to your code, connections or messages, and we cannot post for you.</p>
+        <p><strong>How we use, store, share and remove it.</strong> In the same way as Google sign-in details, described above. If you use more than one way to sign in with the same email address, they open the same account. You can also remove our access in your <a href="https://github.com/settings/applications" target="_blank" rel="noreferrer">GitHub settings</a> or <a href="https://www.linkedin.com/psettings/permitted-services" target="_blank" rel="noreferrer">LinkedIn settings</a>.</p>
 
         <h2>Who can see your details</h2>
         <p>You, and the MLDSN admins, who can also export the member list. We do not sell your details.</p>
