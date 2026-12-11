@@ -6,7 +6,7 @@ export default {
   facts: [
     ["Place", "Online"],
     ["Courses", "6"],
-    ["Dates", "Given where the poster states them"],
+    ["Years", "2020 and 2021"],
   ],
   about: [
     "MounTech Solution ran online training courses in machine learning and data science, Python, web development, mobile application development and Oracle Database. Each course below follows its poster.",

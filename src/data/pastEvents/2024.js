@@ -66,4 +66,9 @@ export default {
   "role": "Data Science Manager, Germany"
  }
 ],
+photos: [
+  { file: "2024/mit-photo1.jpg", w: 1200, h: 605, alt: "Participants and guests seated in the hall at the workshop." },
+  { file: "2024/mit-photo2.jpg", w: 1200, h: 605, alt: "Participants and guests seated in the hall at the workshop." },
+  { file: "2024/mit-photo3.jpg", w: 1200, h: 605, alt: "Participants and guests seated in the hall at the workshop." },
+],
 };

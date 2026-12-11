@@ -151,11 +151,17 @@ export default {
   },
   {
    "id": "ram",
-   "date": "24 August 2020",
-   "time": "5:00 PM to 7:00 PM",
-   "title": "Digital Signature and Applications",
+   "date": "22 August 2020",
+   "time": "7:00 PM to 8:00 PM",
+   "title": "Digital Signature Working Principle and Applications",
    "name": "Ram Datta Bhatta",
-   "role": "Government IT officer",
+   "role": "Director of IT, Government of Nepal",
+   "banner": {
+    "file": "webinars-2020/ram-poster.jpg",
+    "w": 1200,
+    "h": 853,
+    "alt": "Banner for the MounTech webinar Digital Signature Working Principle and Applications by Ram Datta Bhatta, Saturday 22 August 2020, 7:00 PM to 8:00 PM NPT."
+   },
    "photos": [
     {
      "file": "webinars-2020/ram.jpg",

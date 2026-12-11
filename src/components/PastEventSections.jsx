@@ -65,6 +65,7 @@ export default function PastEventSections({ data }) {
     data.mentors?.length && ["mentors", "Mentors"],
     data.agenda?.length && ["agenda", "Agenda"],
     data.webinars?.length && ["webinars", data.webinarsTitle || "Webinars"],
+    data.photos?.length && ["photos", "Photos"],
     data.committee?.length && ["committee", "Committee"],
     data.logos?.length && ["partners", "Partners"],
   ].filter(Boolean);
@@ -206,6 +207,15 @@ export default function PastEventSections({ data }) {
               {w.photos?.map(ph => <img key={ph.file} src={pastImage(ph.file)} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" style={ph.w < 500 ? { maxWidth: `min(${ph.w}px, 100%)` } : undefined} />)}
             </article>
           ))}
+        </section>
+      )}
+
+      {data.photos?.length > 0 && (
+        <section className="section" id="photos">
+          <h2>Photos</h2>
+          <div className="webinar">
+            {data.photos.map(ph => <img key={ph.file} src={pastImage(ph.file)} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" />)}
+          </div>
         </section>
       )}
 
