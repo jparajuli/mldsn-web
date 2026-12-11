@@ -282,3 +282,6 @@ details .form { margin-top: 12px; }
 .section > h3 { margin-top: 20px; }
 .section > h3:first-of-type { margin-top: 12px; }
 .talk { margin: 2px 0 4px; }
+
+.webinar{margin-top:32px}
+.webinar img{display:block;max-width:100%;height:auto;margin-top:12px;border-radius:6px}

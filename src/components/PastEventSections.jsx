@@ -63,6 +63,7 @@ export default function PastEventSections({ data }) {
     (data.keynotes?.length || data.guests?.length) && ["speakers", "Speakers"],
     data.panels?.length && ["panels", "Panels"],
     data.mentors?.length && ["mentors", "Mentors"],
+    data.webinars?.length && ["webinars", "Webinars"],
     data.committee?.length && ["committee", "Committee"],
     data.logos?.length && ["partners", "Partners"],
   ].filter(Boolean);
@@ -147,7 +148,7 @@ export default function PastEventSections({ data }) {
         <section className="section" id="speakers">
           <h2>Speakers</h2>
           <p className="muted">Titles are as published for the event.</p>
-          {data.keynotes?.length > 0 && <><h3>Keynote speakers</h3><PeopleList people={data.keynotes} linkIds /></>}
+          {data.keynotes?.length > 0 && <><h3>{data.keynotesTitle || "Keynote speakers"}</h3><PeopleList people={data.keynotes} linkIds /></>}
           {data.guests?.length > 0 && <><h3 style={{ marginTop: 32 }}>{data.guestsTitle || "Guest speakers"}</h3><PeopleList people={data.guests} linkIds /></>}
         </section>
       )}
@@ -168,6 +169,23 @@ export default function PastEventSections({ data }) {
         <section className="section" id="mentors">
           <h2>Project mentors</h2>
           <PeopleList people={data.mentors} />
+        </section>
+      )}
+
+      {data.webinars?.length > 0 && (
+        <section className="section" id="webinars">
+          <h2>Webinars</h2>
+          <p className="muted">Times are Nepal Time. Titles are as published for each webinar.</p>
+          {data.webinars.map(w => (
+            <article key={w.id} className="webinar">
+              <h3>{w.title}</h3>
+              <p className="muted">{[w.date, w.time].filter(Boolean).join(", ")}</p>
+              <p><strong>{w.name}</strong>{w.role ? `, ${w.role}` : ""}</p>
+              {w.note && <p className="muted">{w.note}</p>}
+              {w.banner && <img src={pastImage(w.banner.file)} alt={w.banner.alt} width={w.banner.w} height={w.banner.h} loading="lazy" />}
+              {w.photos?.map(ph => <img key={ph.file} src={pastImage(ph.file)} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" style={ph.w < 500 ? { maxWidth: `min(${ph.w}px, 100%)` } : undefined} />)}
+            </article>
+          ))}
         </section>
       )}
 

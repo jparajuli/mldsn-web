@@ -14,4 +14,26 @@ export default {
     "Considering this as a high time to learn and get acquainted with this wonderful discovery, we have proposed a “National Workshop on Machine Learning and Data Science, 2018” in KIST College, Kamalpokhari, Kathmandu from May 9 - 11, 2018. In this workshop, we offer both theoretical and practical aspects of machine learning and data science. The participants will get hands-on experiences and be able to work with real life data.",
     "We will provide a very clear view of different algorithms in most practical way possible, along with artificial neural network and deep learning. Our programming tool will be python. However, there is no restriction to use other tools such as R or Matlab or Java.",
   ],
+  keynotesTitle: "Instructors",
+  keynotes: [
+ {
+  "id": "jhanak-parajuli",
+  "name": "Jhanak Parajuli"
+ },
+ {
+  "id": "tej-bahadur-shahi",
+  "name": "Tej Bahadur Shahi",
+  "role": "Tribhuvan University, Nepal"
+ },
+ {
+  "id": "ashok-kumar-pant",
+  "name": "Ashok Kumar Pant",
+  "role": "Treeleaf Pvt. Ltd., Nepal"
+ },
+ {
+  "id": "surya-basnet",
+  "name": "Surya Basnet",
+  "role": "KIST College, Nepal"
+ }
+],
 };
