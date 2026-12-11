@@ -47,6 +47,9 @@ export default function Privacy() {
         <p><strong>What MLDSN Nepal receives.</strong> Your basic profile from the one you choose: your name, email address, profile picture link and account ID, and from GitHub also your username. We do not receive your password, we do not ask for access to your code, connections or messages, and we cannot post for you.</p>
         <p><strong>How we use, store, share and remove it.</strong> In the same way as Google sign-in details, described above. If you use more than one way to sign in with the same email address, they open the same account. You can also remove our access in your <a href="https://github.com/settings/applications" target="_blank" rel="noreferrer">GitHub settings</a> or <a href="https://www.linkedin.com/psettings/permitted-services" target="_blank" rel="noreferrer">LinkedIn settings</a>.</p>
 
+        <h2 id="past-events">Past event pages</h2>
+        <p>Pages for our past events show the names, job titles, organisations, short biographies and photos of the people who spoke, mentored or helped organise them. We copy these from our earlier event websites, where they were already public, and keep them as a record of the event. We collect nothing from you for this. If you would like your name, photo or biography changed or removed, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> with the page and what to change, and we will update it.</p>
+
         <h2>Who can see your details</h2>
         <p>You, and the MLDSN admins, who can also export the member list. We do not sell your details.</p>
 

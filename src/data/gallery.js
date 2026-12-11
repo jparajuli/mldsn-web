@@ -24,7 +24,7 @@ import shakya from "../assets/events/nwmlds2021-shakya.jpg";
 export const GALLERY = [
   { src: rawat,       name: "Prof. Dr. Danda B. Rawat",  note: "Keynote · Howard University" },
   { src: maskey,      name: "Dr. Sameer Maskey",         note: "Keynote · Fusemachines" },
-  { src: shakya,      name: "Dr. Sarbagya Ratna Shakya", note: "Deep learning for basketball video" },
+  { src: shakya,      name: "Dr. Sarbagya R. Shakya", note: "Deep learning for basketball video" },
   { src: pant,        name: "Mr. Ashok Kumar Pant",      note: "Strong AI · Treeleaf Technologies" },
   { src: aryal,       name: "Sunil Aryal",               note: "Robust and flexible machine learning · Deakin University" },
   { src: agriculture, name: "Prof. Dr. Manoj Karkee",    note: "AI and cyber-physical systems in agriculture" },
@@ -35,7 +35,7 @@ export const GALLERY = [
   { src: graphs,      name: "Graph neural networks", note: "National Workshop 2021" },
   { src: policy,      name: "AI policy and workforce", note: "National Workshop 2021" },
   { src: sectors,     name: "Government, industry and academia", note: "National Workshop 2021" },
-  { initials: "TS",   name: "Dr. Tej Bahadur Shahi",     note: "Guest speaker and panel moderator" },
+  { initials: "TS",   name: "Tej Shahi",     note: "Guest speaker and panel moderator" },
 ];
 
 export const HERO_PHOTO = { src: hall, alt: "Participants working in groups at a National Workshop in KIST College, Kathmandu" };

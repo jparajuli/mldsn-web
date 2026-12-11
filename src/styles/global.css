@@ -253,3 +253,35 @@ details .form { margin-top: 12px; }
   .certificate-box { height: auto; margin: 0; overflow: visible; }
   .certificate-sheet { transform: none; box-shadow: none; }
 }
+
+/* past event pages */
+.jump { margin-top: 20px; color: var(--soft); }
+.twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 40px; margin-top: 28px; }
+.twocol h3 { font-size: 1.1rem; }
+.plain { list-style: none; }
+.plain li { padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.day { border-top: 1px solid var(--rule); padding: 14px 0; }
+.day:last-of-type { border-bottom: 1px solid var(--rule); }
+.day > summary { font: 600 1.25rem var(--serif); color: var(--ink); }
+.sessions { list-style: none; margin-top: 12px; }
+.sessions li { display: grid; grid-template-columns: 190px 1fr; gap: 6px 20px; padding: 12px 0; border-top: 1px dotted var(--rule); }
+.sessions .time { color: var(--brick); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sessions p { margin-bottom: 2px; }
+@media (max-width: 560px) { .sessions li { grid-template-columns: 1fr; } }
+.bio { margin-top: 6px; max-width: 42em; }
+.bio summary { font-size: .95rem; }
+.bio p { margin-top: 8px; font-size: .98rem; }
+.people h3 { font-size: 1.15rem; margin-bottom: 2px; }
+.section h3 + .people, .section h3 + .logos { margin-top: 8px; }
+.logos { list-style: none; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin: 8px 0 28px; }
+.logos img { height: 64px; width: auto; max-width: 200px; object-fit: contain; }
+.committee > div { display: grid; grid-template-columns: 220px 1fr; gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.committee dt { font-weight: 600; color: var(--brick); }
+@media (max-width: 560px) { .committee > div { grid-template-columns: 1fr; } }
+
+.section > h3 { margin-top: 20px; }
+.section > h3:first-of-type { margin-top: 12px; }
+.talk { margin: 2px 0 4px; }
+
+.webinar{margin-top:32px}
+.webinar img{display:block;max-width:100%;height:auto;margin-top:12px;border-radius:6px}
