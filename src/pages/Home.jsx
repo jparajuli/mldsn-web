@@ -28,7 +28,7 @@ export default function Home() {
               <h2>Next up</h2>
               <p className="next-title"><a href={`/events/${next.slug}`}>{next.title}</a></p>
               <p className="muted">{next.date}</p>
-              <p><a href="/join">Tell me when dates are out</a></p>
+              <p><a href="/account">Tell me when dates are out</a></p>
               <hr />
             </>
           )}

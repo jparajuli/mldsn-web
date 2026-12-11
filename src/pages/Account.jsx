@@ -6,6 +6,7 @@ import { EMAIL } from "../links.js";
 
 export default function Account() {
   const account = useAccount();
+  const [welcomed, setWelcomed] = useState(null); // what the welcome step saved
   const shell = (title, body) => (
     <div className="wrap page">
       <h1>{title}</h1>
@@ -14,7 +15,7 @@ export default function Account() {
   );
 
   if (!MEMBERS_ON) {
-    return shell("Your account", <p className="lede">Member accounts are not switched on yet. You can still <a href="/join">join the community</a>.</p>);
+    return shell("Your account", <p className="lede">Member accounts are not switched on yet. To join, write to {EMAIL}.</p>);
   }
   if (account.status === "loading") return shell("Your account", <p className="muted" role="status">Loading…</p>);
   if (account.status === "error") {
@@ -23,8 +24,59 @@ export default function Account() {
       {account.supabase && <button className="button" onClick={() => account.supabase.auth.signOut()}>Sign out</button>}
     </>);
   }
-  if (account.status === "out") return shell("Sign in", <SignIn supabase={account.supabase} />);
-  return shell("Your account", <SignedIn account={account} />);
+  if (account.status === "out") return shell("Join or sign in", <SignIn supabase={account.supabase} />);
+  if (!welcomed && isNew(account)) return shell("Welcome to MLDSN Nepal", <Welcome account={account} onDone={setWelcomed} />);
+  return shell("Your account", <SignedIn account={{ ...account, ...welcomed }} />);
+}
+
+// Nothing filled in and no email choice yet: this person has just joined.
+const isNew = ({ profile, consents, blocked }) =>
+  !blocked && !consents.length && !profile.interests.length &&
+  !profile.phone && !profile.organisation && !profile.job_title && !profile.profile_url;
+
+function Welcome({ account, onDone }) {
+  const { supabase, profile } = account;
+  const [name, setName] = useState(profile.full_name);
+  const [interests, setInterests] = useState([]);
+  const [email, setEmail] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function finish(e) {
+    e.preventDefault();
+    setBusy(true); setFailed(false);
+    const details = { full_name: name.trim(), interests };
+    let { error } = await supabase.from("profiles").update(details).eq("id", profile.id);
+    // Saved even when unticked, so this step is shown only once.
+    if (!error) ({ error } = await supabase.rpc("set_email_consent", { granted: email }));
+    setBusy(false);
+    if (error) return setFailed(true);
+    onDone({ profile: { ...profile, ...details }, consents: [{ granted: email, source: "account page", created_at: new Date().toISOString() }] });
+  }
+
+  return (
+    <form className="form" onSubmit={finish}>
+      <p>You are signed in as {profile.email}. One short step and you are done.</p>
+      <label>Your name<input value={name} onChange={e => setName(e.target.value)} required pattern=".*\S.*" maxLength="120" autoComplete="name" /></label>
+      <fieldset>
+        <legend>Interests (optional)</legend>
+        <div className="fields">
+          {INTERESTS.map(i => (
+            <label className="check" key={i}>
+              <input type="checkbox" checked={interests.includes(i)} onChange={() => setInterests(list => list.includes(i) ? list.filter(x => x !== i) : [...list, i])} />
+              <span>{i}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label className="check">
+        <input type="checkbox" checked={email} onChange={e => setEmail(e.target.checked)} />
+        <span>Email me about MLDSN events</span>
+      </label>
+      <button className="button" type="submit" disabled={busy}>{busy ? "Saving…" : "Continue"}</button>
+      {failed && <p className="error" role="alert">Not saved. Please try again.</p>}
+    </form>
+  );
 }
 
 function SignIn({ supabase }) {
@@ -58,7 +110,8 @@ function SignIn({ supabase }) {
 
   return (
     <div className="prose">
-      <p>Signing in creates your member account if you do not have one. See <a href="/privacy">what we store</a> and our <a href="/code-of-conduct">code of conduct</a>.</p>
+      <p>Membership is free. Join to hear about workshops, research projects and events.</p>
+      <p>The first time you sign in, we create your member account. See <a href="/privacy">what we store</a> and our <a href="/code-of-conduct">code of conduct</a>.</p>
       <p className="actions">
         {SIGNIN_PROVIDERS.map(p => <button key={p.id} type="button" className="button" onClick={() => signIn(p)}>Continue with {p.name}</button>)}
       </p>
