@@ -15,6 +15,17 @@ function PeopleList({ people, linkIds }) {
             <h3>{p.name}</h3>
             {p.moderator && <p className="muted">Moderator</p>}
             {p.role && <p className="muted">{p.role}</p>}
+            {p.talk && (
+              <>
+                <p className="talk"><strong>Talk:</strong> {p.talk.title}</p>
+                {p.talk.summary && (
+                  <details className="bio">
+                    <summary>About the talk</summary>
+                    <p>{p.talk.summary}</p>
+                  </details>
+                )}
+              </>
+            )}
             {p.bio && (
               <details className="bio">
                 <summary>Biography</summary>
@@ -53,7 +64,7 @@ export default function PastEventSections({ data }) {
     data.panels?.length && ["panels", "Panels"],
     data.mentors?.length && ["mentors", "Mentors"],
     data.committee?.length && ["committee", "Committee"],
-    data.logos && ["partners", "Partners"],
+    data.logos?.length && ["partners", "Partners"],
   ].filter(Boolean);
 
   return (
@@ -134,9 +145,9 @@ export default function PastEventSections({ data }) {
       {(data.keynotes?.length > 0 || data.guests?.length > 0) && (
         <section className="section" id="speakers">
           <h2>Speakers</h2>
-          <p className="muted">Titles and biographies are as published for the 2021 event.</p>
+          <p className="muted">Titles are as published for the event.</p>
           {data.keynotes?.length > 0 && <><h3>Keynote speakers</h3><PeopleList people={data.keynotes} linkIds /></>}
-          {data.guests?.length > 0 && <><h3 style={{ marginTop: 32 }}>Guest speakers</h3><PeopleList people={data.guests} linkIds /></>}
+          {data.guests?.length > 0 && <><h3 style={{ marginTop: 32 }}>{data.guestsTitle || "Guest speakers"}</h3><PeopleList people={data.guests} linkIds /></>}
         </section>
       )}
 
@@ -144,8 +155,8 @@ export default function PastEventSections({ data }) {
         <section className="section" id="panels">
           <h2>Panel sessions</h2>
           {data.panels.map(pn => (
-            <div key={pn.title} style={{ marginBottom: 24 }}>
-              <h3>{pn.label}: {pn.title}</h3>
+            <div key={pn.label} style={{ marginBottom: 24 }}>
+              <h3>{pn.title ? `${pn.label}: ${pn.title}` : pn.label}</h3>
               <PeopleList people={pn.people} />
             </div>
           ))}
@@ -173,14 +184,10 @@ export default function PastEventSections({ data }) {
         </section>
       )}
 
-      {data.logos && (
+      {data.logos?.length > 0 && (
         <section className="section" id="partners">
           <h2>Organisers, sponsors and partners</h2>
-          <Logos title="Organisers" logos={data.logos.organisers} />
-          <Logos title="Sponsors" logos={data.logos.sponsors} />
-          <Logos title="Academic partners" logos={data.logos.academic} />
-          <Logos title="Partners" logos={data.logos.partners} />
-          <Logos title="Media partner" logos={data.logos.media} />
+          {data.logos.map(g => <Logos key={g.title} title={g.title} logos={g.items} />)}
         </section>
       )}
     </>
