@@ -52,6 +52,7 @@ export default {
  {
   "id": "dr-mahabir-pun",
   "name": "Dr. Mahabir Pun",
+  "photo": { "file": "2019/people/dr-mahabir-pun.jpg", "w": 240, "h": 220 },
   "role": "National Innovation Center, Nepal"
  },
  {
@@ -75,6 +76,7 @@ export default {
  {
   "id": "riwaj-sapkota",
   "name": "Riwaj Sapkota",
+  "photo": { "file": "2019/people/riwaj-sapkota.jpg", "w": 240, "h": 240 },
   "role": "Sr. Product Manager, G+D Mobile Security, Germany"
  },
  {
