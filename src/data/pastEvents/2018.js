@@ -19,6 +19,7 @@ export default {
  {
   "id": "jhanak-parajuli",
   "name": "Jhanak Parajuli",
+  "role": "msg systems, Germany",
   "photo": { "file": "2020/people/jhanak-parajuli.jpg", "w": 240, "h": 234 }
  },
  {

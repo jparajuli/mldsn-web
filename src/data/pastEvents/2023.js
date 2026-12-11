@@ -50,7 +50,8 @@ export default {
  },
  {
   "id": "jhanak-parajuli-phd",
-  "name": "Jhanak Parajuli, PhD"
+  "name": "Jhanak Parajuli, PhD",
+  "role": "Data Science Manager, Germany"
  }
 ],
   committee: [
