@@ -19,6 +19,11 @@ export default {
   "role": "Vice-chancellor, Lumbini Technological University"
  },
  {
+  "id": "reg-bhandari",
+  "name": "Reg Bhandari",
+  "role": "Registrar, Lumbini Technological University, Nepal"
+ },
+ {
   "id": "kirti-kusum-joshi-phd",
   "name": "Kirti Kusum Joshi, PhD",
   "role": "Dean, Institute of Engineering and IT, Lumbini Technological University, Nepal"

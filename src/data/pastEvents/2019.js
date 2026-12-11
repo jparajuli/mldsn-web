@@ -82,6 +82,13 @@ export default {
 ],
   committee: [
  {
+  "role": "Advisory committee",
+  "names": [
+   "Dr. Dambar Singh Air",
+   "Prof. Dr. Shashidhar Ram Joshi"
+  ]
+ },
+ {
   "role": "Event coordinator",
   "names": [
    "Surya Basnet, HOD, KIST College"
