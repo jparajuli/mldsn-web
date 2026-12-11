@@ -447,5 +447,5 @@ insert into public.events (slug, format, title, summary, description, speakers) 
   'Agentic AI: from chatbots to systems that act',
   'What makes an AI system an "agent", how agents use tools and memory, and where people still need to stay in charge.',
   E'An ordinary chatbot answers a question. An **AI agent** is given a goal, plans some steps, uses tools such as search or code, checks the result and carries on.\n\n## What we will cover\n\n1. From chatbot to agent: goals, tools, memory and feedback\n2. A walk through one agent workflow, step by step\n3. Risks and good practice: permissions, checking results and keeping people in charge\n\n## Who it is for\n\nStudents, developers and anyone curious. No programming experience is needed to follow the main ideas.\n\n## How to prepare\n\nBring one task from your own study or work that you wish a computer could do for you.',
-  '[{"name": "Jhanak Parajuli", "role": "MounTech Solution"}]'
+  '[{"name": "Dr. Jhanak Parajuli", "role": "Director of Education, MounTech Solution"}]'
 ) on conflict (slug) do nothing;

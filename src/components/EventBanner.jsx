@@ -1,3 +1,4 @@
+import { withProfile } from "../data/speakers.js";
 import { nepalTime, localTime, isNepal, isOver } from "../lib/eventTime.js";
 
 const FORMATS = { webinar: "Webinar", workshop: "Hands-on workshop", hybrid: "Hybrid meet-up" };
@@ -32,7 +33,12 @@ export default function EventBanner({ event, sessions, here }) {
           {here && !isNepal() && <span><br />Your time: {localTime(s.starts_at)}</span>}
         </p>
       ))}
-      {people && <p>With {people}</p>}
+      {people && (
+        <p className="banner-people">
+          {event.speakers.map(withProfile).map((s, i) => s.photo && <img key={i} src={s.photo} alt="" width="48" height="48" />)}
+          <span>With {people}</span>
+        </p>
+      )}
       {event.status !== "cancelled" && (
         <p className="banner-foot">
           {open && <a className="button on-pine" href="#register">Register</a>}

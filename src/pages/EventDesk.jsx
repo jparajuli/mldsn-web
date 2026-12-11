@@ -87,7 +87,7 @@ function Edit({ supabase, event, reload, close }) {
   const [form, setForm] = useState({
     title: event.title, summary: event.summary, description: event.description, venue: event.venue,
     online_seats: event.online_seats, room_seats: event.room_seats,
-    speakers: event.speakers.length ? event.speakers : [{ name: "", role: "" }],
+    speakers: event.speakers.length ? event.speakers : [{ name: "", role: "", bio: "" }],
   });
   const [sessions, setSessions] = useState(() => event.event_sessions.length
     ? [...event.event_sessions].sort((a, b) => a.starts_at.localeCompare(b.starts_at)).map(s => ({ id: s.id, at: toBox(s.starts_at), minutes: s.minutes }))
@@ -113,7 +113,7 @@ function Edit({ supabase, event, reload, close }) {
       const check = ({ error }) => { if (error) throw error; };
       check(await supabase.from("events").update({
         ...form, online_seats: Number(form.online_seats), room_seats: Number(form.room_seats),
-        speakers: form.speakers.map(s => ({ name: s.name.trim(), role: s.role.trim() })).filter(s => s.name),
+        speakers: form.speakers.map(s => ({ name: s.name.trim(), role: s.role.trim(), bio: (s.bio ?? "").trim() })).filter(s => s.name),
       }).eq("id", event.id));
       for (const id of removed) check(await supabase.from("event_sessions").delete().eq("id", id));
       const next = [];
@@ -174,13 +174,16 @@ function Edit({ supabase, event, reload, close }) {
         <fieldset>
           <legend>Speakers</legend>
           {form.speakers.map((s, i) => (
-            <div className="fields" key={i}>
+            <div className="speaker-fields" key={i}>
+            <div className="fields">
               <label>Name<input value={s.name} onChange={e => speaker(i, "name", e.target.value)} maxLength="120" /></label>
               <label>Role or organisation<input value={s.role} onChange={e => speaker(i, "role", e.target.value)} maxLength="160" /></label>
             </div>
+            <label>Short biography<textarea rows="3" maxLength="500" value={s.bio ?? ""} onChange={e => speaker(i, "bio", e.target.value)} /></label>
+            </div>
           ))}
-          <p><button type="button" className="button quiet" onClick={() => setForm({ ...form, speakers: [...form.speakers, { name: "", role: "" }] })}>Add a speaker</button></p>
-          <p className="muted">To remove a speaker, clear the name and save.</p>
+          <p><button type="button" className="button quiet" onClick={() => setForm({ ...form, speakers: [...form.speakers, { name: "", role: "", bio: "" }] })}>Add a speaker</button></p>
+          <p className="muted">To remove a speaker, clear the name and save. People listed on our People page get their photo automatically; leave the biography empty to use the one there.</p>
         </fieldset>
 
         <fieldset>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useAccount } from "../lib/useAccount.js";
 import { MEMBERS_ON } from "../lib/supabase.js";
 import SimpleText from "../lib/simpleText.jsx";
+import { withProfile } from "../data/speakers.js";
 import Registration from "../components/Registration.jsx";
 import EventBanner from "../components/EventBanner.jsx";
 
@@ -49,7 +50,16 @@ export default function WebEvent({ slug, initial }) {
         <section className="section">
           <h2>{event.speakers.length === 1 ? "Speaker" : "Speakers"}</h2>
           <ul className="speakers">
-            {event.speakers.map((s, i) => <li key={i}><strong>{s.name}</strong>{s.role && <span className="muted"> · {s.role}</span>}</li>)}
+            {event.speakers.map(withProfile).map((s, i) => (
+              <li key={i}>
+                {s.photo && <img src={s.photo} alt={s.name} width="120" height="120" loading="lazy" />}
+                <div>
+                  <h3>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.name}</a> : s.name}</h3>
+                  {s.role && <p className="muted">{s.role}</p>}
+                  {s.bio && <p>{s.bio}</p>}
+                </div>
+              </li>
+            ))}
           </ul>
         </section>
       )}
