@@ -3,6 +3,10 @@ import { GALLERY } from "../data/gallery.js";
 import PastEventSections from "../components/PastEventSections.jsx";
 import { PAST_EVENTS } from "../data/pastEvents/index.js";
 import POSTER_2021 from "../assets/events/nwmlds2021-poster.jpg";
+import POSTER_2018 from "../assets/events/nwmlds2018-poster.jpg";
+import POSTER_2023 from "../assets/events/symposium2023-poster.jpg";
+import POSTER_2024A from "../assets/events/workshop2024-speakers.jpg";
+import POSTER_2024B from "../assets/events/workshop2024-organisers.jpg";
 import POSTER_2020 from "../assets/events/nwmlds2020-poster.jpg";
 import POSTER_2019 from "../assets/events/nwmlds2019-poster.jpg";
 
@@ -21,6 +25,30 @@ const EXTRAS = {
       alt: "Poster for the 3rd National Workshop on Machine Learning and Data Science, 30 July to 3 August 2020, online. It lists the keynote speakers Dr. Sameer Maskey, Prof. Dr. Shashidhar Ram Joshi and Dr. Sunil Aryal, moderator Surya Basnet, the speakers, the organisers MounTech Solution and MLDSN, sponsors and partners, and the thematic areas.",
     },
   },
+  "national-workshop-2018": {
+    poster: {
+      src: POSTER_2018, width: 1201, height: 840,
+      alt: "Poster for the National Workshop on Machine Learning and Data Science, 2018, 9 to 11 May 2018, Wednesday to Friday, 11:00 AM to 4:00 PM, at KIST College, Kamalpokhari, Kathmandu. It names the instructors: Dr. Jhanak Parajuli (Msg systems ag, Hamburg, Germany), Mr. Tej Bahadur Shahi (Tribhuvan University), Mr. Ashok Kumar Pant (Treeleaf Pvt. Ltd.) and Mr. Surya Basnet (KIST College). The daily plan covers the basics of machine learning and supervised learning on day 1, supervised and unsupervised learning on day 2, and neural networks and deep learning on day 3.",
+    },
+  },
+  "ai-symposium-2023": {
+    poster: {
+      src: POSTER_2023, width: 1280, height: 914,
+      alt: "Poster for the Symposium on Artificial Intelligence, Machine Learning and Data Science, Thursday 8 June 2023, 10:00 AM to 5:00 PM. Speakers include Prof. Dr. Binod Prasad Dhakal, vice-chancellor of Lumbini Technological University, Kirti Kusum Joshi, Ashok Kumar Pant, Ashutosh Modi of IIT Kanpur, Binod Bhattarai, Bishesh Khanal and Jhanak Parajuli. Surya Basnet is the programme manager. The organiser is Lumbini Technological University, with NAAMII, MounTech Solution and MLDSN as partners.",
+    },
+  },
+  "ai-emerging-tech-workshop-2024": {
+    posters: [
+      {
+        src: POSTER_2024A, width: 1080, height: 1272, narrow: true,
+        alt: "Poster for the one day workshop on AI and emerging technology, 20 April 2024, 8:00 AM to 4:00 PM, at Model Institute of Technology, Bagbazar. Speakers: Ashok Pant, Amir Rajak, Sarbagya Shakya, Surya Basnet, Tej Shahi, Rakesh Katuwal, Dilip Yogi, Dilli Sharma, Yogen Rai and Jhanak Parajuli. The agenda covers machine learning, deep learning, data science, generative AI, smart city and AI, agriculture and AI, and bio-medical and AI.",
+      },
+      {
+        src: POSTER_2024B, width: 1280, height: 632,
+        alt: "Poster for the one day AI and emerging technology workshop on April 20 at 8 AM. Organisers are MLDSN, MounTech Solution, the CAN Federation ICT Education, Skill and Training Committee and Model Institute of Technology. The poster also shows the logos of the colleges that supported the workshop.",
+      },
+    ],
+  },
   "national-workshop-2019": {
     poster: {
       src: POSTER_2019, width: 1600, height: 800,
@@ -30,7 +58,8 @@ const EXTRAS = {
 };
 
 export default function EventPage({ event }) {
-  const { poster, talks = [] } = EXTRAS[event.slug] || {};
+  const { poster, posters = [], talks = [] } = EXTRAS[event.slug] || {};
+  const banners = poster ? [poster] : posters;
   const data = PAST_EVENTS[event.slug];
   const photos = talks.filter(t => t.src);
   const others = talks.filter(t => !t.src);
@@ -48,11 +77,11 @@ export default function EventPage({ event }) {
         </div>
       )}
 
-      {poster && (
-        <figure className="poster" style={{ marginTop: 32 }}>
-          <img src={poster.src} alt={poster.alt} width={poster.width} height={poster.height} />
+      {banners.map(b => (
+        <figure key={b.src} className="poster" style={{ marginTop: 32, maxWidth: b.narrow ? 560 : undefined }}>
+          <img src={b.src} alt={b.alt} width={b.width} height={b.height} />
         </figure>
-      )}
+      ))}
 
       {data && <PastEventSections data={data} />}
 

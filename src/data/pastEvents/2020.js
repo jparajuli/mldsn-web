@@ -326,7 +326,7 @@ export default {
   {
    "id": "remun-koirala",
    "name": "Dr. Remun Koirala",
-   "role": "",
+   "role": "Researcher, CEA Tech / CEA Leti, France",
    "photo": {
     "file": "2020/people/remun-koirala.jpg",
     "w": 178,

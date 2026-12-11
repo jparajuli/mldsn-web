@@ -57,7 +57,7 @@ function Logos({ title, logos }) {
 
 // The sections of a past event page, in reading order. A section with no content is left out.
 export default function PastEventSections({ data }) {
-  const speakerIds = new Set([...data.keynotes, ...data.guests].map(p => p.id));
+  const speakerIds = new Set([...(data.keynotes || []), ...(data.guests || [])].map(p => p.id));
   const jump = [
     data.schedule?.length && ["programme", "Programme"],
     (data.keynotes?.length || data.guests?.length) && ["speakers", "Speakers"],
@@ -83,7 +83,8 @@ export default function PastEventSections({ data }) {
       )}
 
       <section className="section">
-        <h2>About the workshop</h2>
+        <h2>{data.aboutTitle || "About the workshop"}</h2>
+        {data.aboutNote && <p className="muted" style={{ marginBottom: 14 }}>{data.aboutNote}</p>}
         <div className="prose">
           {data.about.map((t, i) => <p key={i}>{t}</p>)}
           {data.participation?.length > 0 && <ul>{data.participation.map(t => <li key={t}>{t}</li>)}</ul>}
