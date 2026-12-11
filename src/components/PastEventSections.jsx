@@ -63,6 +63,7 @@ export default function PastEventSections({ data }) {
     (data.keynotes?.length || data.guests?.length) && ["speakers", "Speakers"],
     data.panels?.length && ["panels", "Panels"],
     data.mentors?.length && ["mentors", "Mentors"],
+    data.agenda?.length && ["agenda", "Agenda"],
     data.webinars?.length && ["webinars", "Webinars"],
     data.committee?.length && ["committee", "Committee"],
     data.logos?.length && ["partners", "Partners"],
@@ -150,6 +151,18 @@ export default function PastEventSections({ data }) {
           <p className="muted">Titles are as published for the event.</p>
           {data.keynotes?.length > 0 && <><h3>{data.keynotesTitle || "Keynote speakers"}</h3><PeopleList people={data.keynotes} linkIds /></>}
           {data.guests?.length > 0 && <><h3 style={{ marginTop: 32 }}>{data.guestsTitle || "Guest speakers"}</h3><PeopleList people={data.guests} linkIds /></>}
+        </section>
+      )}
+
+      {data.agenda?.length > 0 && (
+        <section className="section" id="agenda">
+          <h2>Agenda</h2>
+          {data.agenda.map(g => (
+            <div key={g.heading} style={{ marginBottom: 16 }}>
+              <h3>{g.heading}</h3>
+              <ul className="plain">{g.items.map(t => <li key={t}>{t}</li>)}</ul>
+            </div>
+          ))}
         </section>
       )}
 
