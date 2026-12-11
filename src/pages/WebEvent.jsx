@@ -68,7 +68,7 @@ export default function WebEvent({ slug, initial }) {
         <section className="section">
           <h2>Certificate</h2>
           <div className="prose">
-            <p>Register and attend, and you will be able to download a certificate of attendance after the event. It will show your name, the event and the date.</p>
+            <p>Register, then attend using the Join now button on this page. After the event you can come back here to download your certificate of attendance as a PDF, add it to your LinkedIn profile or share it in a post.</p>
           </div>
         </section>
       )}

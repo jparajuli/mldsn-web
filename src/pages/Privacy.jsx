@@ -30,6 +30,9 @@ export default function Privacy() {
         <p>We keep your name, email, whether you join online or in the room, and any question you add. The organisers and that event's hosts and moderators can see them. We email you about that event, even if you have not agreed to announcements; Resend sends these emails.</p>
         <p>Without an account, we hold your seat only after you confirm by email. Unconfirmed requests are deleted after about a week, and other guest details 12 months after the event. A Cloudflare check on the form tells people from programs, and Cloudflare receives technical details about your browser to do it. If you have an account, deleting it deletes your registrations.</p>
 
+        <h2>Attendance and certificates</h2>
+        <p>When you press Join now for an event, we record that you attended; the hosts can also mark or correct this. A certificate shows your name, the event, its date, the speakers and who signed it. Anyone who has its address can see it. Nothing goes to LinkedIn unless you choose to add or share it there. Deleting your account deletes your certificates. A guest's certificate, with their name, stays after their other details are deleted; write to us to remove it.</p>
+
         <h2>Backups</h2>
         <p>We keep encrypted copies of the member database, in GitHub and Google Drive. Details you delete leave these copies within about 8 weeks.</p>
 

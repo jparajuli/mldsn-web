@@ -32,7 +32,9 @@ export default function Registration({ event, account }) {
   else if (!here) body = <p className="muted">Loading…</p>;
   else if (event.status === "draft") body = <p>Registration opens when the event is published.</p>;
   else if (!event.sessions.length) body = <p>Registration opens when the date is announced.</p>;
-  else if (isOver(event.sessions)) body = <p>This event has finished.</p>;
+  else if (isOver(event.sessions)) body = account.status === "in" && !account.blocked
+    ? <MyCertificate event={event} account={account} />
+    : <p>This event has finished. Members: <a href="/account">sign in</a> to get your certificate. Guests: open the link in our email.</p>;
   else if (!MEMBERS_ON || account.status === "error") body = <p>Registration is not available right now. Reload the page to try again.</p>;
   else if (account.status === "loading") body = <p className="muted" role="status">Loading…</p>;
   else if (account.status === "in") body = account.blocked ? <p className="error">This account is blocked.</p> : <Member event={event} account={account} />;
@@ -40,10 +42,26 @@ export default function Registration({ event, account }) {
 
   return (
     <section className="section" id="register">
-      <h2>{guest ? "Your registration" : "Register"}</h2>
+      <h2>{guest ? "Your registration" : here && isOver(event.sessions) ? "Your certificate" : "Register"}</h2>
       {body}
     </section>
   );
+}
+
+const NO_CERTIFICATE = "No certificate is ready for you. It needs a registration and recorded attendance, and the organisers may still be preparing it.";
+
+function MyCertificate({ event, account }) {
+  const [code, setCode] = useState(undefined);
+  useEffect(() => {
+    let live = true;
+    account.supabase.rpc("claim_my_registrations")
+      .then(() => account.supabase.rpc("my_certificate", { event: event.id }))
+      .then(({ data }) => live && setCode(data ?? null));
+    return () => { live = false; };
+  }, [event.id]);
+  if (code === undefined) return <p className="muted" role="status">Loading…</p>;
+  if (!code) return <p>{NO_CERTIFICATE}</p>;
+  return <p><a className="button" href={`/certificate/${code}`}>View, download or share my certificate</a></p>;
 }
 
 function Seats({ event, supabase }) {
@@ -133,7 +151,7 @@ function Member({ event, account }) {
             ? `You have a place (${mine.mode === "room" ? "in the room" : "online"}). We email the confirmation to ${profile.email}.`
             : "You are on the waiting list. We will email you if a seat opens."}</p>
           <p className="actions">
-            {link && <a className="button" href={link} target="_blank" rel="noreferrer">Join now</a>}
+            {link && <a className="button" href={link} target="_blank" rel="noreferrer" onClick={() => supabase.rpc("i_joined", { event: event.id }).then(() => {})}>Join now</a>}
             {mine.status === "confirmed" && <Calendar event={event} />}
             <button type="button" className="button quiet" disabled={busy} onClick={() => act("cancel_my_registration", { event: event.id })}>
               {mine.status === "confirmed" ? "Cancel my place" : "Leave the waiting list"}
@@ -236,7 +254,7 @@ function Guest({ event, token }) {
   }
   // Opening the link only looks. Confirming takes a press, because mail scanners open links.
   useEffect(() => {
-    act("view");
+    act(isOver(event.sessions) ? "certificate" : "view");
     const timer = setInterval(() => joinOpen(event.sessions) && act("view"), 60000);
     return () => clearInterval(timer);
   }, [token]);
@@ -255,12 +273,14 @@ function Guest({ event, token }) {
       {view.event_status === "published" && !isOver(event.sessions) && (
         <p className="actions">
           {view.status === "pending" && <button type="button" className="button" disabled={busy} onClick={() => act("confirm")}>Confirm my place</button>}
-          {view.link && <a className="button" href={view.link} target="_blank" rel="noreferrer">Join now</a>}
+          {view.link && <a className="button" href={view.link} target="_blank" rel="noreferrer" onClick={() => server({ action: "guest", token, op: "joined" }).catch(() => {})}>Join now</a>}
           {view.status === "confirmed" && <Calendar event={event} />}
           {view.status !== "cancelled" && <button type="button" className="button quiet" disabled={busy} onClick={() => act("cancel")}>Cancel</button>}
         </p>
       )}
-      {view.status === "confirmed" && !view.link && <p className="muted">The join button appears here 15 minutes before the start. Keep our email to come back.</p>}
+      {view.certificate && <p><a className="button" href={`/certificate/${view.certificate}`}>View, download or share my certificate</a></p>}
+      {view.status === "confirmed" && isOver(event.sessions) && !view.certificate && <p>{NO_CERTIFICATE}</p>}
+      {view.status === "confirmed" && !isOver(event.sessions) && !view.link && <p className="muted">The join button appears here 15 minutes before the start. Keep our email to come back.</p>}
       {note && <p className="error" role="alert">{note}</p>}
     </>
   );

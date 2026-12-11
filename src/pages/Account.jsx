@@ -113,9 +113,10 @@ function SignedIn({ account }) {
   async function download() {
     const { data: posts } = await supabase.from("posts").select("title, excerpt, tags, body, status, created_at").eq("author_id", profile.id);
     await supabase.rpc("claim_my_registrations");
-    const { data: registrations } = await supabase.from("registrations").select("name, email, mode, status, question, created_at, events(title)").eq("user_id", profile.id);
+    const { data: registrations } = await supabase.from("registrations").select("event_id, name, email, mode, status, question, created_at, events(title)").eq("user_id", profile.id);
+    const certificates = await Promise.all((registrations ?? []).map(r => supabase.rpc("my_certificate", { event: r.event_id }).then(({ data }) => data && `${window.location.origin}/certificate/${data}`)));
     saveFile("my-mldsn-data.json", "application/json",
-      JSON.stringify({ profile: { ...profile, ...form }, role, emailChoices: consents, posts: posts ?? [], eventRegistrations: registrations ?? [] }, null, 2));
+      JSON.stringify({ profile: { ...profile, ...form }, role, emailChoices: consents, posts: posts ?? [], eventRegistrations: registrations ?? [], certificates: certificates.filter(Boolean) }, null, 2));
   }
 
   return (

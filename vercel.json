@@ -2,5 +2,5 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
-  "rewrites": [{ "source": "/events/:slug", "destination": "/events-shell/index.html" }]
+  "rewrites": [{ "source": "/events/:slug", "destination": "/events-shell/index.html" }, { "source": "/certificate/:code", "destination": "/certificate-shell/index.html" }]
 }

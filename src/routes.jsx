@@ -17,6 +17,7 @@ import Compose from "./pages/Compose.jsx";
 import Write from "./pages/Write.jsx";
 import WebEvent from "./pages/WebEvent.jsx";
 import EventDesk from "./pages/EventDesk.jsx";
+import Certificate from "./pages/Certificate.jsx";
 import { WEB_EVENTS } from "./data/webEvents.js";
 import Privacy from "./pages/Privacy.jsx";
 import Terms from "./pages/Terms.jsx";
@@ -40,6 +41,8 @@ export const PAGES = {
   account: { view: Account, title: "Your account", description: "Sign in to your MLDSN Nepal member account.", hidden: true },
   "admin/members": { view: Members, title: "Members", description: "For MLDSN Nepal admins.", hidden: true },
   "admin/events": { view: EventDesk, title: "Run events", description: "For MLDSN Nepal organisers.", hidden: true },
+  // Every certificate address shows this, then loads its own details (see vercel.json).
+  "certificate-shell": { view: Certificate, title: "Certificate of attendance", description: "A certificate of attendance from MLDSN Nepal and MounTech Solution.", image: "/og/certificate.png", hidden: true },
   // Shown at /events/<name> until that page has been built (see vercel.json).
   "events-shell": { view: WebEvent, title: "Event", description: "An MLDSN Nepal event.", hidden: true },
   "admin/announcements": { view: Compose, title: "Send an announcement", description: "For MLDSN Nepal organisers.", hidden: true },
@@ -60,6 +63,9 @@ export function route(path) {
     if (section === "blog") {
       const post = POSTS.find(p => p.id === id);
       return post ? { section, title: post.title, view: <Article key={post.id} post={post} /> } : missing;
+    }
+    if (section === "certificate") {
+      return /^[0-9a-f]{32}$/.test(id) ? { section: "events", title: "Certificate of attendance", view: <Certificate key={id} code={id} /> } : missing;
     }
     if (section === "events") {
       const event = EVENTS.find(ev => ev.slug === id);

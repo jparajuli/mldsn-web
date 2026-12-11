@@ -108,14 +108,16 @@ export function createHandler({ env = process.env, fetch = globalThis.fetch, wai
       const reg = read(token);
       if (op === "confirm") await rpc("guest_confirm", { reg });
       else if (op === "cancel") await rpc("guest_cancel", { reg });
-      else if (op !== "view") throw new Stop(400, "Not allowed.");
+      else if (op === "joined") await rpc("record_join", { reg });
+      else if (op !== "view" && op !== "certificate") throw new Stop(400, "Not allowed.");
       if (op === "confirm") {
         // The confirmation, with its calendar file, goes the same way as everyone's.
         await rpc("queue_confirmation", { reg });
       }
-      if (op !== "view") await process_().catch(() => {});
+      if (op === "confirm" || op === "cancel") await process_().catch(() => {});
       const view = await rpc("guest_view", { reg });
       if (!view) throw new Stop(404, "This registration no longer exists.");
+      if (op === "certificate") return { ...view, certificate: await rpc("issue_certificate", { reg }) };
       return view;
     },
   };

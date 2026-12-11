@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHandler } from "./events.js";
+import { addToProfile, sharePost, eventDates } from "../src/lib/linkedin.js";
 import { calendarFile } from "../src/lib/calendar.js";
 import { eventEmail } from "../src/lib/eventMail.js";
 import { toBox, fromBox, nepalTime } from "../src/lib/eventTime.js";
@@ -26,6 +27,7 @@ function world({ queue = [mail()], person = true, mailStatus = 200, refuse, env 
     if (name === "claim_mail") return reply(queue);
     if (name === "mail_done") { w.done.push(data.mail); return reply(null); }
     if (name === "guest_view") return reply({ status: "confirmed" });
+    if (name === "issue_certificate") return reply("abc123");
     return reply(null);
   };
   const handler = createHandler({
@@ -65,6 +67,16 @@ test("only a link signed by the server opens a registration", async () => {
   assert.ok(!w.calls.includes("guest_cancel"));
 });
 
+test("joining and certificates go through the signed link, without sending mail", async () => {
+  const w = world();
+  await w.call(register);
+  const token = /#guest=([^"]+)"/.exec(w.sent[0].html)[1];
+  w.calls.length = 0;
+  await w.call({ action: "guest", token, op: "joined" });
+  assert.equal((await w.call({ action: "guest", token, op: "certificate" })).body.certificate, "abc123");
+  assert.deepEqual(w.calls, ["record_join", "guest_view", "guest_view", "issue_certificate"]);
+});
+
 test("emails escape what people typed and are marked sent only when accepted", async () => {
   let w = world({ queue: [mail({ kind: "confirmed", status: "confirmed" })] });
   await w.call({ action: "process" });
@@ -97,4 +109,14 @@ test("calendar file and Nepal time", () => {
   assert.equal(fromBox("2027-01-09T18:00"), "2027-01-09T12:15:00.000Z");
   assert.match(nepalTime("2027-01-09T12:15:00Z"), /^Sat 9 Jan 2027, 18:00 Nepal time$/);
   assert.match(eventEmail(mail({ kind: "cancelled" }), "x").subject, /^Cancelled/);
+});
+
+test("LinkedIn links carry the certificate's address and number", () => {
+  const url = "https://mldsnnepal.org/certificate/0123456789abcdef";
+  const add = new URL(addToProfile({ title: "Agents & tools", issued: "2027-01-09T14:00:00Z" }, url, "0123456789abcdef"));
+  assert.equal(add.origin + add.pathname, "https://www.linkedin.com/profile/add");
+  assert.deepEqual(["startTask", "issueYear", "issueMonth", "certUrl", "certId"].map(k => add.searchParams.get(k)),
+    ["CERTIFICATION_NAME", "2027", "1", url, "MLDSN-0123456789"]);
+  assert.equal(new URL(sharePost(url)).searchParams.get("url"), url);
+  assert.equal(eventDates("2027-01-09T12:15:00Z", "2027-01-09T13:05:00Z"), "9 January 2027");
 });

@@ -87,6 +87,8 @@ function Edit({ supabase, event, reload, close }) {
   const [form, setForm] = useState({
     title: event.title, summary: event.summary, description: event.description, venue: event.venue,
     online_seats: event.online_seats, room_seats: event.room_seats,
+    // Present once the certificate database step has been run.
+    ...("signatory_name" in event && { signatory_name: event.signatory_name, signatory_title: event.signatory_title }),
     speakers: event.speakers.length ? event.speakers : [{ name: "", role: "", bio: "" }],
   });
   const [sessions, setSessions] = useState(() => event.event_sessions.length
@@ -210,6 +212,17 @@ function Edit({ supabase, event, reload, close }) {
           <p className="muted">Only registered people see the link, from 15 minutes before the start.</p>
         </fieldset>
 
+        {"signatory_name" in event && (
+          <fieldset>
+            <legend>Certificate</legend>
+            <div className="fields">
+              <label>Signatory's name<input {...field("signatory_name")} maxLength="120" /></label>
+              <label>Signatory's title<input {...field("signatory_title")} maxLength="160" /></label>
+            </div>
+            <p className="muted">Certificates can be downloaded only after the event ends and once a signatory is named. Check the spelling first: issued certificates do not change.</p>
+          </fieldset>
+        )}
+
         <p className="actions">
           <button className="button" type="submit" disabled={busy}>{busy ? "Saving…" : "Save"}</button>
           {event.status !== "published" && confirm("publish", "Publish", () => status("published"))}
@@ -268,6 +281,19 @@ function People({ supabase, event }) {
   const [people, setPeople] = useState(null);
   const [mail, setMail] = useState(null);
   const [note, setNote] = useState(null);
+  const [attended, setAttended] = useState(null); // null until the certificate step has been run
+
+  async function attendance(ids) {
+    const { data, error } = await supabase.from("attendance").select("registration_id").in("registration_id", ids);
+    setAttended(error ? null : new Set(data.map(a => a.registration_id)));
+  }
+
+  async function mark(id, present) {
+    setNote(null);
+    const { error } = await supabase.rpc("set_attended", { reg: id, present });
+    if (error) setNote(plain(error));
+    attendance(people.map(p => p.id));
+  }
 
   async function load() {
     const day = new Date(Date.now() - 86400000).toISOString();
@@ -277,6 +303,7 @@ function People({ supabase, event }) {
       supabase.from("event_mail").select("id", { count: "exact", head: true }).is("sent_at", null).lt("attempts", 3),
     ]);
     setPeople(regs.data ?? []);
+    attendance((regs.data ?? []).map(r => r.id));
     setMail({ sent: sent.count ?? 0, waiting: waiting.count ?? 0 });
   }
   useEffect(() => { load(); }, [event.id, event.status]);
@@ -310,6 +337,9 @@ function People({ supabase, event }) {
           <li key={p.id}>
             <div><strong>{p.name}</strong> <span className="muted">{p.email}</span>{p.question && <><br />“{p.question}”</>}</div>
             <span className="muted">{p.mode} · {p.status}</span>
+            {attended && p.status === "confirmed" && (
+              <label className="writer"><input type="checkbox" checked={attended.has(p.id)} onChange={e => mark(p.id, e.target.checked)} /> Attended</label>
+            )}
           </li>
         ))}
       </ul>

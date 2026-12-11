@@ -6,6 +6,8 @@ Preview and live share one database. Use test addresses only until the branch is
 Supabase > SQL Editor > New query. Paste the whole of `supabase/migrations/0006_events.sql` and press **Run**.
 It adds new tables and one draft webinar. It changes nothing the live site uses.
 
+Then do the same with `supabase/migrations/0008_certificates.sql` (attendance and certificates).
+
 ## 2. Try the sample webinar (on the preview link)
 1. Open `/account` and sign in with your admin account, then choose **Run events**.
 2. Open "Agentic AI: from chatbots to systems that act". Change anything you like.
@@ -36,3 +38,11 @@ organiser presses **Send waiting emails now**.
 | Resend: 3,000 emails a month | Emails stop until the next month | Resend Pro |
 
 A guest's personal link is signed with `SUPABASE_SECRET_KEY`. If that key is replaced, old links stop working.
+
+## Certificates
+1. In **Run events**, fill in the signatory's name and title and save.
+2. Pressing **Join now** records attendance. You can tick or untick **Attended** in the registrations list.
+3. After the last session ends, each attendee finds **View, download or share my certificate** on the event page
+   (guests through the link in their email).
+
+LinkedIn can only open certificate pages on the live site, not on previews.
