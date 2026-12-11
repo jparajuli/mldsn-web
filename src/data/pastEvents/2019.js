@@ -108,4 +108,9 @@ export default {
   ]
  }
 ],
+photos: [
+  { file: "2019/photos/kist-1.jpg", w: 1200, h: 800, alt: "Participants seated at tables with laptops in the seminar hall at KIST College, with the speaker at the lectern at the far end." },
+  { file: "2019/photos/kist-2.jpg", w: 1200, h: 800, alt: "Participants working together on laptops in the seminar hall at KIST College." },
+  { file: "2019/photos/kist-3.jpg", w: 1200, h: 507, alt: "Four guests seated at the front of the hall at KIST College." },
+],
 };
