@@ -8,8 +8,8 @@ export default function Privacy() {
         <p className="muted">Last updated: 11 December 2026</p>
         <p>MLDSN Nepal stores only what it needs to run the community. You can read the public pages without an account.</p>
 
-        <h2>If you use the Join form</h2>
-        <p>Your name, email, phone, organisation, role, profile link, interests and agreement are stored in a Google Sheet kept by the organisers.</p>
+        <h2>If you used our earlier Join form</h2>
+        <p>That form no longer takes entries; you now join by creating a member account. Earlier entries (name, email, phone, organisation, role, profile link, interests and agreement) are still in a Google Sheet kept by the organisers. Creating an account does not change or remove an entry there.</p>
 
         <h2>If you create a member account</h2>
         <ul>

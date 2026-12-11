@@ -21,7 +21,7 @@ export default function Research() {
       </section>
       <section className="section">
         <h2>Work with us</h2>
-        <p className="prose">Are you a researcher, student group or company interested in one of these areas? Email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, or <a href="/join">join the network</a>.</p>
+        <p className="prose">Are you a researcher, student group or company interested in one of these areas? Email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, or <a href="/account">join the network</a>.</p>
       </section>
     </div>
   );

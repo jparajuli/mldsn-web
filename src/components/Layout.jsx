@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { LOGO_URL } from "../data/logo.js";
 import { ACCOUNT_LINK_ON } from "../lib/supabase.js";
 import MOUNTECH_LOGO from "../assets/mountech-logo.png";
@@ -10,7 +11,22 @@ const NAV = [
   ["about", "About"],
 ];
 
+// Reads the saved session only to word the button; public pages do not load Supabase.
+function useSignedIn() {
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    const read = () => {
+      try { setSignedIn(Object.keys(window.localStorage).some(k => /^sb-.+-auth-token$/.test(k))); } catch { /* storage blocked */ }
+    };
+    read();
+    window.addEventListener("mldsn-auth", read);
+    return () => window.removeEventListener("mldsn-auth", read);
+  }, []);
+  return signedIn;
+}
+
 export function Header({ section }) {
+  const signedIn = useSignedIn();
   const current = name => (section === name ? "page" : undefined);
   return (
     <header className="wrap site-header">
@@ -19,8 +35,7 @@ export function Header({ section }) {
         {NAV.map(([name, label]) => (
           <a key={name} href={`/${name}`} aria-current={current(name)}>{label}</a>
         ))}
-        {ACCOUNT_LINK_ON && <a href="/account" aria-current={current("account")}>Account</a>}
-        <a className="button" href="/join" aria-current={current("join")}>Join us</a>
+        <a className="button" href="/account" aria-current={current("account")}>{signedIn ? "My account" : "Join or sign in"}</a>
       </nav>
     </header>
   );
@@ -34,7 +49,7 @@ export function JoinBand() {
           <h2>Come and join us</h2>
           <p>Membership is free. Join to hear about workshops, research projects and events.</p>
         </div>
-        <a className="button on-pine" href="/join">Join the community</a>
+        <a className="button on-pine" href="/account">Join the community</a>
       </div>
     </section>
   );

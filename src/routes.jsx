@@ -8,7 +8,6 @@ import Article from "./pages/Article.jsx";
 import People from "./pages/People.jsx";
 import About from "./pages/About.jsx";
 import Research from "./pages/Research.jsx";
-import Join from "./pages/Join.jsx";
 import CodeOfConduct from "./pages/CodeOfConduct.jsx";
 import Account from "./pages/Account.jsx";
 import Members from "./pages/Members.jsx";
@@ -30,7 +29,6 @@ export const PAGES = {
   blog: { view: Blog, title: "Blog", description: "Articles on machine learning foundations, practical guides and research." },
   people: { view: People, title: "People", description: "The volunteers who run MLDSN Nepal." },
   about: { view: About, title: "About", description: "How MLDSN Nepal started, what we work on and our partnership with MounTech Solution." },
-  join: { view: Join, title: "Join", description: "Join MLDSN Nepal for free to hear about workshops, research projects and events." },
   "research-career": { view: Research, title: "Research and careers", description: "Research interests and ways to work with MLDSN Nepal." },
   "code-of-conduct": { view: CodeOfConduct, title: "Code of conduct", description: "What we expect from everyone who takes part in MLDSN Nepal." },
   privacy: { view: Privacy, title: "Privacy", description: "What MLDSN Nepal stores about you and the choices you have." },
@@ -38,7 +36,7 @@ export const PAGES = {
   // hidden: kept out of search engines and the sitemap
   write: { view: Write, title: "Write", description: "For MLDSN Nepal writers.", hidden: true },
   announcements: { view: Announcements, title: "Announcements", description: "News from MLDSN Nepal.", hidden: true },
-  account: { view: Account, title: "Your account", description: "Sign in to your MLDSN Nepal member account.", hidden: true },
+  account: { view: Account, title: "Join or sign in", description: "Join MLDSN Nepal for free, or sign in to your member account." },
   "admin/members": { view: Members, title: "Members", description: "For MLDSN Nepal admins.", hidden: true },
   "admin/events": { view: EventDesk, title: "Run events", description: "For MLDSN Nepal organisers.", hidden: true },
   // Every certificate address shows this, then loads its own details (see vercel.json).

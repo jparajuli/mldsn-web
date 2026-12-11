@@ -33,6 +33,7 @@ export function useAccount() {
         const id = session?.user.id ?? null;
         if (id === seen) return; // a refreshed token must not wipe a half-edited form
         seen = id;
+        window.dispatchEvent(new Event("mldsn-auth")); // the header button
         // Supabase asks that we do not call it from inside this callback.
         setTimeout(() => load(supabase, session).catch(() => live && setState({ status: "error", supabase })), 0);
       }).data.subscription;

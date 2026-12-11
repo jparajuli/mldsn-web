@@ -32,7 +32,7 @@ export default function EventPage({ event }) {
       <div className="prose">
         <p>{event.desc}</p>
         {event.url && <p><a href={event.url} target="_blank" rel="noreferrer">Full programme and details</a></p>}
-        {event.year === "Upcoming" && <p><a href="/join">Join to hear when dates are out</a></p>}
+        {event.year === "Upcoming" && <p><a href="/account">Join to hear when dates are out</a></p>}
       </div>
 
       {poster && (
