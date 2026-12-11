@@ -18,21 +18,25 @@ export default {
   keynotes: [
  {
   "id": "jhanak-parajuli",
-  "name": "Jhanak Parajuli"
+  "name": "Jhanak Parajuli",
+  "photo": { "file": "2020/people/jhanak-parajuli.jpg", "w": 240, "h": 234 }
  },
  {
   "id": "tej-bahadur-shahi",
   "name": "Tej Bahadur Shahi",
+  "photo": { "file": "2020/people/tej-shahi.jpg", "w": 153, "h": 240 },
   "role": "Tribhuvan University, Nepal"
  },
  {
   "id": "ashok-kumar-pant",
   "name": "Ashok Kumar Pant",
+  "photo": { "file": "2020/people/ashok-kumar-pant.jpg", "w": 180, "h": 240 },
   "role": "Treeleaf Pvt. Ltd., Nepal"
  },
  {
   "id": "surya-basnet",
   "name": "Surya Basnet",
+  "photo": { "file": "2020/people/surya-basnet.jpg", "w": 200, "h": 200 },
   "role": "KIST College, Nepal"
  }
 ],

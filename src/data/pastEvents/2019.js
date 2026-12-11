@@ -20,25 +20,30 @@ export default {
  {
   "id": "ashok-kumar-pant",
   "name": "Ashok Kumar Pant",
+  "photo": { "file": "2020/people/ashok-kumar-pant.jpg", "w": 180, "h": 240 },
   "role": "Sr. Machine Learning Engineer, Treeleaf Technologies, Nepal"
  },
  {
   "id": "dr-bal-krishna-bal",
   "name": "Dr. Bal Krishna Bal",
+  "photo": { "file": "2020/people/bal-krishna-bal.jpg", "w": 213, "h": 240 },
   "role": "Associate Professor, Kathmandu University, Nepal"
  },
  {
   "id": "dr-bishesh-khanal",
   "name": "Dr. Bishesh Khanal",
+  "photo": { "file": "2021/people/bishesh-khanal.jpg", "w": 148, "h": 200 },
   "role": "Research Scientist, NAAMII, Nepal"
  },
  {
   "id": "dr-jhanak-parajuli",
-  "name": "Dr. Jhanak Parajuli"
+  "name": "Dr. Jhanak Parajuli",
+  "photo": { "file": "2020/people/jhanak-parajuli.jpg", "w": 240, "h": 234 }
  },
  {
   "id": "tej-bahadur-shahi",
   "name": "Tej Bahadur Shahi",
+  "photo": { "file": "2020/people/tej-shahi.jpg", "w": 153, "h": 240 },
   "role": "Lecturer, Computer Science, Tribhuvan University, Nepal"
  }
 ],
@@ -52,16 +57,19 @@ export default {
  {
   "id": "prof-dr-shashidhar-ram-joshi",
   "name": "Prof. Dr. Shashidhar Ram Joshi",
+  "photo": { "file": "2020/people/shashidhar-ram-joshi.jpg", "w": 126, "h": 157 },
   "role": "Institute of Engineering, Tribhuvan University, Nepal"
  },
  {
   "id": "dr-bikash-gyawali",
   "name": "Dr. Bikash Gyawali",
+  "photo": { "file": "2020/people/bikash-gyawali.jpg", "w": 222, "h": 240 },
   "role": "Post doctoral fellow, Open University UK"
  },
  {
   "id": "dr-binod-bhattarai",
   "name": "Dr. Binod Bhattarai",
+  "photo": { "file": "2020/people/binod-bhattarai.jpg", "w": 170, "h": 240 },
   "role": "Post doctoral fellow, Imperial College London"
  },
  {
@@ -72,11 +80,13 @@ export default {
  {
   "id": "dr-samip-malla",
   "name": "Dr. Samip Malla",
+  "photo": { "file": "2021/people/samip-malla.jpg", "w": 179, "h": 240 },
   "role": "System Engineer, Intel Corporation, Germany"
  },
  {
   "id": "sarbagya-r-shakya",
   "name": "Sarbagya R. Shakya",
+  "photo": { "file": "2020/people/sarbagya-r-shakya.jpg", "w": 174, "h": 240 },
   "role": "PhD student, University of Southern Mississippi"
  }
 ],
