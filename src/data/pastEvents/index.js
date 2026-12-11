@@ -7,6 +7,7 @@ import workshop2024 from "./2024.js";
 import agentic2026 from "./agentic2026.js";
 import webinars2020 from "./webinars2020.js";
 import panel2020 from "./panel2020.js";
+import webinar2021aws from "./webinar2021aws.js";
 
 // Event pages with full content, by event slug (see siteData.js). Events without an entry keep the short page.
 export const PAST_EVENTS = {
@@ -19,4 +20,5 @@ export const PAST_EVENTS = {
   "agentic-ai-webinar-2026": agentic2026,
   "mountech-webinars-2020": webinars2020,
   "panel-discussion-2020": panel2020,
+  "cloud-computing-aws-webinar-2021": webinar2021aws,
 };

@@ -14,7 +14,7 @@ export default {
   ],
   [
    "Webinars",
-   "13, from 5 April to 12 September 2020"
+   "16, from 5 April to 17 October 2020"
   ]
  ],
  "about": [
@@ -211,6 +211,48 @@ export default {
     "w": 1200,
     "h": 950,
     "alt": "Banner for the MounTech webinar Deep Learning for Computer Vision by Amir Rajak, Research Engineer, Asian Institute of Technology, Thailand, Saturday 12 September 2020, 6:00 PM to 8:00 PM NPT."
+   }
+  },
+  {
+   "id": "anup",
+   "date": "19 September 2020",
+   "time": "6:00 PM to 8:00 PM",
+   "title": "Towards Autonomous Driving",
+   "name": "Anup Shrestha",
+   "role": "Senior Development Engineer at Automotive Domain, Germany",
+   "banner": {
+    "file": "webinars-2020/anup.jpg",
+    "w": 1200,
+    "h": 441,
+    "alt": "Banner for the MounTech webinar Towards Autonomous Driving by Anup Shrestha, Senior Development Engineer at Automotive Domain, Germany, Saturday 19 September 2020, 6:00 PM to 8:00 PM NPT."
+   }
+  },
+  {
+   "id": "dilip-microservices",
+   "date": "10 October 2020",
+   "time": "6:00 PM to 8:00 PM",
+   "title": "Cloud Journey with Microservices",
+   "name": "Dilip Yogi",
+   "role": "Senior Software Engineer",
+   "banner": {
+    "file": "webinars-2020/dilip-microservices.jpg",
+    "w": 1032,
+    "h": 363,
+    "alt": "Banner for the MounTech webinar Cloud Journey with Microservices by Dilip Yogi, Senior Software Engineer, Saturday 10 October 2020, 6:00 PM to 8:00 PM NPT."
+   }
+  },
+  {
+   "id": "lava",
+   "date": "17 October 2020",
+   "time": "3:00 PM to 5:00 PM",
+   "title": "A Big Data Storage and Opportunities in Nepal",
+   "name": "Lava Kafle",
+   "role": "Software Engineer",
+   "banner": {
+    "file": "webinars-2020/lava.jpg",
+    "w": 1032,
+    "h": 384,
+    "alt": "Banner for the MounTech webinar A Big Data Storage and Opportunities in Nepal by Lava Kafle, Software Engineer, Saturday 17 October 2020, 3:00 PM to 5:00 PM NPT."
    }
   }
  ]
