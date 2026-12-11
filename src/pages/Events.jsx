@@ -1,6 +1,7 @@
 import { EVENTS } from "../data/siteData.js";
 import { KIST_PHOTOS, LECTURE_PHOTOS } from "../data/gallery.js";
 import { EventList } from "../components/Lists.jsx";
+import OpenEvents from "../components/OpenEvents.jsx";
 
 export default function Events() {
   const upcoming = EVENTS.filter(ev => ev.year === "Upcoming");
@@ -11,6 +12,8 @@ export default function Events() {
     <div className="wrap page">
       <h1>Events</h1>
       <p className="lede">Our national workshops, symposiums and webinars since 2018, many of them organised with MounTech Solution.</p>
+
+      <OpenEvents />
 
       {upcoming.length > 0 && (
         <section className="section">

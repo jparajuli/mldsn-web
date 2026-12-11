@@ -27,7 +27,7 @@ await db.exec(`
   alter default privileges in schema public grant all on tables to anon, authenticated;
   alter default privileges in schema public grant execute on functions to anon, authenticated;
 `);
-for (const file of ["0001_signin_roles.sql", "0002_blocking_announcements.sql", "0003_server_access.sql", "0004_posts.sql"]) {
+for (const file of ["0001_signin_roles.sql", "0002_blocking_announcements.sql", "0003_server_access.sql", "0004_posts.sql", "0006_events.sql", "0008_certificates.sql"]) {
   await db.exec(fs.readFileSync(new URL(`../migrations/${file}`, import.meta.url), "utf8"));
 }
 
@@ -305,4 +305,169 @@ test("a blocked writer loses access, and published posts outlive an account", as
   await as(ADMIN, "select remove_member($1)", [CHA]);
   assert.equal((await db.query("select * from posts where id = $1", [postId])).rows.length, 0);
   assert.equal((await as(null, "select * from published_posts where slug = 'my-first-post'")).rows.length, 1);
+});
+
+// Events --------------------------------------------------------------------
+
+const asServer = async (sql, params) => {
+  await db.exec("reset role; set role service_role;");
+  try { return await db.query(sql, params); } finally { await db.exec("reset role"); }
+};
+const value = async (run, sql, params) => Object.values((await run).rows[0] ?? {})[0];
+const member = uid => (sql, params) => as(uid, sql, params);
+const ESHA = "00000000-0000-0000-0000-0000000000e1";
+const FERI = "00000000-0000-0000-0000-0000000000f1";
+let EVENT;
+
+test("the sample webinar is a draft that only organisers see", async () => {
+  for (const [id, name] of [[ESHA, "Esha"], [FERI, "Feri"]]) {
+    await db.query("insert into auth.users values ($1, $2, $3)", [id, `${name}@Example.com`, { full_name: name }]);
+  }
+  assert.equal((await as(null, "select * from events")).rows.length, 0);
+  assert.equal((await as(ESHA, "select * from events")).rows.length, 0);
+  const { rows } = await as(ADMIN, "select id, status from events where slug = 'agentic-ai-systems-that-act'");
+  assert.equal(rows[0].status, "draft");
+  EVENT = rows[0].id;
+});
+
+test("only organisers edit and publish, and publishing needs a future date", async () => {
+  await assert.rejects(as(ESHA, "select set_event_status($1, 'published')", [EVENT]), /Only organisers/);
+  await assert.rejects(as(ESHA, "insert into events (slug) values ('mine')"), /row-level security/);
+  await assert.rejects(as(ADMIN, "update events set status = 'published' where id = $1", [EVENT]), /permission denied/);
+  await assert.rejects(as(ADMIN, "select set_event_status($1, 'published')", [EVENT]), /date and time/);
+  await as(ADMIN, "insert into event_sessions (event_id, starts_at, minutes) values ($1, now() + interval '30 days', 50)", [EVENT]);
+  await assert.rejects(as(ADMIN, "update event_sessions set minutes = 90"), /check constraint/);
+  await as(ADMIN, "insert into event_links values ($1, 'https://meet.google.com/abc-defg-hij')", [EVENT]);
+  await as(ADMIN, "update events set online_seats = 1 where id = $1", [EVENT]);
+  await as(ADMIN, "select set_event_status($1, 'published')", [EVENT]);
+  assert.equal((await as(null, "select * from events")).rows.length, 1);
+});
+
+test("visitors and members cannot read the link, other registrations or the queue", async () => {
+  for (const sql of ["select * from event_links", "select * from registrations", "select * from event_mail",
+    "select guest_view(gen_random_uuid())", "select claim_mail(5)", "select take_seat(gen_random_uuid())"]) {
+    await assert.rejects(as(null, sql), /permission denied/, sql);
+  }
+  assert.equal((await as(ESHA, "select * from event_links")).rows.length, 0);
+  for (const sql of ["select guest_register(gen_random_uuid(), 'a', 'a@b.co', 'online', '')", "select claim_mail(5)", "select link_now(gen_random_uuid())"]) {
+    await assert.rejects(as(ESHA, sql), /permission denied/, sql);
+  }
+  await assert.rejects(as(ESHA, "insert into registrations (event_id, name, email) values ($1, 'x', 'x@y.co')", [EVENT]), /permission denied/);
+});
+
+test("the last seat goes to one person and a cancellation moves the next one up", async () => {
+  assert.equal(await value(member(ESHA)("select register_me($1, 'online', 'What is an agent?')", [EVENT])), "confirmed");
+  assert.equal(await value(member(FERI)("select register_me($1, 'online')", [EVENT])), "waiting");
+  assert.equal((await as(FERI, "select * from registrations")).rows.length, 1);
+  assert.deepEqual((await as(null, "select * from seats_left($1)", [EVENT])).rows, [{ online: 0, room: 0 }]);
+  await assert.rejects(as(FERI, "select register_me($1, 'room')", [EVENT]), /no room seats/);
+  await as(ESHA, "select cancel_my_registration($1)", [EVENT]);
+  assert.equal(await value(member(FERI)("select status from registrations")), "confirmed");
+  assert.equal((await db.query("select count(*)::int n from event_mail where kind = 'promoted'")).rows[0].n, 1);
+});
+
+test("the meeting link appears only to a confirmed member, near the session", async () => {
+  assert.equal(await value(member(FERI)("select meeting_link($1)", [EVENT])), null);
+  await db.query("update event_sessions set starts_at = now() + interval '10 minutes' where event_id = $1", [EVENT]);
+  assert.match(await value(member(FERI)("select meeting_link($1)", [EVENT])), /^https:\/\/meet/);
+  assert.equal(await value(member(ESHA)("select meeting_link($1)", [EVENT])), null);
+});
+
+test("a guest holds a seat only after confirming, within limits", async () => {
+  await db.query("update events set online_seats = 5 where id = $1", [EVENT]);
+  const reg = await value(asServer("select guest_register($1, 'Guest One', 'Guest@Example.com', 'online', '')", [EVENT]));
+  assert.equal((await asServer("select guest_view($1) v", [reg])).rows[0].v.status, "pending");
+  assert.equal((await asServer("select guest_view($1) v", [reg])).rows[0].v.link, null);
+  assert.equal(await value(asServer("select guest_confirm($1)", [reg])), "confirmed");
+  assert.match((await asServer("select guest_view($1) v", [reg])).rows[0].v.link, /meet/);
+  for (let i = 0; i < 2; i++) await asServer("select guest_register($1, 'x', 'guest@example.com', 'online', '')", [EVENT]);
+  assert.equal(await value(asServer("select guest_register($1, 'x', 'guest@example.com', 'online', '')", [EVENT])), null);
+  await asServer("select guest_cancel($1)", [reg]);
+  for (let i = 0; i < 37; i++) await asServer("select guest_register($1, 'x', $2, 'online', '')", [EVENT, `g${i}@example.com`]);
+  await assert.rejects(asServer("select guest_register($1, 'x', 'late@example.com', 'online', '')", [EVENT]), /Too many guest/);
+  await assert.rejects(asServer("select guest_register($1, 'x', 'bad address', 'online', '')", [EVENT]), /Too many|check constraint/);
+});
+
+test("emails are handed out once, never more than 90 a day", async () => {
+  const first = await value(asServer("select claim_mail(10)"));
+  assert.equal(first.length, 10);
+  assert.equal(first[0].kind, "confirm_link");
+  await asServer("select mail_done($1)", [first[0].id]);
+  const second = await value(asServer("select claim_mail(500)"));
+  assert.ok(!second.some(m => first.some(f => f.id === m.id)));
+  await db.exec("update event_mail set sent_at = now() where claimed_at is not null");
+  await db.query("insert into event_mail (registration_id, kind, sent_at) select id, 'confirmed', now() from registrations, generate_series(1, 3) limit 90");
+  assert.deepEqual(await value(asServer("select claim_mail(10)")), []);
+});
+
+test("only organisers choose the team, and a host sees the registrations", async () => {
+  await assert.rejects(as(ESHA, "select team_add($1, 'esha@example.com', 'host')", [EVENT]), /Only organisers/);
+  assert.equal((await as(ESHA, "select * from registrations")).rows.length, 1);
+  assert.equal((await as(ESHA, "select * from team_list($1)", [EVENT])).rows.length, 0);
+  await as(ADMIN, "select team_add($1, 'ESHA@example.com', 'host')", [EVENT]);
+  assert.ok((await as(ESHA, "select * from registrations")).rows.length > 30);
+  assert.equal((await as(ESHA, "select * from team_list($1)", [EVENT])).rows.length, 1);
+  await assert.rejects(as(ESHA, "select * from event_team"), /permission denied/);
+});
+
+test("members get their guest registrations, and deleting the account removes them", async () => {
+  const GITA = "00000000-0000-0000-0000-000000000091";
+  await db.query("insert into auth.users values ($1, 'Gita@example.com', $2)", [GITA, { full_name: "Gita" }]);
+  await db.query("insert into registrations (event_id, name, email, status) values ($1, 'Gita', 'gita@example.com', 'confirmed')", [EVENT]);
+  await as(GITA, "select claim_my_registrations()");
+  assert.equal((await as(GITA, "select * from registrations")).rows.length, 1);
+  await assert.rejects(as(ADMIN, "select set_event_status($1, 'draft')", [EVENT]), /Cancel the event instead/);
+  await as(GITA, "select delete_my_account()");
+  assert.equal((await db.query("select count(*)::int n from registrations where email = 'gita@example.com'")).rows[0].n, 0);
+});
+
+test("cancelling an event queues a message to everyone with a place", async () => {
+  await as(ADMIN, "select set_event_status($1, 'cancelled')", [EVENT]);
+  assert.ok((await db.query("select count(*)::int n from event_mail where kind = 'cancelled'")).rows[0].n >= 1);
+  await assert.rejects(as(FERI, "select register_me($1, 'online')", [EVENT]), /closed|confirmed/);
+});
+
+test("a certificate needs attendance, a finished event and a signatory", async () => {
+  const HARI = "00000000-0000-0000-0000-000000000092";
+  await db.query("insert into auth.users values ($1, 'hari@example.com', $2)", [HARI, { full_name: "Hari" }]);
+  const id = (await db.query(`insert into events (slug, title, summary, status, speakers, signatory_name, signatory_title)
+    values ('cert-test', 'Certificates', 's', 'published', '[{"name": "A Speaker"}]', '', '') returning id`)).rows[0].id;
+  await db.query("insert into event_sessions (event_id, starts_at, minutes) values ($1, now() + interval '1 day', 50)", [id]);
+  await as(HARI, "select register_me($1, 'online')", [id]);
+  await as(HARI, "select i_joined($1)", [id]);
+  assert.equal((await db.query("select count(*)::int n from attendance")).rows[0].n, 0, "too early to count");
+  await db.query("update event_sessions set starts_at = now() - interval '5 minutes' where event_id = $1", [id]);
+  await as(HARI, "select i_joined($1)", [id]);
+  assert.equal((await as(HARI, "select * from attendance")).rows.length, 1);
+  const mine = () => value(member(HARI)("select my_certificate($1)", [id]));
+  assert.equal(await mine(), null, "not over");
+  await db.query("update event_sessions set starts_at = now() - interval '2 hours' where event_id = $1", [id]);
+  assert.equal(await mine(), null, "no signatory");
+  await as(ADMIN, "update events set signatory_name = 'S Name', signatory_title = 'Chair' where id = $1", [id]);
+  const code = await mine();
+  assert.match(code, /^[0-9a-f]{32}$/);
+  assert.equal(await mine(), code);
+  const shown = (await as(null, "select certificate($1) c", [code])).rows[0].c;
+  assert.deepEqual([shown.participant, shown.title, shown.speakers, shown.where, shown.signatory], ["Hari", "Certificates", "A Speaker", "online", "S Name"]);
+  for (const sql of ["select * from certificates", "select issue_certificate(gen_random_uuid())", "select record_join(gen_random_uuid())"]) {
+    await assert.rejects(as(HARI, sql), /permission denied/, sql);
+  }
+  const reg = (await db.query("select id from registrations where event_id = $1", [id])).rows[0].id;
+  await assert.rejects(as(HARI, "select set_attended($1, true)", [reg]), /Only hosts/);
+  await as(ADMIN, "select set_attended($1, false)", [reg]);
+  assert.equal((await as(null, "select certificate($1) c", [code])).rows[0].c, null);
+  assert.equal(await mine(), null);
+  await as(ADMIN, "select set_attended($1, true)", [reg]);
+  const again = await mine();
+  await as(HARI, "select delete_my_account()");
+  assert.equal((await as(null, "select certificate($1) c", [again])).rows[0].c, null);
+});
+
+test("a guest's certificate keeps the name after the registration is deleted", async () => {
+  const id = (await db.query("select id from events where slug = 'cert-test'")).rows[0].id;
+  const reg = (await db.query("insert into registrations (event_id, name, email, status) values ($1, 'Guest G', 'g@cert.example', 'confirmed') returning id", [id])).rows[0].id;
+  await as(ADMIN, "select set_attended($1, true)", [reg]);
+  const code = await value(asServer("select issue_certificate($1)", [reg]));
+  await db.query("delete from registrations where id = $1", [reg]);
+  assert.equal((await as(null, "select certificate($1) c", [code])).rows[0].c.participant, "Guest G");
 });

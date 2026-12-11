@@ -35,3 +35,19 @@ if (url && key) {
   fs.writeFileSync(`${out}/posts.json`, JSON.stringify(posts));
   console.log(`Added ${posts.length} posts written on the website`);
 }
+
+// Published and cancelled events, so their pages are written out like any other.
+async function fetchEvents() {
+  const res = await fetch(`${url}/rest/v1/events?select=*,event_sessions(starts_at,minutes)&status=neq.draft&order=created_at.desc&limit=200`,
+    { headers: { apikey: key }, signal: AbortSignal.timeout(30000) });
+  const data = await res.json();
+  if (res.status === 404 && data.code === "PGRST205") return []; // not set up yet
+  if (!res.ok) throw new Error(`Could not read events (${res.status} ${data.code ?? ""})`);
+  return data;
+}
+
+if (url && key) {
+  const events = await fetchEvents();
+  fs.writeFileSync(`${out}/events.json`, JSON.stringify(events));
+  console.log(`Added ${events.length} events`);
+}
