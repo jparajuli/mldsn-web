@@ -9,6 +9,10 @@ import webinars2020 from "./webinars2020.js";
 import panel2020 from "./panel2020.js";
 import webinar2021aws from "./webinar2021aws.js";
 
+import courses from "./courses.js";
+import kist2022 from "./kist2022.js";
+import knowledge2022 from "./knowledge2022.js";
+
 // Event pages with full content, by event slug (see siteData.js). Events without an entry keep the short page.
 export const PAST_EVENTS = {
   "national-workshop-2018": nwmlds2018,
@@ -21,4 +25,7 @@ export const PAST_EVENTS = {
   "mountech-webinars-2020": webinars2020,
   "panel-discussion-2020": panel2020,
   "cloud-computing-aws-webinar-2021": webinar2021aws,
+  "mountech-online-courses": courses,
+  "mountech-training-kist-2022": kist2022,
+  "knowledge-sharing-session-2022": knowledge2022,
 };

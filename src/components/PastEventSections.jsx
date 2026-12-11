@@ -64,7 +64,7 @@ export default function PastEventSections({ data }) {
     data.panels?.length && ["panels", "Panels"],
     data.mentors?.length && ["mentors", "Mentors"],
     data.agenda?.length && ["agenda", "Agenda"],
-    data.webinars?.length && ["webinars", "Webinars"],
+    data.webinars?.length && ["webinars", data.webinarsTitle || "Webinars"],
     data.committee?.length && ["committee", "Committee"],
     data.logos?.length && ["partners", "Partners"],
   ].filter(Boolean);
@@ -187,15 +187,22 @@ export default function PastEventSections({ data }) {
 
       {data.webinars?.length > 0 && (
         <section className="section" id="webinars">
-          <h2>Webinars</h2>
-          <p className="muted">Times are Nepal Time. Titles are as published for each webinar.</p>
+          <h2>{data.webinarsTitle || "Webinars"}</h2>
+          <p className="muted">{data.webinarsNote || "Times are Nepal Time. Titles are as published for each webinar."}</p>
           {data.webinars.map(w => (
             <article key={w.id} className="webinar">
               <h3>{w.title}</h3>
               <p className="muted">{[w.date, w.time].filter(Boolean).join(", ")}</p>
-              <p><strong>{w.name}</strong>{w.role ? `, ${w.role}` : ""}</p>
+              {w.name && <p><strong>{w.name}</strong>{w.role ? `, ${w.role}` : ""}</p>}
+              {w.people?.map(pe => <p key={pe.name}><strong>{pe.name}</strong>{pe.role ? `, ${pe.role}` : ""}</p>)}
               {w.note && <p className="muted">{w.note}</p>}
               {w.banner && <img src={pastImage(w.banner.file)} alt={w.banner.alt} width={w.banner.w} height={w.banner.h} loading="lazy" />}
+              {w.agenda?.map(g => (
+                <div key={g.heading} style={{ marginTop: 12 }}>
+                  <h4>{g.heading}</h4>
+                  <ul className="plain">{g.items.map(t => <li key={t}>{t}</li>)}</ul>
+                </div>
+              ))}
               {w.photos?.map(ph => <img key={ph.file} src={pastImage(ph.file)} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" style={ph.w < 500 ? { maxWidth: `min(${ph.w}px, 100%)` } : undefined} />)}
             </article>
           ))}

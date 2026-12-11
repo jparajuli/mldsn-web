@@ -100,7 +100,12 @@ export default {
     {
      "id": "paras-tiwari",
      "name": "Dr. Paras Tiwari",
-     "role": "Senior Machine Learning Engineer at Williams-Sonoma, Inc USA"
+     "role": "Senior Machine Learning Engineer at Williams-Sonoma, Inc USA",
+     "photo": {
+      "file": "panel-2020/paras-tiwari.jpg",
+      "w": 240,
+      "h": 240
+     }
     },
     {
      "id": "riwaj-sapkota",
@@ -115,7 +120,12 @@ export default {
     {
      "id": "vivek-pandey",
      "name": "(EJ) Vivek Pandey",
-     "role": "Data Scientist, Engineering Lead at Accenture. Co-Founder of Veniqa & Qarece USA"
+     "role": "Data Scientist, Engineering Lead at Accenture. Co-Founder of Veniqa & Qarece USA",
+     "photo": {
+      "file": "panel-2020/vivek-pandey.jpg",
+      "w": 240,
+      "h": 240
+     }
     },
     {
      "id": "ashok-pant",
@@ -130,7 +140,12 @@ export default {
     {
      "id": "shishir-pokharel",
      "name": "Shishir Pokharel",
-     "role": "Sr. Principal Engineer at ON24, USA"
+     "role": "Sr. Principal Engineer at ON24, USA",
+     "photo": {
+      "file": "panel-2020/shishir-pokharel.jpg",
+      "w": 240,
+      "h": 240
+     }
     }
    ]
   },
