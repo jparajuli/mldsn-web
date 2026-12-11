@@ -152,10 +152,10 @@ export default {
   {
    "id": "ram",
    "date": "24 August 2020",
-   "time": "",
+   "time": "5:00 PM to 7:00 PM",
    "title": "Digital Signature and Applications",
    "name": "Ram Datta Bhatta",
-   "role": "",
+   "role": "Government IT officer",
    "photos": [
     {
      "file": "webinars-2020/ram.jpg",
