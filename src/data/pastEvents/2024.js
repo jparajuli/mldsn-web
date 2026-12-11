@@ -46,12 +46,14 @@ export default {
  {
   "id": "dilip-yogi",
   "name": "Dilip Yogi",
-  "role": "Software Architect | JAVA | Spring Boot | AWS"
+  "role": "Software Architect | JAVA | Spring Boot | AWS",
+  "photo": { "file": "people-2026/dilip-yogi.jpg", "w": 240, "h": 240 }
  },
  {
   "id": "dilli-sharma-phd",
   "name": "Dilli Sharma, PhD",
-  "role": "Research Fellow at University of Toronto"
+  "role": "Research Fellow at University of Toronto",
+  "photo": { "file": "people-2026/dilli-sharma.jpg", "w": 240, "h": 240 }
  },
  {
   "id": "yogen-rai",

@@ -133,7 +133,7 @@ export default {
   {
    "id": "dovan-rai",
    "name": "Dr. Dovan Rai",
-   "role": "",
+   "role": "Computer Scientist and Educator",
    "photo": {
     "file": "2020/people/dovan-rai.jpg",
     "w": 223,

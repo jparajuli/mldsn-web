@@ -52,7 +52,8 @@ export default {
     {
      "id": "dhiraj-kedar-pandey",
      "name": "Dhiraj Kedar Pandey, PhD",
-     "role": "HoD, CDCSIT, Tribhuvan University"
+     "role": "HoD, CDCSIT, Tribhuvan University",
+     "photo": { "file": "people-2026/dhiraj-kedar-pandey.jpg", "w": 240, "h": 240 }
     },
     {
      "id": "tej-bahadur-shahi",
@@ -77,7 +78,8 @@ export default {
     {
      "id": "dilli-sharma",
      "name": "Dilli Sharma, PhD",
-     "role": "Assistant Professor / Researcher, York University, Canada"
+     "role": "Assistant Professor / Researcher, York University, Canada",
+     "photo": { "file": "people-2026/dilli-sharma.jpg", "w": 240, "h": 240 }
     },
     {
      "id": "rakesh-katuwal",
@@ -92,7 +94,8 @@ export default {
     {
      "id": "dilip-yogi",
      "name": "Dilip Yogi",
-     "role": "Software Architect, ABC Fitness Solutions, Dallas, USA"
+     "role": "Software Architect, ABC Fitness Solutions, Dallas, USA",
+     "photo": { "file": "people-2026/dilip-yogi.jpg", "w": 240, "h": 240 }
     },
     {
      "id": "ashok-pant",
@@ -117,7 +120,8 @@ export default {
     {
      "id": "puran-adhikari",
      "name": "Puran Adhikari",
-     "role": "Principal Engineer, Leapfrog Technology"
+     "role": "Principal Engineer, Leapfrog Technology",
+     "photo": { "file": "people-2026/puran-adhikari.jpg", "w": 240, "h": 240 }
     },
     {
      "id": "surya-basnet",
