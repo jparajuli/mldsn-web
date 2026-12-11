@@ -38,6 +38,7 @@ export default {
  {
   "id": "dr-jhanak-parajuli",
   "name": "Dr. Jhanak Parajuli",
+  "role": "Data Science Manager, Germany",
   "photo": { "file": "2020/people/jhanak-parajuli.jpg", "w": 240, "h": 234 }
  },
  {
