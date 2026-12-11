@@ -62,8 +62,7 @@ export default {
     "h": 113
    },
    "talk": {
-    "title": "Application of machine vision and deep learning in agriculture.",
-    "summary": "In this talk, he will explore the application of machine vision and deep learning in Agriculture. Highlights will be object detection and classification using deep learning convolutional neural networks."
+    "title": "Application of machine vision and deep learning in agriculture."
    }
   },
   {
@@ -76,8 +75,7 @@ export default {
     "h": 240
    },
    "talk": {
-    "title": "Practical Reinforcement Learning",
-    "summary": "Reinforcement learning is one of three basic machine learning paradigms along with supervised and unsupervised learning. In this talk, he will discuss about the practical applications of Reinforcement Learning."
+    "title": "Practical Reinforcement Learning"
    }
   },
   {
@@ -90,8 +88,7 @@ export default {
     "h": 240
    },
    "talk": {
-    "title": "Machine Learning Approach to Solving Natural Language Processing Problems",
-    "summary": "Texts represent a rich source of data for processing and analysis, particularly in the context of their abundant usage on a daily basis in the web and other media. With the advent of advanced technologies like Machine Learning and Machine Intelligence, there is a growing trend towards applying the Machine Learning approaches to different Natural Language Processing (NLP) problems. In the first part of the talk, he will introduce Natural Language Processing as a domain and the standard steps applied to solve generic problems in NLP. Then in the second part of the talk, he will discuss the relevance and applicability of the Machine Learning approach to solving NLP problems focusing on classification and clustering problems in text processing."
+    "title": "Machine Learning Approach to Solving Natural Language Processing Problems"
    }
   },
   {
@@ -104,8 +101,7 @@ export default {
     "h": 240
    },
    "talk": {
-    "title": "Methods used for the development of deep learning for remote sensing applications: current status and future direction",
-    "summary": "In this talk, he will assess the deep learning development methods based on taxonomies for the available journal papers that were published between 2010 and 2020 and their applications. Specifically, it includes methods used for determining model inputs, the approaches to subset dataset, model calibration and validation methods and best model structures for the different applications that includes but not limited to clustering, information retrieval, reconstruction and prediction of different thematic application such as urban, agriculture, forestry, hydrology, disasters, etc."
+    "title": "Methods used for the development of deep learning for remote sensing applications: current status and future direction"
    }
   },
   {
@@ -118,8 +114,7 @@ export default {
     "h": 240
    },
    "talk": {
-    "title": "Big Data Processing with PySpark",
-    "summary": "In this talk, he will introduce the PySpark framework for big data processing and provide examples of real world application usage. This talk will be structured to meet the needs of both newcomers and experienced users - a walkthrough of environment setup and explanation of key concepts in big data processing will be presented followed by experiments and questionnaire session."
+    "title": "Big Data Processing with PySpark"
    }
   },
   {
@@ -132,8 +127,7 @@ export default {
     "h": 240
    },
    "talk": {
-    "title": "Generative Adversarial Networks",
-    "summary": "In this talk, he will explain and provide overview on a class of machine learning framework where for the given training data, the technique learns to develop new data with the same statistics as the training set. This framework is called Generative adversarial network (GAN)."
+    "title": "Generative Adversarial Networks"
    }
   },
   {
@@ -146,8 +140,7 @@ export default {
     "h": 216
    },
    "talk": {
-    "title": "Causal Modelling",
-    "summary": ""
+    "title": "Causal Modelling"
    }
   },
   {
@@ -160,8 +153,7 @@ export default {
     "h": 234
    },
    "talk": {
-    "title": "Effective Approaches and Machine Learning Algorithms to deal with Time Series Data",
-    "summary": "In this talk, he will explore the effective approaches and related machine learning algorithms to deal with time series data. Highlights will be Trend- seasonality Decomposition, Regression approaches, Boosting algorithms, Long Short Term Memory (LSTM) etc."
+    "title": "Effective Approaches and Machine Learning Algorithms to deal with Time Series Data"
    }
   },
   {
@@ -174,8 +166,7 @@ export default {
     "h": 240
    },
    "talk": {
-    "title": "Applications of Deep Learning to Multi-scale Physics-based Simulators",
-    "summary": "In this talk, she will elaborate on how modern machine learning and deep learning models can be applied for the personalization and uncertainty quantification of complex Multiscale Physics-based Simulations of Cardiac Electrophysiology."
+    "title": "Applications of Deep Learning to Multi-scale Physics-based Simulators"
    }
   },
   {
@@ -188,8 +179,7 @@ export default {
     "h": 237
    },
    "talk": {
-    "title": "Artificial Intelligence (AI) in Education 4.0 during/after Pandemic",
-    "summary": "In this talk, he will discuss the applications of artificial intelligence in education, especially during and after the COVID pandemic."
+    "title": "Artificial Intelligence (AI) in Education 4.0 during/after Pandemic"
    }
   },
   {
@@ -202,8 +192,7 @@ export default {
     "h": 229
    },
    "talk": {
-    "title": "Shallow and deep learners for tabular dataset",
-    "summary": "Tabular dataset, where information is stored in the rows and the columns of the table, is a common dataset found in the real-world. In this talk, he will discuss tabular datasets and provide an overview of several shallow and deep learning algorithms employed for tabular data learning. Shallow learners such as tree based algorithms (Random Forest, Gradient Boosted Trees), and deep learners such as Deep Neural Networks, and the hybrid of them are covered in this talk."
+    "title": "Shallow and deep learners for tabular dataset"
    }
   },
   {
@@ -216,8 +205,7 @@ export default {
     "h": 240
    },
    "talk": {
-    "title": "Deep learning for video classification: Application and state-of-the-Art Approach.",
-    "summary": "In this talk he will discuss on different deep learning approaches that has been implemented in recent years for video classification along with its its application in real world problems."
+    "title": "Deep learning for video classification: Application and state-of-the-Art Approach."
    }
   },
   {
@@ -230,8 +218,7 @@ export default {
     "h": 240
    },
    "talk": {
-    "title": "Supervised Machine Learning Pipeline: A Step by Step Tutorial",
-    "summary": "In this tutorial, he will talk about the fundamental steps in supervised machine learning techniques, evaluation metrics and practical applications."
+    "title": "Supervised Machine Learning Pipeline: A Step by Step Tutorial"
    }
   }
  ],

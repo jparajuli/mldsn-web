@@ -3,6 +3,7 @@ import { GALLERY } from "../data/gallery.js";
 import PastEventSections from "../components/PastEventSections.jsx";
 import { PAST_EVENTS } from "../data/pastEvents/index.js";
 import POSTER_2021 from "../assets/events/nwmlds2021-poster.jpg";
+import POSTER_2020 from "../assets/events/nwmlds2020-poster.jpg";
 import POSTER_2019 from "../assets/events/nwmlds2019-poster.jpg";
 
 // Posters and talk photos belonging to an event, by slug.
@@ -13,6 +14,12 @@ const EXTRAS = {
       alt: "Poster for the 4th National Workshop on Machine Learning and Data Science, 15–19 September 2021, online. Keynote speakers: Prof. Dr. Danda B. Rawat, Prof. Dr. Manish Pokharel, Dr. Sameer Maskey and Prof. Dr. Shashidhar Ram Joshi.",
     },
     talks: GALLERY,
+  },
+  "national-workshop-2020": {
+    poster: {
+      src: POSTER_2020, width: 1080, height: 607,
+      alt: "Poster for the 3rd National Workshop on Machine Learning and Data Science, 30 July to 3 August 2020, online. It lists the keynote speakers Dr. Sameer Maskey, Prof. Dr. Shashidhar Ram Joshi and Dr. Sunil Aryal, moderator Surya Basnet, the speakers, the organisers MounTech Solution and MLDSN, sponsors and partners, and the thematic areas.",
+    },
   },
   "national-workshop-2019": {
     poster: {
