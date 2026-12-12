@@ -18,6 +18,8 @@ import panelResearch2020 from "./panelResearch2020.js";
 
 import ascol2020 from "./ascol2020.js";
 
+import ictPanel2022 from "./ictPanel2022.js";
+
 // Event pages with full content, by event slug (see siteData.js). Events without an entry keep the short page.
 export const PAST_EVENTS = {
   "national-workshop-2018": nwmlds2018,
@@ -36,4 +38,5 @@ export const PAST_EVENTS = {
   "data-science-overview-sms-tu-2024": smstu2024,
   "panel-research-opportunities-2020": panelResearch2020,
   "ascol-it-club-talk-2020": ascol2020,
+  "ict-panel-2022": ictPanel2022,
 };
