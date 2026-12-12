@@ -13,6 +13,7 @@ import POSTER_PANEL from "../assets/events/past/panel-2020/poster.jpg";
 import POSTER_RESEARCH from "../assets/events/past/panel-research-2020/poster.jpg";
 import POSTER_ASCOL from "../assets/events/past/ascol-2020/poster.jpg";
 import POSTER_ICT from "../assets/events/past/ict-panel-2022/banner.jpg";
+import POSTER_LTU25 from "../assets/events/past/ltu-2025/banner.jpg";
 import POSTER_2019 from "../assets/events/nwmlds2019-poster.jpg";
 
 // Posters and talk photos belonging to an event, by slug.
@@ -82,6 +83,12 @@ const EXTRAS = {
     poster: {
       src: POSTER_ICT, width: 695, height: 630, narrow: true,
       alt: "Banner for a virtual panel discussion and networking session on Industry, Academia and Government Tie Up in ICT, by MounTech Solution and MLDSN. Speakers and panelists have diverse backgrounds with broader experience and expertise in all areas of ICT.",
+    },
+  },
+  "python-visual-storytelling-ltu-2025": {
+    poster: {
+      src: POSTER_LTU25, width: 940, height: 722, narrow: true,
+      alt: "Banner for the Expert Session on The Power of Python in Visual Storytelling at Lumbini Technological University, Institute of Engineering and Information Technology, with speaker Surya Basnet of Mountech Solution Pvt. Ltd. Ashoj 31, 7:00 to 8:30 PM, and Kartik 1 and 2, 9:30 to 11:30 AM, at Dhambojhi, Nepalgunj-1, Banke.",
     },
   },
   "national-workshop-2019": {
