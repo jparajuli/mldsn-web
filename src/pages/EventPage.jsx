@@ -12,6 +12,7 @@ import POSTER_AGENTIC from "../assets/events/past/agentic-2026/banner.jpg";
 import POSTER_PANEL from "../assets/events/past/panel-2020/poster.jpg";
 import POSTER_RESEARCH from "../assets/events/past/panel-research-2020/poster.jpg";
 import POSTER_ASCOL from "../assets/events/past/ascol-2020/poster.jpg";
+import POSTER_ICT from "../assets/events/past/ict-panel-2022/banner.jpg";
 import POSTER_2019 from "../assets/events/nwmlds2019-poster.jpg";
 
 // Posters and talk photos belonging to an event, by slug.
@@ -75,6 +76,12 @@ const EXTRAS = {
     poster: {
       src: POSTER_ASCOL, width: 712, height: 400,
       alt: "Poster for the Talk on Data Science and Machine Learning, 3 January 2020, 8:00 to 10:00, Amrit Campus, by the ASCOL IT Club with MLDSN. Speakers: Dr. Jhanak Parajuli and Mr. Tej B. Shahi, Lecturer, Computer Science, Tribhuvan University, Nepal.",
+    },
+  },
+  "ict-panel-2022": {
+    poster: {
+      src: POSTER_ICT, width: 695, height: 630, narrow: true,
+      alt: "Banner for a virtual panel discussion and networking session on Industry, Academia and Government Tie Up in ICT, by MounTech Solution and MLDSN. Speakers and panelists have diverse backgrounds with broader experience and expertise in all areas of ICT.",
     },
   },
   "national-workshop-2019": {
