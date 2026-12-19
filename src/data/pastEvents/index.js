@@ -21,6 +21,7 @@ import ascol2020 from "./ascol2020.js";
 import ictPanel2022 from "./ictPanel2022.js";
 
 import ltu2025 from "./ltu2025.js";
+import ncit2026 from "./ncit2026.js";
 
 // Event pages with full content, by event slug (see siteData.js). Events without an entry keep the short page.
 export const PAST_EVENTS = {
@@ -42,4 +43,5 @@ export const PAST_EVENTS = {
   "ascol-it-club-talk-2020": ascol2020,
   "ict-panel-2022": ictPanel2022,
   "python-visual-storytelling-ltu-2025": ltu2025,
+  "ncit-guest-session-2026": ncit2026,
 };
