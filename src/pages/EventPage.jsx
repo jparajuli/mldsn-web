@@ -11,6 +11,7 @@ import POSTER_2020 from "../assets/events/nwmlds2020-poster.jpg";
 import POSTER_AGENTIC from "../assets/events/past/agentic-2026/banner.jpg";
 import POSTER_PANEL from "../assets/events/past/panel-2020/poster.jpg";
 import POSTER_RESEARCH from "../assets/events/past/panel-research-2020/poster.jpg";
+import POSTER_LTUF from "../assets/events/past/ltu-faculty-2025/banner.jpg";
 import POSTER_NCIT from "../assets/events/past/ncit-2026/poster.jpg";
 import POSTER_ASCOL from "../assets/events/past/ascol-2020/poster.jpg";
 import POSTER_ICT from "../assets/events/past/ict-panel-2022/banner.jpg";
@@ -84,6 +85,12 @@ const EXTRAS = {
     poster: {
       src: POSTER_NCIT, width: 864, height: 1152, narrow: true,
       alt: "Poster for the Special Guest Session Advanced Artificial Intelligence and Research in Computer Engineering for M.E. Computer Engineering students, with guest speaker Tej Bahadur Shahi, 11 December, 5:30 PM onwards, Seminar Hall, NCIT, Balkumari, Lalitpur. Organized and powered by Mountech Solution.",
+    },
+  },
+  "research-publication-workshop-ltu-2025": {
+    poster: {
+      src: POSTER_LTUF, width: 1200, height: 676,
+      alt: "Title slide of the One Day Workshop for Faculty Members on Research Practices and Publication Strategies in Higher Studies: From Ideas to Impact, 22 February 2025, Lumbini Technological University, Nepalgunj, Banke.",
     },
   },
   "ict-panel-2022": {
