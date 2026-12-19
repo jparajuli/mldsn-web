@@ -20,6 +20,10 @@ export default function Research() {
         </div>
       </section>
       <section className="section">
+        <h2>Research group</h2>
+        <p className="prose">Meet the <a href="/research">MLDSN Research Group</a>, its leads and themes.</p>
+      </section>
+      <section className="section">
         <h2>Work with us</h2>
         <p className="prose">Are you a researcher, student group or company interested in one of these areas? Email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, or <a href="/account">join the network</a>.</p>
       </section>
