@@ -8,6 +8,7 @@ import Article from "./pages/Article.jsx";
 import People from "./pages/People.jsx";
 import About from "./pages/About.jsx";
 import Research from "./pages/Research.jsx";
+import ResearchGroup from "./pages/ResearchGroup.jsx";
 import CodeOfConduct from "./pages/CodeOfConduct.jsx";
 import Account from "./pages/Account.jsx";
 import Members from "./pages/Members.jsx";
@@ -29,6 +30,7 @@ export const PAGES = {
   blog: { view: Blog, title: "Blog", description: "Articles on machine learning foundations, practical guides and research." },
   people: { view: People, title: "People", description: "The volunteers who run MLDSN Nepal." },
   about: { view: About, title: "About", description: "How MLDSN Nepal started, what we work on and our partnership with MounTech Solution." },
+  research: { view: ResearchGroup, title: "Research Group", description: "The MLDSN Research Group: its leads and research themes." },
   "research-career": { view: Research, title: "Research and careers", description: "Research interests and ways to work with MLDSN Nepal." },
   "code-of-conduct": { view: CodeOfConduct, title: "Code of conduct", description: "What we expect from everyone who takes part in MLDSN Nepal." },
   privacy: { view: Privacy, title: "Privacy", description: "What MLDSN Nepal stores about you and the choices you have." },
