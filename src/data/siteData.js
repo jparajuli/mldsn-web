@@ -40,7 +40,7 @@ export const MISSION_ITEMS = [
 
 export const TEAM = [
   { name: "Mr. Surya Bahadur Basnet",  role: "Principal",                               location: "Sankalpa College, Nepal",            url: "https://www.linkedin.com/in/surya-bdr-basnet-554859172/", initials: "SB", color: "#fb923c", photo: suryaPhoto },
-  { name: "Dr. Tej Bahadur Shahi",     role: "Researcher",                              location: "CQUniversity, Australia",            url: "https://scholar.google.com/citations?user=t7kVlfIAAAAJ",  initials: "TS", color: "#34d399", photo: tejPhoto },
+  { name: "Dr. Tej Bahadur Shahi",     role: "Researcher",                              location: "MLDSN",                                      url: "https://scholar.google.com/citations?user=t7kVlfIAAAAJ",  initials: "TS", color: "#34d399", photo: tejPhoto },
   { name: "Dr. Sarbagya Ratna Shakya", role: "Asst. Professor",                         location: "Eastern New Mexico University, USA", url: "https://sites.google.com/view/sarbagyashakya/home",       initials: "SR", color: "#a78bfa", photo: sarbagyaPhoto },
   { name: "Mr. Ashok Kumar Pant",      role: "CTO & Co-founder",                        location: "Treeleaf, Nepal",                    url: "https://www.linkedin.com/in/asokpant/",                   initials: "AP", color: "#f472b6", photo: ashokPhoto },
   { name: "Mr. Dilip Yogi",            role: "Application Architect",                   location: "USA",                                url: "https://www.linkedin.com/in/yogidilip/",                  initials: "DY", color: "#facc15", photo: dilipPhoto },
