@@ -26,14 +26,16 @@ Guest registration stays closed until both keys below exist.
 4. Redeploy the preview.
 
 ## 4. After merging into main
+Run `supabase/migrations/0009_session_length.sql` once. It lets a session run up to 300 minutes (5 hours); without it the database still refuses sessions longer than 60 minutes.
+
 Run `supabase/migrations/0007_event_mail_schedule.sql` once. It sends waiting emails every 10 minutes,
 including reminders. Before this, emails go only when someone registers or cancels, or when an
 organiser presses **Send waiting emails now**.
 
-## Limits (free plans)
+## Limits
 | Limit | What happens | First paid step |
 | --- | --- | --- |
-| Meet: 100 people, 60 minutes | Others cannot join; the call ends | Google Workspace |
+| Free Meet: 100 people, 60 minutes | Others cannot join; the call ends | Google Workspace (we use a paid plan, so sessions can run up to 5 hours) |
 | 90 event emails a day (40 to new guests) | The rest wait for the next day | Resend Pro |
 | Resend: 3,000 emails a month | Emails stop until the next month | Resend Pro |
 

@@ -133,7 +133,7 @@ function Edit({ supabase, event, reload, close }) {
       setNote({ text: event.status === "published" ? "Saved. The public page updates in a few minutes." : "Saved." });
       return true;
     } catch (error) {
-      setNote({ bad: true, text: plain(error, "Not saved. Check that the link starts with https://, sessions are 15 to 60 minutes and online seats are at most 95.") });
+      setNote({ bad: true, text: plain(error, "Not saved. Check that the link starts with https://, sessions are 15 to 300 minutes (5 hours) and online seats are at most 95.") });
       return false;
     } finally {
       setBusy(false);
@@ -194,7 +194,7 @@ function Edit({ supabase, event, reload, close }) {
             <div className="fields" key={s.id ?? `new-${i}`}>
               <label>Starts<input type="datetime-local" value={s.at} onChange={e => session(i, "at", e.target.value)} />
                 {s.at && <span className="muted">Your time: {localTime(fromBox(s.at))}</span>}</label>
-              <label>Minutes (15 to 60)<input type="number" min="15" max="60" required value={s.minutes} onChange={e => session(i, "minutes", e.target.value)} /></label>
+              <label>Minutes (15 to 300, that is up to 5 hours)<input type="number" min="15" max="300" required value={s.minutes} onChange={e => session(i, "minutes", e.target.value)} /></label>
               {sessions.length > 1 && <p><button type="button" className="button quiet" onClick={() => { if (s.id) setRemoved([...removed, s.id]); setSessions(sessions.filter((_, j) => j !== i)); }}>Remove this session</button></p>}
             </div>
           ))}
