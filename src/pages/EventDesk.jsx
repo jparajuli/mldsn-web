@@ -199,6 +199,7 @@ function Edit({ supabase, event, reload, close }) {
             </div>
           ))}
           <p><button type="button" className="button quiet" onClick={() => setSessions([...sessions, { at: "", minutes: 50 }])}>Add a session</button></p>
+          <p className="muted">No date yet? Leave "Starts" empty. The page then says "Date to be announced" and registration opens once you add a date.</p>
         </fieldset>
 
         <fieldset>

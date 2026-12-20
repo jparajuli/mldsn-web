@@ -1,12 +1,21 @@
 import { EVENTS } from "../data/siteData.js";
+import { WEB_EVENTS } from "../data/webEvents.js";
+import { nepalTime } from "../lib/eventTime.js";
 import { POSTS } from "../data/posts.js";
 import { HERO_PHOTO, KIST_PHOTOS, LECTURE_PHOTOS } from "../data/gallery.js";
 import { EventList, PostMeta } from "../components/Lists.jsx";
 import { JoinBand } from "../components/Layout.jsx";
 import { EMAIL } from "../links.js";
 
+const ev_noDate = ev => ev.event_sessions.length === 0;
+
 export default function Home() {
-  const next = EVENTS.find(ev => ev.year === "Upcoming");
+  const upcoming = WEB_EVENTS.filter(ev => ev.status === "published")
+    .map(ev => ({ ev, at: ev.event_sessions.map(x => x.starts_at).sort().find(t => new Date(t) > Date.now()) }))
+    .filter(x => x.at || ev_noDate(x.ev))
+    .sort((a, b) => (a.at ? 0 : 1) - (b.at ? 0 : 1) || String(a.at).localeCompare(String(b.at)));
+  const web = upcoming[0];
+  const next = web ? { slug: web.ev.slug, title: web.ev.title, date: web.at ? nepalTime(web.at) : "Date to be announced" } : EVENTS.find(ev => ev.year === "Upcoming");
   const past = EVENTS.filter(ev => ev.year !== "Upcoming");
   const [discussion] = LECTURE_PHOTOS;
   const laptops = KIST_PHOTOS[2];
@@ -28,7 +37,7 @@ export default function Home() {
               <h2>Next up</h2>
               <p className="next-title"><a href={`/events/${next.slug}`}>{next.title}</a></p>
               <p className="muted">{next.date}</p>
-              <p><a href="/account">Tell me when dates are out</a></p>
+              {next.date === "Date to be announced" && <p><a href="/account">Tell me when dates are out</a></p>}
               <hr />
             </>
           )}
