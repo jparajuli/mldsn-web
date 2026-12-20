@@ -26,6 +26,8 @@ Guest registration stays closed until both keys below exist.
 4. Redeploy the preview.
 
 ## 4. After merging into main
+Run `supabase/migrations/0010_undated_events.sql` once, after 0009. It lets organisers publish an event whose date is still to be announced, and adds the 5th National Workshop to **Run events** so it can be edited there. Run it **before** the site is rebuilt from this change, otherwise the 5th National Workshop is missing from the site until it is run.
+
 Run `supabase/migrations/0009_session_length.sql` once. It lets a session run up to 300 minutes (5 hours); without it the database still refuses sessions longer than 60 minutes.
 
 Run `supabase/migrations/0007_event_mail_schedule.sql` once. It sends waiting emails every 10 minutes,

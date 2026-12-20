@@ -19,7 +19,7 @@ function Motif() {
 
 // Everything written here comes from the event, so editing the event updates the banner.
 export default function EventBanner({ event, sessions, here }) {
-  const open = event.status === "published" && !(here && isOver(sessions));
+  const open = event.status === "published" && sessions.length > 0 && !(here && isOver(sessions));
   const people = event.speakers.map(s => [s.name, s.role].filter(Boolean).join(", ")).join(" · ");
   return (
     <header className="event-banner">
